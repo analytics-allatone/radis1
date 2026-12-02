@@ -1,0 +1,55 @@
+/* v9.3 XDR drill-downs: port, subnet, desktop; the Desktops list. Built on IpDrillDown.css (ipd-*). */
+.xdd { color: var(--text); }
+.xdd.ipd { width: min(920px, 100vw); }
+.xdd .ipd-sub .cdd-win { margin-left: 2px; }
+.xdd-h4 { margin: var(--s2) 0 0; font-size: var(--text-sm); font-weight: 700; color: var(--text); }
+.xdd-warn { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--text-sm); color: var(--text);
+  background: var(--warning-soft); border: 1px solid var(--warning); border-radius: var(--r-md); padding: var(--s2) var(--s3); }
+.xdd-warn svg { color: var(--warning); flex: 0 0 auto; margin-top: 2px; }
+.xdd-picks { display: flex; flex-wrap: wrap; gap: 4px var(--s3); max-height: 160px; overflow-y: auto; }
+.xdd-picks code { font-size: 12px; }
+.xdd-cmds { display: flex; flex-direction: column; gap: var(--s2); border-top: 1px dashed var(--border); padding-top: var(--s2); }
+.xdd-preview { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
+.xdd-table td { vertical-align: top; }
+.xdd-table td .ipd-code { margin-top: 2px; max-width: 420px; }
+.xdd-wrap { white-space: normal; }
+.xdd-alert .ipd-row-main { white-space: normal; }
+.xdd-scope { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.xdd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.xdd-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px var(--s4); margin: 0; font-size: var(--text-sm); }
+.xdd-facts dt { color: var(--muted); }
+.xdd-facts dd { margin: 0; overflow-wrap: anywhere; }
+.xdd-icon { font-size: 18px; color: var(--accent); align-self: center; }
+.xdd-desktop .ra-head-facts .ipd-chip { font-size: 10px; }
+
+/* Desktops list */
+.xdd-desktops { display: flex; flex-direction: column; gap: var(--s3); }
+.xdd-desktops .xdr-kpis { margin: 0; }
+.xdd-filters .cs-filters { flex-wrap: wrap; }
+.xdd-click { cursor: pointer; }
+.xdd-click:hover td { background: var(--sunken); }
+.xdd-machine { font-family: inherit; font-size: var(--text-sm); font-weight: 600; text-align: left; }
+
+.xdd-table .ra-entity, .xdd-table .ip-link { white-space: nowrap; overflow-wrap: normal; }
+.xdd-table .cs-btn { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .xdd-desktops .xdr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .xdd-desktops .xdr-kpi { padding: var(--s3); }
+}
+
+@media (max-width: 760px) {
+  .xdd-grid { grid-template-columns: 1fr; }
+  .xdd-table td .ipd-code { max-width: 220px; }
+  .xdd .ipd-actions { flex-wrap: wrap; }
+}
+
+/* v9.5: the machine view opens full screen (Esc / × closes) with a livelier header */
+.ra-trace.xdd-full { width: 100vw !important; max-width: 100vw; border-radius: 0; }
+.xdd-full .gl-drawer-head, .xdd-full > header {
+  background:
+    radial-gradient(600px 160px at 90% -40%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+}
+.xdd-full .gl-drawer-body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.xdd-full .ra-tabs { position: sticky; top: 0; z-index: 2; background: var(--surface); }

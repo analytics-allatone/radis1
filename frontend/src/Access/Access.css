@@ -1,0 +1,125 @@
+/* Administration → Users & access (v9.3), the organization switcher and read-only pages.
+   Tokens only (phi.css), so the light / dark / zg themes follow. */
+
+.rbac-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.rbac-page h1 { display: inline-flex; align-items: center; gap: var(--s3); }
+.rbac-me-role { align-self: center; }
+.rbac-note { background: var(--accent-soft); color: var(--text); }
+
+/* tabs */
+.rbac-tabs { display: flex; gap: var(--s2); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.rbac-tab-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--text-sm); color: var(--muted);
+  background: transparent; border: 0; border-bottom: 2px solid transparent; padding: var(--s3) var(--s4); cursor: pointer; white-space: nowrap; }
+.rbac-tab-btn:hover { color: var(--text); }
+.rbac-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.rbac-tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.rbac-tab { display: flex; flex-direction: column; gap: var(--s4); margin-top: var(--s4); }
+.rbac-toolbar { align-items: center; }
+.rbac-toolbar .cs-lede { flex: 1 1 320px; }
+.rbac-search, .rbac-scope input[type="search"], .rbac-form input[type="search"] {
+  font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); border: 1px solid var(--border-strong);
+  border-radius: var(--r-md); background: var(--surface); color: var(--text); min-width: 0; }
+.rbac-search { flex: 1 1 260px; max-width: 420px; }
+.rbac-you { margin-left: 6px; }
+.rbac-row-actions { justify-content: flex-end; }
+.rbac-users td:last-child { min-width: 320px; }
+.rbac-current td { background: var(--wash); }
+
+/* in-page confirm */
+.rbac-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4);
+  border: 1px solid var(--danger-soft); background: var(--surface); border-radius: var(--r-md); font-size: var(--text-sm); }
+.rbac-confirm > span:first-child { flex: 1 1 300px; }
+.rbac-confirm-actions { display: inline-flex; gap: var(--s2); }
+.rbac-confirm-row td { background: var(--sunken); }
+
+/* editors */
+.rbac-form { gap: var(--s4); }
+.rbac-form .cs-field input:disabled, .rbac-form .cs-field select:disabled { opacity: .7; }
+.rbac-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rbac-span2 { grid-column: 1 / -1; }
+.rbac-savebar { display: flex; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--border); position: sticky; bottom: 0;
+  background: var(--bg, var(--surface)); }
+.rbac-linkbtn { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.rbac-linkbtn:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+
+/* scope picker / checklists */
+.rbac-scope { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3) var(--s4); margin: 0; display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.rbac-scope legend { font-size: var(--text-sm); font-weight: 600; padding: 0 var(--s2); }
+.rbac-seg { display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--sunken); border: 1px solid var(--border); border-radius: var(--r-full); padding: 3px; align-self: flex-start; }
+.rbac-seg label { font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 4px 12px; border-radius: var(--r-full); cursor: pointer; border: 1px solid transparent; }
+.rbac-seg label.on { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.rbac-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rbac-seg label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rbac-scope-tools { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+.rbac-scope-tools input { flex: 1 1 200px; }
+.rbac-checklist { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
+.rbac-checklist-tall { max-height: 52vh; }
+.rbac-checklist li { border-top: 1px solid var(--border); }
+.rbac-checklist li:first-child { border-top: 0; }
+.rbac-checklist label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); padding: var(--s2) var(--s3); cursor: pointer; font-size: var(--text-sm); }
+.rbac-checklist label:hover { background: var(--wash); }
+.rbac-checklist .cs-sub { flex-basis: 100%; padding-left: 22px; }
+
+/* roles: list + matrix editor */
+.rbac-roles { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.rbac-rolelist { display: flex; flex-direction: column; gap: var(--s3); position: sticky; top: var(--s4); }
+.rbac-rolelist ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.rbac-roleitem { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; font: inherit; font-size: var(--text-sm);
+  background: transparent; border: 0; border-top: 1px solid var(--border); padding: var(--s3) var(--s4); color: var(--text); cursor: pointer; }
+.rbac-rolelist li:first-child .rbac-roleitem { border-top: 0; }
+.rbac-roleitem:hover { background: var(--wash); }
+.rbac-roleitem.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.rbac-roleitem-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.rbac-newrole { align-self: flex-start; }
+.rbac-roleedit { min-width: 0; }
+.rbac-roleedit h2 { margin: 0; }
+.rbac-delrole { align-self: flex-start; }
+.rbac-matrix-sum { margin: 0; }
+.rbac-matrix th, .rbac-matrix td { padding: 6px var(--s4); }
+.rbac-matrix .rbac-matrix-lvl { text-align: center; width: 72px; }
+.rbac-matrix th.rbac-matrix-mod { font-weight: 400; color: var(--text); background: transparent !important; text-align: left; white-space: normal; }
+.rbac-matrix-section th, .rbac-matrix-section td { background: var(--sunken); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.rbac-matrix input[type="radio"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.rbac-matrix input[type="radio"]:disabled { cursor: default; }
+
+/* header organization switcher */
+.rbac-orgswitch { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-sm); }
+.rbac-orgswitch select { font: inherit; font-size: var(--text-sm); padding: 4px var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); max-width: 180px; }
+
+/* read-only pages (ReadOnlyScope) */
+.rbac-ro-banner { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border-radius: var(--r-md); font-size: var(--text-sm);
+  background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); }
+[data-rbac-locked="1"] { opacity: .5 !important; cursor: not-allowed !important; }
+
+/* phones: tables become cards, the role list sits above the matrix */
+@media (max-width: 720px) {
+  .rbac-roles { grid-template-columns: minmax(0, 1fr); }
+  .rbac-rolelist { position: static; }
+  .rbac-rolelist ul { display: flex; overflow-x: auto; border-radius: var(--r-md); }
+  .rbac-rolelist li { flex: 0 0 auto; }
+  .rbac-roleitem { border-top: 0; border-left: 1px solid var(--border); white-space: nowrap; }
+  .rbac-rolelist li:first-child .rbac-roleitem { border-left: 0; }
+  .rbac-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .rbac-tab .cs-table-wrap:not(.rbac-matrix-wrap) { border: 0; background: transparent; overflow: visible; }
+  .rbac-tab-btn { padding: var(--s3); }
+  .rbac-tab .cs-table:not(.rbac-matrix) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rbac-tab .cs-table:not(.rbac-matrix), .rbac-tab .cs-table:not(.rbac-matrix) tbody { display: block; }
+  .rbac-tab .cs-table:not(.rbac-matrix) tr { display: block; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+    margin-bottom: var(--s3); padding: var(--s2) 0; }
+  .rbac-tab .cs-table:not(.rbac-matrix) td { display: flex; gap: var(--s3); border-top: 0; padding: 4px var(--s4); }
+  .rbac-tab .cs-table:not(.rbac-matrix) td[data-label]::before { content: attr(data-label); flex: 0 0 92px; color: var(--muted); font-size: 12px; }
+  .rbac-tab .cs-table:not(.rbac-matrix) td[data-label="Actions"]::before { content: none; }
+  .rbac-row-actions { justify-content: flex-start; }
+  .rbac-users td:last-child { min-width: 0; }
+  .rbac-matrix th, .rbac-matrix td { padding: 6px var(--s3); }
+  .rbac-matrix .rbac-matrix-lvl { width: 44px; padding-left: 2px; padding-right: 2px; }
+  .rbac-matrix-mod .cs-sub { display: block; }
+  .rbac-orgswitch select { max-width: 120px; }
+}
+@media (max-width: 600px) {
+  .rbac-orgswitch svg { display: none; }
+  .rbac-orgswitch select { max-width: 88px; padding: 4px 4px; font-size: 12px; }
+}

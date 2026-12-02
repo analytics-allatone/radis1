@@ -1,0 +1,35 @@
+/* v9.5 machine network map (XDR → Desktops → machine → Map) */
+.mmap { display: flex; flex-direction: column; gap: var(--s2); min-height: 0; }
+.mmap-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: 0; }
+.mmap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mmap-sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid; }
+.mmap-sw-proc { border-color: var(--accent); background: var(--accent-soft); }
+.mmap-sw-remote { border-color: var(--muted); background: var(--surface); }
+.mmap-sw-agent { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--surface)); }
+.mmap-ln { width: 22px; height: 0; border-top: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); display: inline-block; }
+.mmap-ln-in { border-top-style: dashed; }
+.mmap-ln-deny { border-top-color: var(--danger); }
+.mmap-canvas {
+  height: min(70vh, 760px); border: 1px solid var(--border); border-radius: 14px;
+  background: radial-gradient(800px 500px at 50% 50%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%), var(--sunken);
+}
+.mmap-svg { display: block; overflow: visible; }
+.mmap-edge { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-linecap: round; transition: opacity 140ms; }
+.mmap-edge.is-in { stroke-dasharray: 8 6; }
+.mmap-edge.is-denied { stroke: var(--danger); }
+.mmap-edge.is-dim, .mmap-node.is-dim { opacity: .18; }
+.mmap-node { cursor: pointer; transition: opacity 140ms; outline: none; }
+.mmap-node circle { stroke-width: 3; transition: transform 140ms; }
+.mmap-node:hover circle, .mmap-node:focus-visible circle, .mmap-node.is-sel circle { transform: scale(1.15); }
+.mmap-node:focus-visible circle { stroke: var(--text); }
+.mmap-host { cursor: default; }
+.mmap-host circle { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 40%, var(--surface)); stroke-width: 10;
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.mmap-host-glyph { fill: var(--on-primary, #fff); font-size: 22px; text-anchor: middle; }
+.mmap-process circle { fill: var(--accent-soft); stroke: var(--accent); }
+.mmap-remote circle { fill: var(--surface); stroke: var(--muted); }
+.mmap-remote.is-agent circle { fill: color-mix(in srgb, var(--success) 18%, var(--surface)); stroke: var(--success); }
+.mmap-node.is-denied circle { stroke: var(--danger); }
+.mmap-label { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.mmap-sub { fill: var(--muted); font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 600px) { .mmap-canvas { height: 60vh; } }

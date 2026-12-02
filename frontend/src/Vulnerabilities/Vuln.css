@@ -1,0 +1,121 @@
+/* Vulnerabilities (v9.3) — on top of Console.css / WafPage.css tokens; light, dark and zg themes come from the tokens. */
+.vu-page h1 { display: inline-flex; align-items: center; gap: 8px; }
+.vu-tools { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.vu-row { display: inline-flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.vu-tabs { flex-wrap: wrap; overflow-x: auto; }
+.vu-panel { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+
+.vu-filters { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: flex-end; padding: var(--s3); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-lg); }
+.vu-filters .cs-field { min-width: 130px; flex: 0 1 170px; margin: 0; }
+.vu-filters .vu-grow { flex: 1 1 200px; }
+.vu-filters label { font-size: 12px; }
+.vu-check { display: inline-flex; gap: 6px; align-items: center; font-size: var(--text-sm); padding-bottom: 8px; white-space: nowrap; }
+.vu-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
+.vu-chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 4px 2px 10px; border-radius: var(--r-full);
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+.vu-chip button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; font: inherit; line-height: 1; }
+
+.vu-banner { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s3) var(--s4); border-radius: var(--r-md);
+  border: 1px solid var(--warning); background: var(--warning-soft); color: var(--text); font-size: var(--text-sm); }
+.vu-banner svg { color: var(--warning); flex: 0 0 auto; margin-top: 2px; }
+.vu-banner p { margin: 0; }
+
+.vu-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+.vu-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s3) var(--s4);
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; font: inherit; color: inherit; }
+button.vu-kpi { cursor: pointer; }
+button.vu-kpi:hover { border-color: var(--border-strong); }
+.vu-kpi-t { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.vu-kpi-v { font-size: 28px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.vu-kpi-d { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.vu-kpi.critical { box-shadow: inset 3px 0 0 var(--danger); }
+.vu-kpi.high { box-shadow: inset 3px 0 0 #d9822b; }
+.vu-kpi.medium { box-shadow: inset 3px 0 0 var(--warning); }
+.vu-kpi.low { box-shadow: inset 3px 0 0 var(--accent); }
+.vu-kpi.kev { box-shadow: inset 3px 0 0 var(--danger); }
+
+.vu-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--s4); align-items: start; }
+.vu-grid2 > * { min-width: 0; }
+.vu-card h2 { margin: 0 0 var(--s3); font-size: var(--text-md); display: flex; gap: var(--s2); align-items: center; justify-content: space-between; }
+
+.vu-sev { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: var(--r-full); white-space: nowrap; }
+.vu-sev-critical { background: var(--danger-soft); color: var(--danger); }
+.vu-sev-high { background: color-mix(in srgb, #d9822b 16%, transparent); color: #b8621a; }
+:root[data-theme="dark"] .vu-sev-high, :root[data-theme="zg"] .vu-sev-high { color: #f0a160; }
+.vu-sev-medium { background: var(--warning-soft); color: var(--warning); }
+.vu-sev-low { background: var(--accent-soft); color: var(--accent); }
+.vu-sev-unknown { background: var(--sunken); color: var(--muted); }
+.vu-kev { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; padding: 1px 6px; border-radius: 4px;
+  background: var(--danger); color: #fff; margin-left: 4px; vertical-align: 1px; }
+.vu-conf { font-size: 11px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted); }
+.vu-conf-high { border-color: var(--success); color: var(--success); }
+.vu-counts { display: inline-flex; gap: 3px; }
+.vu-count { min-width: 26px; text-align: center; font-size: 12px; font-weight: 700; padding: 1px 4px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.vu-zero { opacity: .35; }
+
+.vu-link { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.vu-link:hover { text-decoration: underline; }
+.vu-mono { font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.vu-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vu-muted { color: var(--muted); }
+.vu-nowrap { white-space: nowrap; }
+.vu-kev, .vu-sev, .vu-conf { white-space: nowrap; }
+.vu-findings td:first-child:has(input) { width: 28px; }
+.vu-wrap { overflow-wrap: anywhere; }
+.vu-table td { vertical-align: top; }
+.vu-table th.vu-num, .vu-table td.vu-num { text-align: right; }
+.vu-table tr.vu-sel td { background: var(--sunken); }
+.vu-products { display: flex; flex-wrap: wrap; gap: 4px; }
+.vu-products span { font-size: 12px; padding: 0 6px; border-radius: 4px; background: var(--sunken); }
+
+.vu-bars { display: flex; flex-direction: column; gap: 6px; }
+.vu-bar { display: grid; grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) 56px; gap: var(--s2); align-items: center; font-size: 13px; }
+.vu-bar-track { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--sunken); }
+.vu-bar-track i { display: block; height: 100%; }
+.vu-fill-critical { background: var(--danger); }
+.vu-fill-high { background: #d9822b; }
+.vu-fill-medium { background: var(--warning); }
+.vu-fill-low { background: var(--accent); }
+.vu-fill-unknown { background: var(--border-strong); }
+
+.vu-trend svg { width: 100%; height: 150px; display: block; }
+.vu-trend rect.vu-fill-critical { fill: var(--danger); }
+.vu-trend rect.vu-fill-high { fill: #d9822b; }
+.vu-trend rect.vu-fill-medium { fill: var(--warning); }
+.vu-trend rect.vu-fill-low { fill: var(--accent); }
+.vu-trend .vu-gridline { stroke: var(--border); }
+.vu-legend { display: flex; gap: var(--s3); flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.vu-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+.vu-confirm { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; justify-content: space-between; padding: var(--s3) var(--s4);
+  border: 1px solid var(--danger); background: var(--danger-soft); border-radius: var(--r-md); font-size: var(--text-sm); }
+.vu-form { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface); }
+.vu-form .cs-field { margin: 0; }
+.vu-form-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.vu-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--text-sm); margin: 0; }
+.vu-dl dt { color: var(--muted); }
+.vu-dl dd { margin: 0; overflow-wrap: anywhere; }
+.vu-section { display: flex; flex-direction: column; gap: var(--s2); }
+.vu-section h3 { margin: var(--s3) 0 0; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.vu-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
+.vu-sources li { display: flex; gap: var(--s2); align-items: baseline; flex-wrap: wrap; }
+.vu-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--border-strong); flex: 0 0 auto; }
+.vu-dot.ok { background: var(--success); }
+.vu-dot.bad { background: var(--danger); }
+.vu-dot.warn { background: var(--warning); }
+.vu-maprow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--s2); align-items: end; }
+.vu-pre { white-space: pre-wrap; font-family: var(--font-mono); font-size: 12px; background: var(--sunken); padding: var(--s2) var(--s3); border-radius: var(--r-sm); margin: 0; }
+.vu-web { margin: 0 calc(-1 * var(--s1)); }
+.vu-web .cs-page { padding: 0; }
+
+@media (max-width: 720px) {
+  .vu-filters .cs-field { flex: 1 1 calc(50% - var(--s2)); min-width: 0; }
+  .vu-kpi-v { font-size: 22px; }
+  .vu-maprow { grid-template-columns: 1fr 1fr; }
+  .vu-bar { grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) 44px; }
+  .vu-hide-sm { display: none; }
+}
+/* the VAPT page inside the Web scans tab: its own header one step smaller (the page itself is unchanged) */
+.vu-web .cs-head h1 { font-size: var(--text-xl); }

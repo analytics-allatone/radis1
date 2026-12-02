@@ -1,0 +1,7 @@
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12);price_rules (shop.py:2) 18
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12);hash_cart (shop.py:7);dumps (json/__init__.py:185);encode (json/encoder.py:185) 3
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12);hash_cart (shop.py:7);dumps (json/__init__.py:185);encode (json/encoder.py:185);iterencode (json/encoder.py:207) 8
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12) 1
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12);hash_cart (shop.py:7);dumps (json/__init__.py:185) 1
+<module> (shop.py:1);main (shop.py:17);checkout (shop.py:12);hash_cart (shop.py:7) 2
+<module> (shop.py:1);main (shop.py:17);wait_for_db (shop.py:15) 3

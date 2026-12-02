@@ -1,0 +1,249 @@
+/* Scan QR Page */
+.scan-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font-body);
+}
+
+.scan-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 40px 20px;
+}
+
+.scan-page .card {
+  background: var(--surface);
+  padding: 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scanSlideUp 0.5s ease-out;
+}
+
+@keyframes scanSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scan-page .card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.scan-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+}
+
+.scan-page .card-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 26px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.scan-page .card-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Messages */
+.scan-page .error-message {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.scan-page .success-message {
+  background: var(--success-soft);
+  border: 1px solid #cfc;
+  color: var(--success);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Scanner */
+.scan-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-reader {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Tame the html5-qrcode default UI to fit the card */
+.qr-reader video {
+  border-radius: 12px !important;
+}
+
+.qr-reader img[alt="Info icon"] {
+  display: none;
+}
+
+.qr-reader button {
+  padding: 9px 16px !important;
+}
+
+.qr-reader select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  margin: 8px 0;
+}
+
+.qr-reader a {
+  color: var(--accent) !important;
+}
+
+.scan-hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.scan-hint strong {
+  color: var(--text);
+}
+
+/* Scanned confirmation chip */
+.scanned-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  background: var(--success-soft);
+  border: 1px solid #bfe3ca;
+  color: var(--success);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.scanned-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--on-primary);
+  font-size: 12px;
+}
+
+/* Input */
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background: var(--wash);
+}
+
+/* Buttons */
+.verify-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+}
+
+.verify-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.verify-btn:disabled {
+}
+
+.rescan-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+.rescan-btn:hover:not(:disabled) {
+  background: var(--wash);
+}
+
+.rescan-btn:disabled {
+}
+
+/* Back link */
+.scan-page .login-link {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.scan-page .login-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.scan-page .login-link a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .scan-page .card {
+    padding: 30px 22px;
+  }
+  .scan-page .card-header h1 {
+    font-size: 22px;
+  }
+}

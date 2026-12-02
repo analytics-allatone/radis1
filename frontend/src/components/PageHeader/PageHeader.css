@@ -1,0 +1,21 @@
+.gl-back {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  color: var(--text); background: var(--surface); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 7px 11px;
+  transition: background var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease);
+}
+.gl-back:hover { background: var(--sunken); border-color: var(--border-strong, var(--border)); }
+.gl-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gl-back svg { font-size: 15px; }
+/* on dark chrome (SOC, desktop windows) */
+.gl-back-ghost { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 30%, transparent); }
+.gl-back-ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.gl-page-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap;
+  margin: 0 0 var(--s4); }
+.gl-page-head-main { display: flex; align-items: center; gap: var(--s3); min-width: 0; flex-wrap: wrap; }
+.gl-page-head-titles { min-width: 0; }
+.gl-page-head-title { margin: 0; font-size: var(--text-xl, 1.35rem); line-height: 1.25; }
+.gl-page-head-sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.gl-page-head-actions { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }

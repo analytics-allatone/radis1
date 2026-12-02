@@ -1,0 +1,111 @@
+
+
+.layout {
+  min-height: 100vh;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+
+/* =========================================
+   SIDEBAR OPEN
+   ========================================= */
+
+.layout.sidebar-open .layout-main {
+  margin-left: var(--sidebar-w);
+  width: calc(100% - var(--sidebar-w));
+}
+
+
+/* =========================================
+   SIDEBAR CLOSED
+   ========================================= */
+
+.layout.sidebar-closed .layout-main {
+  margin-left: 0;
+  width: 100%;
+}
+
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+/* .layout-main {
+  padding-top: 56px;
+  min-height: 100vh;
+
+  transition: all var(--t-hover) var(--ease);
+
+  box-sizing: border-box;
+} */
+
+.layout-main {
+  padding-top: 76px;
+  min-height: 100vh;
+
+  transition: all var(--t-hover) var(--ease);
+
+  box-sizing: border-box;
+}
+
+.layout-content {
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  /* v9.0.1: one page inset for every console page (was 0 — titles touched the sidebar).
+     Pages that added their own --page-pad inset (SOC2, Integrations) now get it from here,
+     so every page sits exactly 20px from the sidebar, the header and the right edge. */
+  --content-pad: 20px;
+  --page-pad: 0px;
+  padding: var(--content-pad);
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1280px) {
+  .layout.sidebar-open .layout-main {
+    margin-left: var(--sidebar-w);
+    width: calc(100% - var(--sidebar-w));
+  }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 987px) {
+
+  .layout.sidebar-closed .layout-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+}
+
+/* the header is 56px tall only below 769px (76px above): match it exactly */
+@media (max-width: 768px) {
+  .layout-main {
+    padding-top: 56px;
+  }
+}
+
+
+/* =========================================
+   BACK BAR (drill-down / component pages)
+   ========================================= */
+
+.layout-backbar {
+  display: flex;
+  align-items: center;
+  padding: 0 0 var(--s3);
+}
+
+/* pages that carried their own outer padding get the layout's 20px only */
+.layout-content > .dashboard-container {
+  padding: 0;
+}

@@ -1,0 +1,277 @@
+# Sentinel — self-hosted stack
+#
+#   cp .env.example .env   # then edit the secrets
+#   docker compose up -d --build
+#
+# Service hostnames below (sentinelpg, sentinelmqtt) are what the API expects
+# by default via DB_ENDPOINT / MQTT_HOST in .env.
+
+services:
+
+  sentinelpg:
+    image: timescale/timescaledb:latest-pg16
+    container_name: sentinelpg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${DB_USER:-sentinel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB:       ${DB_NAME:-sentinel}
+    # wrapper re-applies DB_PASSWORD from .env on every start, so an existing
+    # volume never locks the API out (src/infra/postgres/pg-entrypoint.sh)
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /sentinel/pg-entrypoint.sh > /tmp/pg-entrypoint.sh && exec sh /tmp/pg-entrypoint.sh postgres"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./src/infra/postgres/pg-entrypoint.sh:/sentinel/pg-entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-sentinel} -d ${DB_NAME:-sentinel} && test -f /tmp/.sentinel-pw-synced"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Loopback-only publish: lets an agent on this host monitor the database
+    # (Agents → full view → Add credential, host 127.0.0.1 port ${PG_HOST_PORT}).
+    # Defaults to 5433 so it never collides with a Postgres already installed
+    # on the machine. Set PG_HOST_PORT in .env to change it.
+    ports: ["127.0.0.1:${PG_HOST_PORT:-5433}:5432"]
+
+  # One-shot before the broker: creates the dynsec admin account, or repairs it
+  # when .env's MQTT_ADMIN_PASS no longer matches the volume
+  # (src/infra/mosquitto/dynsec-init.sh).
+  mqtt-init:
+    image: eclipse-mosquitto:2
+    container_name: sentinel-mqtt-init
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /sentinel/dynsec-init.sh > /tmp/dynsec-init.sh && exec sh /tmp/dynsec-init.sh"]
+    environment:
+      MQTT_ADMIN_USER: ${MQTT_ADMIN_USER:-sentinel-admin}
+      MQTT_ADMIN_PASS: ${MQTT_ADMIN_PASS:?set MQTT_ADMIN_PASS in .env}
+    volumes:
+      - mosquitto-config:/mosquitto/config
+      - ./src/infra/mosquitto/dynsec-init.sh:/sentinel/dynsec-init.sh:ro
+
+  sentinelmqtt:
+    image: eclipse-mosquitto:2
+    container_name: sentinelmqtt
+    restart: unless-stopped
+    depends_on:
+      mqtt-init:
+        condition: service_completed_successfully
+    ports:
+      # v9.26.0: 1883 = without encryption. After the agents were moved to 8883 (bash agent-tls.sh enable ...),
+      # `bash agent-tls.sh close-plain` sets MQTT_PLAIN_BIND=127.0.0.1 so only this machine reaches 1883.
+      - "${MQTT_PLAIN_BIND:-0.0.0.0}:1883:1883"
+      - "8883:8883"
+    volumes:
+      - ./src/infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./src/infra/certs:/mosquitto/certs:ro
+      - mosquitto-config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -p 1883 -u $$MQTT_ADMIN_USER -P $$MQTT_ADMIN_PASS -t '$$SYS/broker/uptime' -C 1 -W 3 >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      MQTT_ADMIN_USER: ${MQTT_ADMIN_USER:-sentinel-admin}
+      MQTT_ADMIN_PASS: ${MQTT_ADMIN_PASS}
+
+  # v9.17.0 - SaaS mode only (profile "saas", switched on by `bash saas-mode.sh enable`): one message broker per
+  # customer place, each on its own port with its own accounts. On-premises installations never start this.
+  radis-tenant-mqtt:
+    image: eclipse-mosquitto:2
+    container_name: radis-tenant-mqtt
+    profiles: ["saas"]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /sentinel/tenant-brokers.sh > /tmp/tenant-brokers.sh && exec sh /tmp/tenant-brokers.sh"]
+    environment:
+      SAAS_MQTT_SECRET: ${SAAS_MQTT_SECRET:-}
+      SAAS_MAX_ACCOUNTS: ${SAAS_MAX_ACCOUNTS:-20}
+      SAAS_MQTT_PORT_BASE: ${SAAS_MQTT_PORT_BASE:-21000}
+    ports:
+      # the agents of customer place N connect to port SAAS_MQTT_PORT_BASE + N: open this range in the firewall
+      - "${SAAS_MQTT_PORTS:-21001-21020}:${SAAS_MQTT_PORTS:-21001-21020}"
+    volumes:
+      - ./src/infra/mosquitto/tenant-brokers.sh:/sentinel/tenant-brokers.sh:ro
+      - tenant-mqtt:/mosquitto/tenants
+
+  sentinel-api:
+    # v9.35.8: build the plain source image by default (fast, ~5 min). For the compiled, source-hidden image
+    # set RADIS_DOCKERFILE=Dockerfile.compiled in .env (slower - it Cython-compiles every module).
+    build:
+      context: .
+      dockerfile: ${RADIS_DOCKERFILE:-Dockerfile}
+      args:
+        RADIS_LICENSE_PUBKEY: ${RADIS_LICENSE_PUBKEY:-}
+        VAPT_BROWSER: ${VAPT_BROWSER:-1}        # v9.35.1: set VAPT_BROWSER=0 in .env to build without chromium
+    image: sentinel-application:latest
+    container_name: radis
+    restart: unless-stopped
+    depends_on:
+      sentinelpg:
+        condition: service_healthy
+      sentinelmqtt:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      # bundled services by default; set DB_ENDPOINT / DATABASE_URL in .env to use your own
+      # PostgreSQL (a database on this PC is reachable as host.docker.internal)
+      DB_ENDPOINT: ${DB_ENDPOINT:-sentinelpg}
+      MQTT_HOST: ${MQTT_HOST:-sentinelmqtt}
+      AGENT_RELEASES_DIR: /app/data/agent-releases
+      # v9.32.0 licensing (time-limited, machine-bound). The license, the host fingerprint and the
+      # anti-rollback/trial state live in the ./license bind mount below so they survive a container
+      # recreate (an update must NOT reset the trial clock or drop an activated license). Put YOUR vendor
+      # public key in .env as RADIS_LICENSE_PUBKEY; leave blank to use the key baked into the image.
+      RADIS_LICENSE_STATE_DIR: /app/license
+      RADIS_LICENSE_FILE: /app/license/license.json
+      RADIS_MACHINE_FILE: /app/license/machine
+      RADIS_LICENSE_PUBKEY: ${RADIS_LICENSE_PUBKEY:-}
+      RADIS_LICENSE_ENFORCE: ${RADIS_LICENSE_ENFORCE:-1}
+      RADIS_LICENSE_TRIAL_DAYS: ${RADIS_LICENSE_TRIAL_DAYS:-14}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # v9.3.1: ONE folder for agent builds, read-write: src/binaries/window_agent.exe and linux_agent are the
+      # current releases (what installs download), src/binaries/releases/<os>/<version>/ every uploaded build.
+      # Uploads under Administration -> Agent updates land here. Permissions: tools/fix-binaries-perms.sh
+      - ./src/binaries:/app/src/binaries
+      # v9.32.0 licensing: persistent + writable. Holds the activated license.json, the host machine
+      # fingerprint (scripts/radis-machine-id.sh writes ./license/machine) and the anti-rollback/trial
+      # state, so all of it survives container recreate. Create it with: mkdir -p license && chmod 777 license
+      - ./license:/app/license
+      # pre-9.3.1 uploads (docker volume); moved into src/binaries/releases at start, then unused
+      # v9.33.0 / v9.37.0: the agent store (uploaded builds + release history) lives in a REAL folder on the host,
+      # bind-mounted here - not a Docker-managed volume. So the agent binaries are visible on disk, writable,
+      # backup-able, and survive updates AND `docker compose down -v`. The host path is AGENT_STORE_DIR (set it in
+      # .env to a dedicated OS location such as /u01/agent); it defaults to ./agent-store (i.e. /opt/radis/
+      # agent-store). Uploaded builds are SAVED and SERVED from here; src/binaries is only a convenience mirror.
+      - ${AGENT_STORE_DIR:-./agent-store}:/app/data/agent-releases
+      # v9.0: GeoIP databases handed to new WAF nodes by the one-line installer / cloud-init
+      - ./gateway/geoip:/app/gateway/geoip:ro
+      # v9.3 backups: what the RADIS self-backup archives next to its database dump (read-only)
+      - ./.env:/app/hostcfg/.env:ro
+      - ./docker-compose.yml:/app/hostcfg/docker-compose.yml:ro
+      - ./src/infra/certs:/app/hostcfg/certs:ro
+      - ./src/infra/mosquitto/mosquitto.conf:/app/hostcfg/mosquitto.conf:ro
+      - ./vpn:/app/hostcfg/vpn:ro
+      # v9.3 backups: temporary files of the self-backup (deleted after each upload)
+      - backup-staging:/app/data/backup-staging
+      # v9.17.0 SaaS mode: the logs of the customers' RADIS processes (one file per company)
+      - saas-logs:/app/src/saas-logs
+    ports:
+      - "8000:8000"
+      # firewall syslog (devices usually send to 514; the app listens on 5514 as non-root)
+      - "514:5514/udp"
+      - "514:5514/tcp"
+      # Postfix check_policy_service (Email security → own mail server). Loopback by
+      # default; set EMAIL_POLICY_PUBLISH_IP=0.0.0.0 (or the LAN address) when the MTA is
+      # another machine, and allow only that MTA in the host/cloud firewall — on Docker
+      # Desktop (Windows/macOS) the container sees every client as the Docker gateway,
+      # so EMAIL_POLICY_ALLOW cannot tell MTAs apart there.
+      - "${EMAIL_POLICY_PUBLISH_IP:-127.0.0.1}:10040:10040"
+      # v9.7.2 remote-access VPN server (Administration -> VPN -> Remote access -> Start VPN server): its UDP port.
+      # Nothing listens on it until the server is started in the console. The sidecar (sentinel-vpn) shares this
+      # container's network, so the port and ip_forward have to be set here.
+      - "${VPN_SERVER_PORT:-51820}:${VPN_SERVER_PORT:-51820}/udp"
+    sysctls:
+      - net.ipv4.ip_forward=1
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health', timeout=3).status==200 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # v9.35.0 - optional HTTPS on 443 (profile "https"): a Caddy reverse proxy that automatically gets and renews
+  # a Let's Encrypt certificate for SERVER_ADDRESS and proxies to the console. Enabled by install.sh/set-address.sh
+  # --https (which sets COMPOSE_PROFILES=https in .env). Needs a DOMAIN (not an IP) and ports 80+443 open to the
+  # internet. Do NOT run on the same host as sentinel-waf (both want 80/443).
+  caddy:
+    profiles: ["https"]
+    image: caddy:2.8
+    container_name: radis-caddy
+    restart: unless-stopped
+    depends_on:
+      sentinel-api:
+        condition: service_healthy
+    environment:
+      RADIS_DOMAIN: ${SERVER_ADDRESS:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Optional WAF gateway (nginx + ModSecurity + OWASP CRS) managed by RADIS.
+  # Register it under WAF → Gateways, put the token in .env as WAF_GATEWAY_TOKEN, then:
+  #     docker compose --profile waf up -d --build
+  # For production run it on a separate DMZ server instead: gateway/setup-waf.sh
+  sentinel-waf:
+    profiles: ["waf"]
+    build: ./gateway
+    image: sentinel-waf-gateway:latest
+    container_name: sentinel-waf
+    restart: unless-stopped
+    depends_on:
+      sentinel-api:
+        condition: service_healthy
+    environment:
+      GUARDLYNX_URL: http://sentinel-api:8000
+      GATEWAY_TOKEN: ${WAF_GATEWAY_TOKEN:-}
+      # GeoIP: WAF_GEOIP_DIR = folder holding GeoLite2-Country.mmdb / GeoLite2-City.mmdb / dbip-country-lite*.mmdb
+      WAF_GEOIP_PATH: /etc/nginx/geoip
+    ports:
+      # WAF_BIND_IP publishes on one address only (e.g. the public NIC), next to another web server
+      - "${WAF_BIND_IP:-0.0.0.0}:${WAF_HTTP_PORT:-80}:80"
+      - "${WAF_BIND_IP:-0.0.0.0}:${WAF_HTTPS_PORT:-443}:443"
+    volumes:
+      - waf-logs:/var/log/sentinel-waf
+      - waf-state:/var/lib/sentinel-waf
+      - ${WAF_GEOIP_DIR:-./gateway/geoip}:/etc/nginx/geoip:ro
+
+  # v9.1 — optional site-to-site VPN (Administration → VPN connections): WireGuard / OpenVPN /
+  # IPsec IKEv2 client that lets RADIS reach databases, servers and devices inside your LAN.
+  # The sidecar JOINS the API container's network namespace, so the tunnel interfaces and routes
+  # it creates apply to the API process while the API's port mappings above stay exactly as they
+  # are — `docker compose up -d` without the profile is unchanged for installations without VPN.
+  #     sudo bash vpn/setup-vpn.sh                      # checks tun / WireGuard module, writes VPN_CONTROL_TOKEN
+  #     docker compose --profile vpn up -d --build      # or: podman-compose --profile vpn up -d --build
+  # Re-run that command whenever sentinel-api is re-created (it must follow the API's namespace).
+  # The control endpoint is loopback-only (127.0.0.1:8470 inside the shared namespace) and needs
+  # VPN_CONTROL_TOKEN from .env on both sides.
+  sentinel-vpn:
+    profiles: ["vpn"]
+    build: ./vpn
+    image: sentinel-vpn:latest
+    container_name: sentinel-vpn
+    restart: unless-stopped
+    network_mode: "service:sentinel-api"
+    depends_on:
+      sentinel-api:
+        condition: service_started
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    # no `sysctls:` / `ports:` here — Docker refuses both for a container that shares another
+    # container's network namespace; the API service above keeps publishing 8000/514/10040
+    environment:
+      VPN_CONTROL_TOKEN: ${VPN_CONTROL_TOKEN:-}
+      VPN_CONTROL_PORT: ${VPN_CONTROL_PORT:-8470}
+    tmpfs:
+      # live tunnel configuration (keys) only ever lives here, never on disk
+      - /run/vpn:mode=700,size=16m
+
+volumes:
+  tenant-mqtt:
+  saas-logs:
+  # v9.33.0: agent-releases volume removed - the agent store is now the host folder ./agent-store
+  backup-staging:
+  caddy-data:       # v9.35.0: Caddy's Let's Encrypt certificates (keep this so certs survive restarts)
+  caddy-config:
+  waf-logs:
+  waf-state:
+  postgres-data:
+  mosquitto-config:
+  mosquitto-data:
+  mosquitto-log:

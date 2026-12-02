@@ -1,0 +1,10 @@
+/* Remove agent (v9.2.1) — tokens from Console.css; light, dark and zg themes follow the tokens. */
+.rm-agent { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--s2); min-width: 0; }
+.rm-agent-btn { display: inline-flex; align-items: center; gap: 6px; }
+.rm-agent-confirm { text-align: left; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); max-width: 520px;
+  border: 1px solid var(--danger); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: 13px; }
+.rm-agent-confirm p { margin: 0; }
+.rm-agent-confirm label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.rm-agent-confirm code { font-size: 12px; }
+.rm-agent-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+@media (max-width: 768px) { .rm-agent-confirm { max-width: 100%; } }

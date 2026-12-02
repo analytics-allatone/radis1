@@ -1,0 +1,39 @@
+/* WAF → Logs (v9.0): container output view, live tail; Gateways: last outage. Uses the phi.css tokens. */
+
+.wlc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.wlc-live { display: inline-flex; align-items: center; gap: 6px; }
+.wlc-live[aria-pressed="true"] { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+.wlc-live[aria-pressed="true"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+  animation: wo-blink 1.2s ease-in-out infinite; }
+
+.wlc-box { background: var(--sunken); border: 1px solid var(--border); border-radius: var(--r-md, 8px); padding: var(--s2) var(--s3);
+  max-height: 70vh; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  line-height: 1.5; }
+.wlc-line { display: grid; grid-template-columns: max-content max-content max-content minmax(0, 1fr); gap: 0 10px; padding: 2px 0;
+  border-bottom: 1px dashed var(--border); align-items: baseline; }
+.wlc-line:last-child { border-bottom: 0; }
+.wlc-ts { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wlc-gw { color: var(--muted); white-space: nowrap; }
+.wlc-count { font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 2ch; }
+.wlc-msg { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); min-width: 0; }
+.wlc-last { color: var(--muted); }
+.wlc-error .wlc-msg { color: var(--danger); }
+.wlc-warn .wlc-msg { color: var(--warning); }
+.wlc-empty { color: var(--muted); padding: var(--s3) 0; font-family: inherit; }
+
+/* WAF → Gateways: last outage between the node and RADIS */
+.wg-outage { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; max-width: 46ch; }
+.wg-outage-head { font-size: 12.5px; font-weight: 600; color: var(--warning); overflow-wrap: anywhere; }
+.wg-outage-head.old { color: var(--muted); font-weight: 500; }
+.wg-outage code, .wg-hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+  background: var(--sunken); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+.wg-fix summary { font-size: 12px; color: var(--muted); cursor: pointer; overflow-wrap: anywhere; }
+.wg-fix[open] summary { margin-bottom: 2px; }
+.wg-hint { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; max-width: 46ch; margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .wlc-line { grid-template-columns: max-content minmax(0, 1fr); }
+  .wlc-line .wlc-ts { grid-column: 1 / -1; }
+  .wlc-line .wlc-gw { display: none; }
+  .wlc-box { max-height: 60vh; }
+}

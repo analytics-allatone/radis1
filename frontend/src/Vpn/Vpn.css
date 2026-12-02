@@ -1,0 +1,50 @@
+/* VPN connections (v9.1). Builds on Console.css, WafOps.css, Cloud.css and the phi.css tokens. */
+.vp-page .cs-card h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.vp-sidecar.ok { border-color: var(--success); }
+.vp-sidecar.bad { border-color: var(--danger); }
+.vp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px var(--s4); font-size: 12.5px; color: var(--text); }
+.vp-facts b { color: var(--muted); font-weight: 600; margin-right: 6px; }
+.vp-err { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.vp-fix { color: var(--text); }
+.vp-modes { display: flex; gap: 6px; }
+.vp-modes .cs-btn[aria-checked="true"] { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft, transparent); }
+.vp-test { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: var(--s3); align-items: end; }
+.vp-test .cs-btn { width: auto; }
+.vp-result { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3); font-size: 12.5px; display: flex; flex-direction: column; gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.vp-result.ok { border-color: var(--success); background: var(--success-soft); }
+.vp-result.bad { border-color: var(--danger); background: var(--danger-soft); }
+.vp-h3 { margin: var(--s2) 0 0; font-size: var(--text-sm); color: var(--muted); }
+.vp-log { max-height: 320px; }
+.vp-link { font: inherit; background: none; border: 0; padding: 0; color: var(--text); cursor: pointer; text-align: left; }
+.vp-link:hover, .vp-link[aria-current="true"] { color: var(--accent); }
+.vp-selected td { background: var(--accent-soft, var(--sunken)); }
+.vp-routes { max-width: 220px; }
+.vp-page code { font-size: 11.5px; background: var(--sunken); padding: 1px 4px; border-radius: 4px; }
+@media (max-width: 640px) {
+  .vp-test { grid-template-columns: 1fr; }
+  .vp-facts { grid-template-columns: 1fr; }
+}
+
+/* banner shown on pages that monitor a host behind a tunnel that is down (DB health) */
+.vp-banner { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; padding: 10px 14px; border: 1px solid var(--danger); border-radius: var(--r-md);
+  background: var(--danger-soft); color: var(--text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.vp-banner svg { flex: 0 0 auto; margin-top: 2px; color: var(--danger); }
+.vp-banner a { color: var(--accent); font-weight: 600; }
+
+/* v9.1.x: tabs (Site-to-site / Remote access) and the remote-access server tab */
+.vp-tabs { display: flex; gap: var(--s2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.vp-tab-btn { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s4); border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+.vp-tab-btn:hover { color: var(--text); }
+.vp-tab-btn.is-active { color: var(--accent); border-bottom-color: var(--accent); }
+.vp-tab { display: flex; flex-direction: column; gap: var(--s4); }
+.vp-revoked td { color: var(--muted); }
+.vp-ident { max-width: 220px; }
+.vp-qr { display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s3); background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r-md); align-self: center; }
+.vp-qr .cs-sub { color: #444; }
+.vp-handout { min-height: 180px; }
+.cs-msg-warn { background: var(--warning-soft); color: var(--warning); }
+.vp-enroll .wo-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 8px 0; }
+.vp-enroll-notes { margin: 8px 0 0; padding-left: 1.2em; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }

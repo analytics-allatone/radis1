@@ -1,0 +1,35 @@
+/* Real-time statistics tab */
+.rt { display: flex; flex-direction: column; gap: var(--s4); text-align: left; }
+.rt-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.rt-title { display: flex; align-items: center; gap: var(--s3); }
+.rt-title > svg { font-size: 24px; color: var(--accent); }
+.rt-title strong { display: block; font-size: var(--text-lg); }
+.rt-sub { color: var(--muted); font-size: 12px; }
+.rt-controls { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.rt-every { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.rt-every select { font: inherit; font-size: 12.5px; padding: 3px 6px; border-radius: var(--r-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.rt-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 72px; }
+.rt-btn { width: 32px; height: 30px; display: grid; place-items: center; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); cursor: pointer; }
+.rt-btn:hover { background: var(--sunken); }
+.rt-health { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 10px; border-radius: var(--r-full); }
+.rt-health-ok { background: var(--success-soft); color: var(--success); }
+.rt-health-warn { background: var(--warning-soft); color: var(--warning); }
+.rt-health-bad { background: var(--danger-soft); color: var(--danger); }
+.rt-err { background: var(--danger-soft); color: var(--danger); border-radius: var(--r-md); padding: var(--s3); font-size: var(--text-sm); }
+.rt-empty { color: var(--muted); font-size: var(--text-sm); }
+
+.rt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s4); }
+.rt-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s4) var(--s4) var(--s3); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rt-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.rt-value { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rt-delta { font-size: 12px; color: var(--muted); }
+.rt-delta-good { color: var(--success); }
+.rt-delta-bad { color: var(--danger); }
+.rt-spark { margin-top: 4px; min-height: 46px; }
+.rt-foot { font-size: 10.5px; color: var(--muted); }
+.rt-updated { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* v9.5.1: DB health → Sessions → Start the inspector now */
+.dbs-restore { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s2); }
+.dbs-restore .dbs-ok { color: var(--success); font-weight: 600; }
+.dbs-restore .dbs-bad { color: var(--danger); font-weight: 600; }

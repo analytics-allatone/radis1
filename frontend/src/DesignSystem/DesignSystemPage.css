@@ -1,0 +1,343 @@
+/* ─────────────────────────────────────────────────────────────
+   The design system page.
+
+   Written with the tokens it documents — no value on this page is
+   allowed to be a number nobody else in the app is using.
+   ───────────────────────────────────────────────────────────── */
+
+.ds-page {
+  /* App.css centres everything under .App; a reference page is read, not
+     admired, so it is set left like the rest of the product. */
+  text-align: left;
+  min-height: 100vh;
+  padding: var(--s6) var(--page-pad) var(--s8);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ds-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s5);
+  max-width: var(--container-app);
+  margin: 0 auto var(--s7);
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--border);
+}
+
+.ds-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.ds-eyebrow {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-title {
+  margin-top: var(--s2);
+  font-size: clamp(var(--text-lg), 6vw, var(--text-xl));
+}
+
+.ds-lead {
+  max-width: 62ch;
+  margin-top: var(--s4);
+  color: var(--muted);
+}
+
+.ds-page main {
+  max-width: var(--container-app);
+  margin: 0 auto;
+}
+
+.ds-page main:focus {
+  outline: none;
+}
+
+.ds-section {
+  margin-bottom: var(--s8);
+}
+
+.ds-section-title {
+  font-size: var(--text-lg);
+}
+
+.ds-section-note {
+  max-width: 62ch;
+  margin-top: var(--s3);
+  margin-bottom: var(--s5);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.ds-group {
+  margin-bottom: var(--s6);
+}
+
+.ds-group-title {
+  font-size: var(--text-md);
+}
+
+.ds-group-title--spaced {
+  margin-top: var(--s6);
+}
+
+.ds-group-note {
+  margin: var(--s2) 0 var(--s4);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* ── swatches ───────────────────────────────────────────────── */
+
+.ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(233px, 1fr));
+  gap: var(--s4);
+}
+
+.ds-swatch {
+  display: flex;
+  gap: var(--s4);
+  margin: 0;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.ds-swatch-chip {
+  flex: 0 0 auto;
+  width: var(--s7);
+  height: var(--s7);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.ds-swatch figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.ds-swatch-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ds-swatch-value {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+.ds-swatch-use {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* ── the measured pairs ─────────────────────────────────────── */
+
+.ds-table code {
+  font-size: var(--text-sm);
+}
+
+.ds-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pair-sample {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── type ───────────────────────────────────────────────────── */
+
+.ds-type-row {
+  display: grid;
+  grid-template-columns: 1fr 1.618fr;
+  gap: var(--s5);
+  align-items: baseline;
+  padding: var(--s4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ds-type-row:last-child {
+  border-bottom: 0;
+}
+
+.ds-type-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.ds-type-sample {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── space, radius, depth ───────────────────────────────────── */
+
+.ds-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(377px, 1fr));
+  gap: var(--s5);
+  margin-bottom: var(--s5);
+  align-items: start;
+}
+
+.ds-columns > * {
+  min-width: 0;
+}
+
+.ds-space-row {
+  display: grid;
+  grid-template-columns: var(--s8) 1fr var(--s7);
+  gap: var(--s4);
+  align-items: center;
+  padding: var(--s2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.ds-space-bar {
+  height: var(--s4);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+}
+
+.ds-radii {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+}
+
+.ds-radius {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.ds-radius-box {
+  width: var(--s7);
+  height: var(--s7);
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+}
+
+.ds-shadows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+}
+
+.ds-shadow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s8);
+  height: var(--s7);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* ── component gallery ──────────────────────────────────────── */
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.ds-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin-top: var(--s4);
+}
+
+.ds-skeleton-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+@media (max-width: 610px) {
+  .ds-type-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-space-row {
+    grid-template-columns: var(--s7) 1fr auto;
+  }
+}
+
+/* v9.18.0 - toolbar, click-to-copy swatches, playground; and the page as a tab inside Settings */
+.ds-embedded { min-height: 0; padding: 0; background: transparent; }
+.ds-embedded .ds-head { border-radius: var(--r-lg); padding: var(--s6); background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: var(--on-primary, #fff); }
+.ds-embedded .ds-head .ds-eyebrow, .ds-embedded .ds-head .ds-lead, .ds-embedded .ds-head .ds-title { color: inherit; }
+.ds-toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; padding: var(--s3) 0; margin: var(--s4) 0;
+  background: var(--bg); border-bottom: 1px solid var(--border); }
+.ds-play-group { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.ds-chip { min-height: 36px; padding: 0 var(--s4); border: 1px solid var(--border-strong); border-radius: var(--r-full); background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-sm);
+  cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+.ds-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ds-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+.ds-chip:focus-visible, .ds-swatch-copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ds-find { display: flex; align-items: center; gap: var(--s2); border: 1px solid var(--border-strong); border-radius: var(--r-full); padding: 0 var(--s3); background: var(--surface); min-width: 0; flex: 0 1 280px; }
+.ds-find input { border: 0; background: transparent; color: var(--text); font: inherit; min-height: 36px; min-width: 0; width: 100%; outline: none; }
+.ds-find:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.ds-swatch-copy { padding: 0; cursor: copy; position: relative; transition: transform .14s ease, box-shadow .14s ease; }
+.ds-swatch { transition: border-color .14s ease, box-shadow .14s ease; }
+.ds-swatch:hover { border-color: var(--accent); box-shadow: var(--sh1); }
+.ds-swatch-copy:hover { transform: translateY(-2px) scale(1.02); box-shadow: var(--sh2); }
+.ds-copied { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; font-weight: 600;
+  border-radius: inherit; }
+.ds-play { display: grid; gap: var(--s4); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s5); background: var(--surface); }
+.ds-play-controls { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: flex-end; }
+.ds-play-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); color: var(--muted); min-width: 0; }
+.ds-play-field select, .ds-play-field input { min-height: 40px; border: 1px solid var(--border-strong); border-radius: var(--r-md); padding: 0 var(--s3); background: var(--surface); color: var(--text); font: inherit; min-width: 0; }
+.ds-play-stage { min-height: 140px; display: flex; align-items: center; justify-content: center; padding: var(--s5); border-radius: var(--r-md);
+  background-color: var(--bg); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 16px 16px; }
+.ds-play-code { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; }
+.ds-play-code code { font-size: var(--text-sm); padding: var(--s2) var(--s3); background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); overflow-wrap: anywhere; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .ds-chip, .ds-swatch-copy { transition: none; } .ds-chip:hover, .ds-swatch-copy:hover { transform: none; } }

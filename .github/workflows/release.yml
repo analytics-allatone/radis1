@@ -1,0 +1,161 @@
+name: Release
+
+# Build RADIS and publish a GitHub Release automatically.
+#
+#   push to `development`  ->  FAST source build (readable code, no Nuitka), published as a *pre-release*
+#                             tagged v<VERSION>-dev and rebuilt on every push (a rolling dev build).
+#   push to `main`         ->  the fully COMPILED (Nuitka) build, published as release v<VERSION>.
+#                             Idempotent: only a VERSION bump cuts a new one, so routine pushes don't re-release.
+#
+# Can also be run by hand from the Actions tab (pick the build kind, override the version, or tick *fast*).
+# It runs tools/release-github.sh, which builds the server image + runtime bundle + installer and uploads them
+# with the built-in GITHUB_TOKEN — no external host or PAT. Optional repo settings:
+#   - secret  RADIS_LICENSE_PUBKEY : baked into the image if your build needs a license public key
+#   - var     NUITKA_JOBS          : cap compiler parallelism if a compiled build ever runs out of memory (e.g. "2")
+
+on:
+  push:
+    branches: [main, development]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (default: the VERSION file)"
+        required: false
+      build_kind:
+        description: "Build kind"
+        type: choice
+        default: auto
+        options: [auto, nuitka, source]
+      fast:
+        description: "Fast build (skip the ~300MB headless Chromium / VAPT screenshots)"
+        type: boolean
+        default: false
+
+# Allow the job to create tags and releases with the automatic GITHUB_TOKEN.
+permissions:
+  contents: write
+
+# Serialise releases per branch; never cancel one that may already be publishing.
+concurrency:
+  group: radis-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install API deps
+        run: pip install -r requirements.txt
+      - name: Import-check the API (no DB needed)
+        working-directory: src
+        env:
+          APP_ENV: development
+        run: python -c "import main"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend tests + build
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          CI=true npm test -- --watchAll=false
+          npm run build
+
+  release:
+    name: Build & publish release
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plan the release
+        id: plan
+        run: |
+          BRANCH="${{ github.ref_name }}"
+          V="${{ github.event.inputs.version }}"
+          [ -n "$V" ] || V="$(tr -d ' \t\r\n' < VERSION)"
+          case "$V" in
+            [0-9]*.[0-9]*.[0-9]*) : ;;
+            *) echo "::error::VERSION '$V' is not X.Y.Z"; exit 1 ;;
+          esac
+          # choose the build: explicit input wins, else main=compiled / anything else=source
+          KIND="${{ github.event.inputs.build_kind }}"
+          if [ -z "$KIND" ] || [ "$KIND" = "auto" ]; then
+            if [ "$BRANCH" = "main" ]; then KIND="nuitka"; else KIND="source"; fi
+          fi
+          if [ "$KIND" = "source" ]; then
+            RELVER="${V}-dev"; FLAGS="--source --prerelease"; GUARD="false"   # rolling dev pre-release
+          else
+            RELVER="$V"; FLAGS="";                        GUARD="true"        # compiled, release once per version
+          fi
+          [ "${{ github.event.inputs.fast }}" = "true" ] && FLAGS="$FLAGS --fast"
+          {
+            echo "relver=$RELVER"
+            echo "flags=$FLAGS"
+            echo "guard=$GUARD"
+            echo "kind=$KIND"
+          } >> "$GITHUB_OUTPUT"
+          echo "Branch '$BRANCH' -> build=$KIND, tag v$RELVER, idempotent=$GUARD, flags='$FLAGS'"
+
+      - name: Release already exists?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTS=false
+          if [ "${{ steps.plan.outputs.guard }}" = "true" ] \
+             && gh release view "v${{ steps.plan.outputs.relver }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            EXISTS=true
+            echo "::notice::Release v${{ steps.plan.outputs.relver }} already exists — skipping build."
+          fi
+          echo "exists=$EXISTS" >> "$GITHUB_OUTPUT"
+
+      - name: Free up disk space
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          # The image + its tarball are large; reclaim space the runner wastes on unused toolchains.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
+                      /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" /opt/hostedtoolcache/CodeQL || true
+          sudo docker system prune -af || true
+          df -h /
+
+      - name: Build and publish the release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOCKER_BUILDKIT: "1"
+          RADIS_LICENSE_PUBKEY: ${{ secrets.RADIS_LICENSE_PUBKEY }}
+          NUITKA_JOBS: ${{ vars.NUITKA_JOBS }}
+          RELVER: ${{ steps.plan.outputs.relver }}
+          FLAGS: ${{ steps.plan.outputs.flags }}
+        run: |
+          # FLAGS holds only fixed tokens (--source/--prerelease/--fast); word-splitting them is intended.
+          # shellcheck disable=SC2086
+          bash tools/release-github.sh "$RELVER" --repo "$GITHUB_REPOSITORY" $FLAGS
+
+      - name: Summary
+        if: always()
+        env:
+          RELVER: ${{ steps.plan.outputs.relver }}
+          KIND: ${{ steps.plan.outputs.kind }}
+          EXISTS: ${{ steps.check.outputs.exists }}
+        run: |
+          if [ "$EXISTS" = "true" ]; then
+            echo "Version **v$RELVER** was already released — nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            REL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/v$RELVER"
+            DL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/v$RELVER"
+            echo "Published **RADIS v$RELVER** ($KIND build) → $REL" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Install / update: \`curl -fsSL $DL/install.sh | sudo bash -s -- <domain-or-ip>\`" >> "$GITHUB_STEP_SUMMARY"
+          fi

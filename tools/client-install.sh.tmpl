@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# RADIS one-command install (generated for version @VERSION@). Downloads the pre-built, COMPILED image and the
+# runtime bundle from @BASEURL@, installs Docker if needed, and starts everything. Zero manual setup.
+#
+#   curl -fsSL @BASEURL@/install.sh | sudo bash -s -- radis.example.com
+#   curl -fsSL @BASEURL@/install.sh | sudo bash -s -- 137.23.38.11
+#   curl -fsSL @BASEURL@/install.sh | sudo bash                       # auto-detect the public IP
+#
+# The image carries the server as native .so (no readable source). PostgreSQL and MQTT run as their own
+# containers. Install location: /opt/radis (override with RADIS_DIR=/path).
+set -uo pipefail
+VERSION="@VERSION@"
+BASE="@BASEURL@"
+DIR="${RADIS_DIR:-/opt/radis}"
+log()  { printf ">> %s\n" "$*"; }
+die()  { printf "\n[ERROR] %s\n" "$*" >&2; exit 1; }
+[[ ${EUID:-$(id -u)} -eq 0 || ${RADIS_ALLOW_NONROOT:-0} == 1 ]] || die "run as root: curl -fsSL $BASE/install.sh | sudo bash -s -- <domain-or-ip>"
+
+# 1. Docker
+if ! (command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1); then
+    log "Installing Docker..."
+    curl -fsSL https://get.docker.com | sh || die "Docker install failed"
+    systemctl enable --now docker 2>/dev/null || true
+fi
+
+# 2. download the compiled image + runtime bundle
+mkdir -p "$DIR" && cd "$DIR" || die "cannot use $DIR"
+log "Downloading RADIS $VERSION from $BASE ..."
+curl -fL --retry 3 -o radis-runtime.tar.gz "$BASE/radis-runtime-$VERSION.tar.gz" || die "could not download the runtime bundle"
+curl -fL --retry 3 -o radis-api.tar.gz     "$BASE/radis-api-$VERSION.tar.gz"     || die "could not download the image"
+
+# 3. unpack the runtime (no source - just compose, configs and the ops scripts) and load the image
+log "Unpacking..."
+tar xzf radis-runtime.tar.gz --strip-components=1 -C "$DIR" || die "could not unpack the runtime bundle"
+log "Loading the RADIS image (compiled server, no readable source)..."
+gunzip -c radis-api.tar.gz | docker load || die "could not load the image"
+rm -f radis-api.tar.gz radis-runtime.tar.gz
+
+# 4. configure + start everything (writes .env, opens the firewall, docker compose up -d)
+bash tools/prod-setup.sh "$@" || die "startup failed"

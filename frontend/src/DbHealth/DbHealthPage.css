@@ -1,0 +1,1539 @@
+/* ─────────────────────────────────────────────────────────────
+   Stored database health record. One page per database, reached from a service
+   name in the dashboard's services panel.
+
+   The page shows whatever the engine sent, so the styling has to stay generic:
+   a card is a card whether it holds three fields or a forty-row table. What the
+   design does carry is state — healthy, watch, critical, not-inspected — in the
+   accent of the hero, the stat cards and the chips, so the shape of the page is
+   readable before a single number is.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-page {
+  --dbh-ink: var(--text);
+  --dbh-text: var(--text);
+  --dbh-dim: var(--muted);
+  --dbh-faint: var(--muted);
+  --dbh-line: var(--border);
+  --dbh-line-soft: var(--border);
+  --dbh-surface: var(--surface);
+  --dbh-accent: var(--accent);
+  --dbh-ok: var(--success);
+  --dbh-warn: var(--warning);
+  --dbh-bad: var(--danger);
+  --dbh-radius: var(--r-lg);
+  --dbh-shadow: var(--sh2);
+  --dbh-mono: var(--font-mono);
+
+  min-height: 100vh;
+  padding: 22px 22px 56px;
+  box-sizing: border-box;
+  background: var(--bg);
+  /* App.css still carries Create React App's starter `.App { text-align:
+     center }`, which centres every paragraph this page writes. */
+  text-align: left;
+  font-family: var(--font-body);
+  color: var(--dbh-ink);
+}
+
+.dbh-mono {
+  font-family: var(--font-mono);
+  font-size: 0.96em;
+}
+
+/* ── hero ───────────────────────────────────────────────────── */
+
+.dbh-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--dbh-line);
+  border-radius: var(--dbh-radius);
+  background: var(--dbh-surface);
+  box-shadow: var(--dbh-shadow);
+  overflow: hidden;
+}
+
+/* The stripe is the page's mood in one line: it takes the health tone. */
+.dbh-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--dbh-accent), #8e7cf5 45%, #58c4f0);
+}
+
+.dbh-head-main {
+  /* Takes the room it needs and gives the rest back, so the controls beside
+     it get a full row instead of a column they have to stack inside. */
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+
+
+.dbh-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.dbh-badge {
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.dbh-badge--ok {
+  border-color: #a9e9c8;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.dbh-badge--warn {
+  border-color: #fbdfa8;
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.dbh-badge--bad {
+  border-color: #fbc9c7;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.dbh-badge--muted {
+  border-color: var(--dbh-line);
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+/* The meta line reads as a row of facts, not a run-on sentence. */
+.dbh-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+  color: var(--dbh-dim);
+  font-size: 12px;
+}
+
+.dbh-engine {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ece9ff, #e4f1ff);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* One fact per pill: a key in small caps, the value beside it. */
+.dbh-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--dbh-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--dbh-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dbh-meta-key {
+  color: var(--dbh-faint);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dbh-meta--soft {
+  border-style: dashed;
+  background: transparent;
+  color: var(--dbh-faint);
+  font-weight: 500;
+}
+
+/* ── the two query options ──────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────
+   The two query controls
+
+   They used to sit in a bordered, filled box of their own inside the header
+   card — a box inside a box — which made a pair of small inputs look like a
+   panel and pushed the Load button onto a line by itself. They are controls,
+   not a section: a single row on the header's baseline, no container.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-controls {
+  display: flex;
+  /* Login.css, Register.css and forgot-page.css each declare a bare
+     `form { display: flex; flex-direction: column }`, and CRA bundles every
+     stylesheet into one cascade — so every form in the app is a column,
+     including this toolbar. Said explicitly here rather than inherited.
+     A wrapping flex item can also be squeezed to its widest single child,
+     which is the other half of why these three stacked. */
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: var(--s4);
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* Below this the header is a column anyway, and so are the controls. */
+@media (max-width: 760px) {
+  .dbh-controls {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+}
+
+.dbh-ctl {
+  display: grid;
+  grid-template-areas:
+    "label label"
+    "input hint";
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: var(--s2);
+}
+
+/* Matches the uppercase keys on the fact pills just above it. */
+.dbh-ctl-label {
+  grid-area: label;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dbh-ctl-input {
+  grid-area: input;
+  width: 78px;
+  height: 36px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--t-hover) var(--ease), box-shadow var(--t-hover) var(--ease);
+}
+
+.dbh-ctl-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.dbh-ctl-input:focus-visible {
+  border-color: var(--accent);
+  /* the shared focus token, not a hardcoded purple that ignores the theme */
+  box-shadow: 0 0 0 3px var(--focus);
+  outline: none;
+}
+
+.dbh-ctl-hint {
+  grid-area: hint;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Given the height of the field beside it, so the row shares one baseline. */
+.dbh-ctl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 36px;
+  color: var(--text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.dbh-ctl-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dbh-ctl-check:has(input:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.dbh-load {
+  min-height: 36px;
+}
+
+
+/* ── states ─────────────────────────────────────────────────── */
+
+.dbh-status {
+  margin-top: 40px;
+  padding: 26px;
+  border: 1px dashed var(--dbh-line);
+  border-radius: var(--dbh-radius);
+  background: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  color: var(--dbh-dim);
+  font-size: 13px;
+}
+
+.dbh-status--error {
+  border-style: solid;
+  border-color: #fbc9c7;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ── not-inspected notice ───────────────────────────────────── */
+
+.dbh-notice {
+  display: flex;
+  gap: 13px;
+  margin-top: 16px;
+  padding: 15px 17px;
+  border: 1px solid #fbdfa8;
+  border-radius: var(--dbh-radius);
+  background: linear-gradient(180deg, #fffdf6, #fff8ea);
+  box-shadow: var(--dbh-shadow);
+}
+
+.dbh-notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--dbh-warn);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 4px rgba(247, 144, 9, 0.14);
+}
+
+.dbh-notice-body {
+  min-width: 0;
+}
+
+.dbh-notice-title {
+  margin: 1px 0 5px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #7a4a06;
+}
+
+.dbh-notice-detail {
+  margin: 0;
+  color: #8a6534;
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.dbh-notice-target {
+  margin: 8px 0 0;
+  color: #a1793f;
+  font-size: 11.5px;
+}
+
+/* ── what the agent did ─────────────────────────────────────── */
+
+.dbh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.dbh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 1px solid var(--dbh-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--dbh-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+}
+
+.dbh-chip-key {
+  color: var(--dbh-faint);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dbh-chip--ok {
+  border-color: #b7ebd0;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.dbh-chip--warn {
+  border-color: #fbdfa8;
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.dbh-chip--bad {
+  border-color: #fbc9c7;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.dbh-chip--muted {
+  color: var(--dbh-dim);
+}
+
+/* ── time series picker ─────────────────────────────────────── */
+
+.dbh-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 6px;
+  border: 1px solid var(--dbh-line);
+  border-radius: 999px;
+  background: var(--surface);
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: var(--dbh-shadow);
+}
+
+.dbh-history-item {
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dbh-dim);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dbh-history-item:hover {
+  background: var(--accent-soft);
+  color: var(--dbh-accent);
+}
+
+.dbh-history-item.active {
+  background: var(--dbh-accent);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(102, 84, 232, 0.4);
+}
+
+/* ── headline numbers ───────────────────────────────────────── */
+
+.dbh-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 11px;
+  margin-top: 16px;
+}
+
+.dbh-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--dbh-line);
+  border-radius: 12px;
+  background: var(--dbh-surface);
+  box-shadow: var(--dbh-shadow);
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.dbh-stat:hover {
+  transform: translateY(-1px);
+  border-color: var(--border);
+}
+
+/* A hairline of colour beats a whole coloured card: the number stays the
+   loudest thing on the tile. */
+.dbh-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--bg);
+}
+
+.dbh-stat--ok::before {
+  background: var(--dbh-ok);
+}
+
+.dbh-stat--warn::before {
+  background: var(--dbh-warn);
+}
+
+.dbh-stat--bad::before {
+  background: var(--dbh-bad);
+}
+
+.dbh-stat-label {
+  color: var(--dbh-faint);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.dbh-stat-value {
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.dbh-stat--ok .dbh-stat-value {
+  color: var(--success);
+}
+
+.dbh-stat--warn .dbh-stat-value {
+  color: var(--warning);
+}
+
+.dbh-stat--bad .dbh-stat-value {
+  color: var(--danger);
+}
+
+.dbh-stat-sub {
+  color: var(--dbh-faint);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* ── checks ─────────────────────────────────────────────────── */
+
+.dbh-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.dbh-card {
+  margin: 10px 0;     
+  padding: 15px 17px 17px;
+  border: 1px solid var(--dbh-line);
+  border-radius: var(--dbh-radius);
+  background: var(--dbh-surface);
+  box-shadow: var(--dbh-shadow);
+  min-width: 0;
+}
+
+/* a card that is only a table gets the full width, so it is not squeezed */
+.dbh-cards .dbh-card:has(> .dbh-table-wrap) {
+  grid-column: 1 / -1;
+}
+
+.dbh-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dbh-line-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--dbh-ink);
+}
+
+.dbh-card-title::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--dbh-accent), #8e7cf5);
+}
+
+.dbh-card-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-sub-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  color: var(--dbh-faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.dbh-subsection:first-of-type .dbh-sub-title {
+  margin-top: 8px;
+}
+
+.dbh-empty {
+  margin: 0;
+  color: var(--dbh-faint);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.dbh-inline-list {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dbh-text);
+  overflow-wrap: anywhere;
+}
+
+/* ── field lists ────────────────────────────────────────────── */
+
+.dbh-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 20px;
+  margin: 0;
+}
+
+.dbh-field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--dbh-line-soft);
+  min-width: 0;
+}
+
+.dbh-field dt {
+  flex: none;
+  width: 44%;
+  color: var(--dbh-dim);
+  font-size: 11px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dbh-field dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--dbh-ink);
+  overflow-wrap: anywhere;
+}
+
+/* ── the empty half of the record ───────────────────────────── */
+
+
+
+.dbh-empty-fields {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--dbh-line);
+  opacity: 0.72;
+}
+
+/* ── tables ─────────────────────────────────────────────────── */
+
+.dbh-table-wrap {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--dbh-line-soft);
+  border-radius: 10px;
+}
+
+.dbh-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.dbh-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--dbh-line);
+  background: var(--sunken);
+  color: var(--dbh-dim);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dbh-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--dbh-line-soft);
+  color: var(--dbh-text);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-table tbody tr:nth-child(even) td {
+  background: var(--surface);
+}
+
+.dbh-table tbody tr:hover td {
+  background: var(--accent-soft);
+}
+
+.dbh-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ── the record, as a table ──────────────────────── */
+
+/* Deliberately not .dbh-table-wrap: that class also tells the card grid to
+   go full width, and this table already lives in a full-width card. */
+.dbh-kv-wrap {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--dbh-line-soft);
+  border-radius: 10px;
+}
+
+.dbh-kv {
+  table-layout: fixed;
+}
+
+.dbh-kv-key {
+  width: 34%;
+  color: var(--dbh-dim);
+  font-weight: 600;
+}
+
+.dbh-kv-value {
+  color: var(--dbh-ink);
+  font-weight: 550;
+}
+
+/* A field nothing was written to still gets a row — greyed, so the eye
+   skips it while the reader can still see it was asked for. */
+.dbh-kv-row--empty .dbh-kv-key,
+.dbh-kv-row--empty .dbh-kv-value {
+  color: var(--dbh-faint);
+  font-weight: 500;
+}
+
+.dbh-filter {
+  margin-left: auto;
+  width: min(220px, 45%);
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--dbh-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--dbh-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dbh-filter::placeholder {
+  color: var(--dbh-faint);
+  font-weight: 500;
+}
+
+.dbh-filter:focus {
+  border-color: var(--dbh-accent);
+  box-shadow: 0 0 0 3px rgba(102, 84, 232, 0.14);
+}
+
+.dbh-card--record .dbh-card-title {
+  gap: 10px;
+}
+
+/* ── raw JSON ───────────────────────────────────────────────── */
+
+.dbh-raw {
+  margin-top: 16px;
+}
+
+
+
+/* Dark, because it is machine output: it should not be mistaken for the
+   page's own reading of the record. */
+.dbh-raw-body {
+  margin: 12px 0 0;
+  padding: 16px 18px;
+  max-height: 460px;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--sunken);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  box-shadow: var(--dbh-shadow);
+}
+
+/* ── narrow screens ─────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .dbh-page {
+    padding: 14px 13px 40px;
+  }
+
+  .dbh-head {
+    align-items: stretch;
+  }
+
+  .dbh-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dbh-title {
+    font-size: 21px;
+  }
+
+  .dbh-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dbh-field dt {
+    width: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dbh-stat:hover {
+    transform: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Meters — a ratio against a limit
+
+   The track is a pale step of the same ramp as the fill, so an almost-empty
+   bar still reads as a bar rather than as a missing one. Severity lives in the
+   fill, and is written out beside it as well: the colour is a second channel,
+   never the only one.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-card-lead {
+  margin: -4px 0 var(--s4);
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.dbh-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s5);
+}
+
+.dbh-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+
+.dbh-meter-label {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.dbh-meter-value {
+  /* a standalone figure, so proportional digits — tabular is for columns */
+  color: var(--text);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.dbh-meter-track,
+.dbh-ts-track {
+  overflow: hidden;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+}
+
+.dbh-meter-fill,
+.dbh-ts-fill {
+  display: block;
+  height: 100%;
+  /* 4px rounded data-end, anchored flat against the baseline it grows from */
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--accent);
+  transition: width var(--t-menu) var(--ease);
+}
+
+.dbh-meter-fill--ok,
+.dbh-ts-fill--ok {
+  background: var(--success);
+}
+
+.dbh-meter-fill--warn,
+.dbh-ts-fill--warn {
+  background: var(--warning);
+}
+
+.dbh-meter-fill--bad,
+.dbh-ts-fill--bad {
+  background: var(--danger);
+}
+
+.dbh-meter-foot,
+.dbh-ts-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s2);
+}
+
+.dbh-meter-hint,
+.dbh-ts-note {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* The state in words, so the reading survives without colour. */
+.dbh-level {
+  padding: 1px var(--s2);
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.dbh-level--ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.dbh-level--warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.dbh-level--bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.dbh-level--muted {
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Tablespaces
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-ts-list {
+  display: grid;
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbh-ts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s3);
+  margin-bottom: var(--s2);
+}
+
+.dbh-ts-name {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.dbh-ts-type {
+  padding: 1px var(--s2);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.dbh-ts-figure {
+  margin-left: auto;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-ts-of {
+  color: var(--muted);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Long tables: a folded tail and a clamped cell
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-more {
+  margin-top: var(--s3);
+}
+
+/* SQL text arrives 400 characters long; it gets three lines and a tooltip
+   rather than a row tall enough to need its own scrollbar. */
+.dbh-cell--long {
+  display: -webkit-box;
+  max-width: 46ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbh-meter-fill,
+  .dbh-ts-fill {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Rankings and a small series
+
+   One hue throughout: these are magnitudes, not identities, and a ranking
+   painted in eight colours invites a reading the colours do not carry. The
+   leader keeps full strength and the tail steps back, so the shape of the
+   distribution lands before any single number does.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-rank {
+  margin-bottom: var(--s5);
+}
+
+.dbh-rank-caption {
+  margin: 0 0 var(--s4);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.dbh-rank-list {
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.dbh-rank-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: 3px;
+}
+
+.dbh-rank-label {
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The value rides the bar, so it is never the thing a tooltip hides. */
+.dbh-rank-value {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-rank-track {
+  /* 8px of bar: thin enough that the column of them reads as a shape */
+  overflow: hidden;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+}
+
+.dbh-rank-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  /* The tail is the same hue stepped back — but by opacity, not by the
+     soft token: that step is so close to the track that a bar at 90%
+     looked the same as an empty one. */
+  background: var(--accent);
+  opacity: 0.45;
+  transition: width var(--t-menu) var(--ease);
+}
+
+.dbh-rank-fill--lead {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.dbh-rank-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Archive volume per day
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-days {
+  margin-bottom: var(--s5);
+}
+
+.dbh-days-plot {
+  display: flex;
+  align-items: flex-end;
+  /* No gap between the columns: their label borders meet and read as one
+     axis line instead of four disconnected dashes under the bars. */
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbh-day {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 56px;
+  padding-inline: var(--s2);
+}
+
+.dbh-day-value {
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.dbh-day-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  /* a fixed plot height, so the columns are comparable between readings */
+  height: 108px;
+}
+
+.dbh-day-fill {
+  /* capped rather than filling its slot: the leftover is the air */
+  width: min(24px, 60%);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: var(--accent);
+  transition: height var(--t-menu) var(--ease);
+}
+
+.dbh-day-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--border);
+  width: 100%;
+  justify-content: center;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-day-name {
+  color: var(--muted);
+}
+
+.dbh-day-count {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Expiring passwords
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-expiry-list {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbh-expiry {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.dbh-expiry-user {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.dbh-expiry-status {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   The headline tiles carry their context now
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-stat-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbh-rank-fill,
+  .dbh-day-fill {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Sessions blocked
+
+   The one card on the page about somebody waiting, rather than about how
+   things have been. It gets the danger edge every other card refuses.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-card--blocked {
+  border-color: var(--danger);
+}
+
+.dbh-block-list {
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbh-block {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.dbh-block-body {
+  min-width: 0;
+}
+
+.dbh-block-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.dbh-block-user {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.dbh-block-arrow {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.dbh-block-event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.dbh-block-class {
+  padding: 1px var(--s2);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Resource limits — a bar for now, a notch for the high-water mark
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-limit-list {
+  display: grid;
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbh-limit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+
+.dbh-limit-name {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.dbh-limit-figure {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-limit-track {
+  position: relative;
+  overflow: visible;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+}
+
+.dbh-limit-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full) var(--r-sm) var(--r-sm) var(--r-full);
+  background: var(--accent);
+  transition: width var(--t-menu) var(--ease);
+}
+
+.dbh-limit-fill--ok {
+  background: var(--success);
+}
+
+.dbh-limit-fill--warn {
+  background: var(--warning);
+}
+
+.dbh-limit-fill--bad {
+  background: var(--danger);
+}
+
+/* A hairline across the track, in ink rather than in the fill's colour: it
+   marks a position, it is not another quantity. */
+.dbh-limit-peak {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.dbh-limit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s3);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Memory
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-mem-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s6);
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--dbh-line-soft);
+}
+
+.dbh-mem-total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* A share of something, not a severity: the accent, not the status ramp. */
+.dbh-ts-fill--neutral {
+  background: var(--accent);
+}
+
+.dbh-card--unusable {
+  border-color: var(--warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbh-limit-fill {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Tabs over the checks
+
+   The alarms and the figures above stay put; this is only the detail. Sticky,
+   because the page inside a tab is still long and losing the way back to the
+   other five is what makes a tabbed page worse than a list.
+   ───────────────────────────────────────────────────────────── */
+
+.dbh-tabs {
+  /* Not sticky, and deliberately so: .layout sets overflow-x: hidden, and the
+     spec turns the other axis into a scroll container when one is clipped —
+     which kills position: sticky for anything inside it. Rather than leave CSS
+     that quietly does nothing, choosing a tab scrolls the bar back into view. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s6) 0 var(--s4);
+  padding: var(--s2) 0;
+  /* the page shows through a sticky bar unless it carries its own ground */
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.dbh-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+
+.dbh-tab:hover:not(.active) {
+  background: var(--sunken);
+  color: var(--text);
+}
+
+.dbh-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.dbh-tab.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* What is inside a tab that is not open — the thing a plain tab bar hides. */
+.dbh-tab-count {
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbh-tab.active .dbh-tab-count {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbh-tab {
+    transition: none;
+  }
+}
+
+/* ── view switch: Health | Real-time | Trends ────────────────────────────── */
+.dbh-views { display: flex; gap: var(--s2); border-bottom: 1px solid var(--border); margin: var(--s3) 0 var(--s4); }
+.dbh-view { position: relative; font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--muted);
+  background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: var(--s2) var(--s3) var(--s3); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.dbh-view:hover { color: var(--text); }
+.dbh-view--on { color: var(--accent); border-bottom-color: var(--accent); }
+.dbh-view-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: dbh-pulse 2s ease-out infinite; }
+@keyframes dbh-pulse { 0% { box-shadow: 0 0 0 0 var(--success-soft); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .dbh-view-dot { animation: none; } }
+
+/* v9.6.7: "not being read yet - connect" card */
+.dbh-connect { margin: 16px 0; padding: 18px 20px; border: 1px solid var(--border, #d9dee8); border-left: 4px solid var(--accent, #2563eb); border-radius: 12px; background: var(--surface, #fff); color: var(--text, inherit); min-width: 0; }
+.dbh-connect h2 { margin: 0 0 6px; font-size: 17px; overflow-wrap: anywhere; }
+.dbh-connect p { margin: 0 0 12px; max-width: 75ch; line-height: 1.5; }
+.dbh-connect-ok { font-weight: 600; }
+.dbh-connect-actions { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -1,0 +1,107 @@
+/* v9.1 response actions: Kill confirm, Trace drawer, SIEM entity links, agent process list. */
+/* explicit text colour: an old page-level `body { color: var(--text-primary) }` (AgentDetails.css)
+   otherwise leaves inherited text pale inside the agent full view */
+.ra-procs, .ra-history, .ra-trace, .ra-confirm, .ra-procs .cs-table td { color: var(--text); }
+
+.ra-kill-btn { white-space: nowrap; }
+.ra-btn-sm { padding: 2px 8px; font-size: 12px; }
+
+.ra-confirm {
+  display: flex; flex-direction: column; gap: var(--s2);
+  border: 1px solid var(--danger); border-radius: var(--r-md); background: var(--danger-soft);
+  padding: var(--s3); font-size: var(--text-sm); color: var(--text); width: 100%; box-sizing: border-box; text-align: left;
+}
+.ra-confirm-title { font-size: var(--text-sm); }
+.ra-result-ok { color: var(--success); }
+.ra-result-partial, .ra-result-refused, .ra-result-offline { color: var(--warning); }
+.ra-result-failed { color: var(--danger); }
+.ra-hint { color: var(--muted); font-size: 12px; }
+.ra-check { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); }
+.ra-reason { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+.ra-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: var(--text-sm); }
+.ra-line code { flex-basis: 100%; }
+
+/* the action strip under a process / IP row */
+.ra-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+
+/* ── Trace drawer (full width) ─────────────────────────────────────────── */
+.ra-trace { width: min(1180px, 100vw) !important; }
+.ra-trace .gl-drawer-body { display: flex; flex-direction: column; gap: var(--s4); }
+.ra-head { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: baseline; }
+.ra-head-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ra-head-id strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-lg); overflow-wrap: anywhere; }
+.ra-head-facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 12px; color: var(--muted); }
+.ra-head-facts b { color: var(--text); font-weight: 600; }
+.ra-head-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-left: auto; align-items: center; }
+.ra-live { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: var(--r-full); padding: 2px 8px; }
+.ra-live-on { background: var(--success-soft); color: var(--success); }
+.ra-live-off { background: var(--warning-soft); color: var(--warning); }
+
+.ra-tabs { display: flex; flex-wrap: wrap; gap: var(--s1); border-bottom: 1px solid var(--border); }
+.ra-tab { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.ra-tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.ra-tab span { font-size: 11px; background: var(--sunken); border-radius: var(--r-full); padding: 0 6px; color: var(--muted); }
+
+.ra-filters { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.ra-filters input[type="search"] { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); color: var(--text); min-width: 200px; flex: 1 1 200px; }
+.ra-type { display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12px; padding: 2px 8px; border-radius: var(--r-full); border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); cursor: pointer; }
+.ra-type[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft, var(--sunken)); }
+
+/* vertical timeline */
+.ra-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; }
+.ra-timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.ra-ev { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--s2); align-items: start; padding: 6px 0; font-size: var(--text-sm); position: relative; }
+.ra-ev-icon { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--border); color: var(--muted); position: relative; z-index: 1; }
+.ra-ev-icon svg { font-size: 14px; }
+.ra-ev-process .ra-ev-icon { border-color: #a07020; color: #a07020; }
+.ra-ev-network .ra-ev-icon { border-color: #6d5ce0; color: #6d5ce0; }
+.ra-ev-file .ra-ev-icon { border-color: #8c2050; color: #8c2050; }
+.ra-ev-auth .ra-ev-icon { border-color: #2255a4; color: #2255a4; }
+.ra-ev-waf .ra-ev-icon, .ra-ev-firewall .ra-ev-icon { border-color: #0e7f94; color: #0e7f94; }
+.ra-ev-block .ra-ev-icon, .ra-ev-action .ra-ev-icon { border-color: var(--danger); color: var(--danger); }
+.ra-ev-live .ra-ev-icon { box-shadow: 0 0 0 3px var(--success-soft); }
+.ra-ev-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ra-ev-title { overflow-wrap: anywhere; }
+.ra-ev-title.ra-denied { color: var(--danger); }
+.ra-ev-sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.ra-ev-when { color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ra-ev details { font-size: 12px; }
+.ra-ev details pre { margin: 4px 0 0; font-size: 11px; background: var(--sunken); padding: var(--s2); border-radius: var(--r-sm); overflow: auto; max-height: 200px; }
+
+/* process tree */
+.ra-tree { list-style: none; margin: 0; padding: 0; }
+.ra-tree ul { list-style: none; margin: 0; padding-left: 22px; border-left: 1px dashed var(--border); }
+.ra-node { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: 4px 0; font-size: var(--text-sm); }
+.ra-node-me { font-weight: 700; color: var(--accent); }
+.ra-node code { font-size: 11.5px; color: var(--muted); }
+
+.ra-note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--border-strong); padding-left: var(--s3); }
+
+/* SIEM entity links: process / file / hash / ip in a row */
+.ra-entity { font: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: inherit; color: var(--accent); background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline dotted; text-underline-offset: 3px; overflow-wrap: anywhere; text-align: left; }
+.ra-entity:hover { text-decoration-style: solid; }
+
+/* agent full view: process list */
+.ra-procs { display: flex; flex-direction: column; gap: var(--s3); }
+.ra-procs-head { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; justify-content: space-between; }
+.ra-procs table { width: 100%; }
+
+@media (max-width: 640px) {
+  .ra-ev { grid-template-columns: 28px minmax(0, 1fr); }
+  .ra-ev-when { grid-column: 2; }
+  .ra-head-actions { margin-left: 0; }
+}
+
+/* v9.3: port / subnet links, the "in subnet" marker, trace export menu */
+.ra-addr, .ra-ports { display: inline; overflow-wrap: anywhere; }
+.ra-subnet { font-size: 0.85em; color: var(--muted); text-decoration: underline dotted; }
+.ra-subnet:hover { color: var(--accent); }
+.ra-export { position: relative; display: inline-flex; }
+.ra-export-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; min-width: 260px; max-width: calc(100vw - 32px);
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  box-shadow: var(--sh3); padding: 4px; }
+.ra-export-item { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; background: none;
+  border: none; border-radius: var(--r-sm); color: var(--text); cursor: pointer; }
+.ra-export-item:hover, .ra-export-item:focus-visible { background: var(--sunken); }
+.ra-export-item b { font-size: var(--text-sm); }
+.ra-export-item span { font-size: 11.5px; color: var(--muted); }

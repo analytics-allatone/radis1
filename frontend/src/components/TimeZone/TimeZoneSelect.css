@@ -1,0 +1,7 @@
+.tz-select { display: inline-flex; align-items: center; gap: var(--s2); flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.tz-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.tz-select select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 6px 8px; max-width: 260px; }
+.tz-compact select { max-width: 200px; padding: 5px 6px; }
+.tz-error { color: var(--danger); font-size: 12px; }
+@media (max-width: 640px) { .tz-select select { max-width: 100%; } }

@@ -1,0 +1,120 @@
+.header {
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  a{
+    text-decoration: none;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.header .nav-menu ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header .nav-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.header .nav-menu a:hover {
+  color: #3498db;
+}
+/* The Login button. Scoped to .header .nav-menu a so these win over the
+   generic `.header .nav-menu a { color: var(--text) }` rule above (which,
+   being more specific than phi.css's shared button treatment, otherwise
+   painted the label in the text colour ON TOP of the navy button
+   background - navy on navy in light mode, light on light in dark mode,
+   i.e. an invisible "Login"). Colours come from tokens so the label stays
+   readable in both themes. */
+.header .nav-menu a.nav-link-btn {
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  line-height: 1;
+
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--r-md, 8px);
+}
+
+.header .nav-menu a.nav-link-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+
+/* Mobile responsive. Every .nav-menu rule here is scoped to .header: the
+   console sidebar uses the same class, and these rules used to collapse its
+   menus to nothing on phones. */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .header .nav-menu.open {
+    max-height: 300px;
+  }
+
+
+  .header .nav-menu a {
+    display: block;
+    padding: 0.5rem 0;
+  }
+
+  .header-container {
+    padding: 1rem 1rem;
+  }
+}

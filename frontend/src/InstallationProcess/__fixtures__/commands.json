@@ -1,0 +1,98 @@
+{
+ "cards": [
+  {
+   "command": "$env:SERVER_URL='https://siem.example.com'; $env:AGENT_NAME='pc-01'; $env:ENROLL_TOKEN='Tok_en-123'; $env:GROUP_NAME='Finance'; irm https://siem.example.com/api/v1/scripts/windows_install.ps1 | iex",
+   "id": "install-windows-powershell",
+   "label": "Windows - PowerShell (Run as Administrator)",
+   "os": "windows",
+   "shell": "powershell",
+   "what": "Downloads the installer from https://siem.example.com, enrolls 'pc-01' with the one-time token, installs the agent to C:\\sentinel-agent and starts the sentinel-agent service."
+  },
+  {
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:SERVER_URL='https://siem.example.com'; $env:AGENT_NAME='pc-01'; $env:ENROLL_TOKEN='Tok_en-123'; $env:GROUP_NAME='Finance'; irm https://siem.example.com/api/v1/scripts/windows_install.ps1 | iex\"",
+   "id": "install-windows-cmd",
+   "label": "Windows - Command Prompt (cmd.exe, as Administrator)",
+   "os": "windows",
+   "shell": "cmd",
+   "what": "Downloads the installer from https://siem.example.com, enrolls 'pc-01' with the one-time token, installs the agent to C:\\sentinel-agent and starts the sentinel-agent service. Same as the PowerShell line, for a cmd.exe window."
+  },
+  {
+   "command": "curl -fsSL https://siem.example.com/api/v1/scripts/setup.sh | sudo bash -s -- --server-url https://siem.example.com --agent-name pc-01 --token Tok_en-123 --group-name Finance",
+   "id": "install-linux-bash",
+   "label": "Linux - bash as root (sudo)",
+   "os": "linux",
+   "shell": "bash",
+   "what": "Downloads setup.sh from https://siem.example.com, enrolls 'pc-01' with the one-time token, installs /usr/local/bin/sentinel-agent and starts the sentinel-agent systemd service."
+  },
+  {
+   "command": "$env:SERVER_URL='https://siem.example.com'; $env:AGENT_NAME='pc-01'; $env:ENROLL_TOKEN='Tok'; $env:GROUP_NAME=''; $env:VPN='wireguard'; irm https://siem.example.com/api/v1/scripts/windows_install.ps1 | iex",
+   "id": "vpn-windows-powershell",
+   "label": "Windows - PowerShell (Run as Administrator)",
+   "os": "windows",
+   "shell": "powershell",
+   "what": "Installs the wireguard client and the agent's own profile, then the agent, which talks to RADIS through the tunnel."
+  },
+  {
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:SERVER_URL='https://siem.example.com'; $env:AGENT_NAME='pc-01'; $env:ENROLL_TOKEN='Tok'; $env:GROUP_NAME=''; $env:VPN='wireguard'; irm https://siem.example.com/api/v1/scripts/windows_install.ps1 | iex\"",
+   "id": "vpn-windows-cmd",
+   "label": "Windows - Command Prompt (cmd.exe, as Administrator)",
+   "os": "windows",
+   "shell": "cmd",
+   "what": "Same as the PowerShell line, for a cmd.exe window."
+  },
+  {
+   "command": "curl -fsSL https://siem.example.com/api/v1/scripts/setup.sh | sudo bash -s -- --server-url https://siem.example.com --agent-name pc-01 --token Tok --vpn",
+   "id": "vpn-linux-bash",
+   "label": "Linux - bash as root (sudo)",
+   "os": "linux",
+   "shell": "bash",
+   "what": "Installs wireguard from the distro repository with the agent's profile, then the agent through the tunnel."
+  },
+  {
+   "command": "if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){ Write-Host '[uninstall] Run this in PowerShell started as Administrator (right-click Windows PowerShell - Run as administrator).' -ForegroundColor Red } else { Set-Location $env:SystemRoot; try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}; $D='C:\\sentinel-agent'; $envf=Get-Content \"$D\\.env\" -ErrorAction SilentlyContinue; $U=([string]((($envf | Where-Object {$_ -like 'SERVER_URL=*'} | Select-Object -First 1) -replace '^SERVER_URL=','') -replace '[\"'' \\t]','')).TrimEnd('/'); $H=[string]((($envf | Where-Object {$_ -like 'SERVER_IP=*'} | Select-Object -First 1) -replace '^SERVER_IP=','') -replace '[\"'' \\t]',''); if(-not $U -and $H){$U=\"http://${H}:8000\"}; $K=@{}; if($GLKeep){$K.KeepConfig=$true}; if(-not $U){$U='https://siem.example.com'}; $S=\"$env:TEMP\\gl-uninstall.ps1\"; $T=$null; if($U){ try { Invoke-WebRequest -Uri \"$U/api/v1/scripts/uninstall-windows.ps1\" -OutFile $S -UseBasicParsing -TimeoutSec 15; $T=Get-Content $S -Raw; if($T -notlike '*GuardLynx agent*'){$T=$null} } catch {} }; if(-not $T -and (Test-Path \"$D\\uninstall.ps1\")){ $T=Get-Content \"$D\\uninstall.ps1\" -Raw; Write-Host '[uninstall] server not reachable - using the local uninstaller' } elseif($T){ Write-Host \"[uninstall] using the uninstaller from $U\" }; if($T){ & ([scriptblock]::Create($T)) @K } else { Write-Host '[uninstall] no uninstaller found - built-in removal'; Stop-Service sentinel-agent -Force -ErrorAction SilentlyContinue; if(Test-Path \"$D\\nssm.exe\"){ & \"$D\\nssm.exe\" remove sentinel-agent confirm 2>$null | Out-Null } else { sc.exe delete sentinel-agent | Out-Null }; Get-Process sentinel-agent,window_agent -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Get-NetFirewallRule -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'GuardLynx*' | Remove-NetFirewallRule -ErrorAction SilentlyContinue; foreach($v in 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options','HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options'){ Get-ChildItem $v -ErrorAction SilentlyContinue | Where-Object { Get-ItemProperty $_.PSPath -Name GuardLynxBlock -ErrorAction SilentlyContinue } | ForEach-Object { Remove-ItemProperty $_.PSPath -Name Debugger,GuardLynxBlock -ErrorAction SilentlyContinue } }; $wg=\"$env:ProgramFiles\\WireGuard\\wireguard.exe\"; if((Get-Service 'WireGuardTunnel$guardlynx' -ErrorAction SilentlyContinue) -and (Test-Path $wg)){ & $wg /uninstalltunnelservice guardlynx 2>$null | Out-Null }; Remove-Item \"$env:ProgramFiles\\OpenVPN\\config-auto\\guardlynx.ovpn\" -Force -ErrorAction SilentlyContinue; Start-Sleep 2; if(-not $GLKeep){ Remove-Item $D -Recurse -Force -ErrorAction SilentlyContinue }; Write-Host '[uninstall] DONE - GuardLynx agent removed' }; Remove-Item $S -ErrorAction SilentlyContinue }",
+   "id": "uninstall-windows-powershell",
+   "label": "Windows - PowerShell (Run as Administrator)",
+   "os": "windows",
+   "shell": "powershell",
+   "what": "Stops and removes the sentinel-agent service, its firewall rules and blocked-program redirects, and deletes C:\\sentinel-agent. Uses the newest uninstaller from the server, else the copy saved at install time; works offline."
+  },
+  {
+   "command": "sudo bash -c 'set +e; cd /; E=/etc/sentinel-agent/.env; [ -f $E ] || E=/usr/local/bin/.env; v(){ grep -s \"^$1=\" $E | head -n 1 | cut -d= -f2- | tr -d \"\\042\\047\\r\\t \"; }; U=$(v SERVER_URL); U=${U%/}; H=$(v SERVER_IP); [ -z \"$U\" ] && [ -n \"$H\" ] && U=\"http://$H:8000\"; [ -z \"$U\" ] && U=\"https://siem.example.com\"; S=/tmp/gl-uninstall.sh; rm -f $S; if [ -n \"$U\" ]; then curl -fsSL -m 15 \"$U/api/v1/scripts/uninstall-linux.sh\" -o $S 2>/dev/null || wget -q -T 15 -O $S \"$U/api/v1/scripts/uninstall-linux.sh\" 2>/dev/null; fi; if [ -s $S ] && grep -q \"RADIS-Agent\" $S && bash -n $S 2>/dev/null; then echo \"[uninstall] using the uninstaller from $U\"; bash $S \"$@\"; elif [ -f /etc/sentinel-agent/uninstall.sh ]; then echo \"[uninstall] server not reachable - using the local uninstaller\"; bash /etc/sentinel-agent/uninstall.sh \"$@\"; else echo \"[uninstall] no uninstaller found - built-in removal\"; systemctl stop sentinel-agent 2>/dev/null; systemctl disable sentinel-agent 2>/dev/null; rm -f /etc/systemd/system/sentinel-agent.service; systemctl daemon-reload 2>/dev/null; for p in $(pgrep -f \"(^|/)(sentinel-agent|linux_agent)( |$)\"); do [ \"$p\" = \"$$\" ] || [ \"$p\" = \"$PPID\" ] || tr \"\\0\" \" \" < /proc/$p/cmdline 2>/dev/null | grep -q \"uninstall\\|bash -c\" || kill -9 $p 2>/dev/null; done; for t in guardlynx_ipblock guardlynx_ai guardlynx_swblock; do nft delete table inet $t 2>/dev/null; done; for c in GUARDLYNX_IPB_IN GUARDLYNX_IPB_OUT GUARDLYNX_AI GUARDLYNX_SW; do for h in INPUT OUTPUT FORWARD; do while iptables -D $h -j $c 2>/dev/null; do :; done; done; iptables -F $c 2>/dev/null; iptables -X $c 2>/dev/null; done; for u in wg-quick@guardlynx openvpn-client@guardlynx; do systemctl disable --now $u 2>/dev/null; done; rm -rf /usr/local/bin/sentinel-agent /usr/local/bin/.env /usr/local/bin/retry_cache; if [ \"$1\" = \"--keep-config\" ]; then echo \"[uninstall] kept /etc/sentinel-agent and the logs\"; else rm -rf /etc/sentinel-agent /var/log/sentinel-agent /etc/wireguard/guardlynx.conf /etc/openvpn/client/guardlynx.conf; fi; echo \"[uninstall] DONE - RADIS-Agent removed\"; fi; rm -f $S' -- \"$@\"",
+   "id": "uninstall-linux-bash",
+   "label": "Linux - bash as root (sudo)",
+   "os": "linux",
+   "shell": "bash",
+   "what": "Stops and removes the sentinel-agent service, its nftables / iptables rules and /usr/local/bin/sentinel-agent, /etc/sentinel-agent and the logs. Append --keep-config after the final \"$@\" to keep the enrollment."
+  },
+  {
+   "command": "$ErrorActionPreference='Stop'; $U='https://siem.example.com'; $D='C:\\sentinel-agent'; $T=Join-Path $env:TEMP 'gl-agent-new.exe'; Invoke-WebRequest -Uri ($U+'/api/v1/binaries/window_agent.exe') -OutFile $T -UseBasicParsing; Stop-Service sentinel-agent -Force; Start-Sleep -Seconds 3; Get-Process sentinel-agent -ErrorAction SilentlyContinue | Stop-Process -Force; Copy-Item $T (Join-Path $D 'sentinel-agent.exe') -Force; Remove-Item $T; Start-Service sentinel-agent; Get-Service sentinel-agent",
+   "id": "upgrade-windows-powershell",
+   "label": "Windows - PowerShell (Run as Administrator)",
+   "os": "windows",
+   "shell": "powershell",
+   "what": "Downloads the agent build marked current under Administration - Agent updates from https://siem.example.com, replaces the installed binary and restarts the service; the enrollment (.env) is kept. Agents 9.1.1 and newer upgrade with one click on the Agent updates page instead."
+  },
+  {
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $U='https://siem.example.com'; $D='C:\\sentinel-agent'; $T=Join-Path $env:TEMP 'gl-agent-new.exe'; Invoke-WebRequest -Uri ($U+'/api/v1/binaries/window_agent.exe') -OutFile $T -UseBasicParsing; Stop-Service sentinel-agent -Force; Start-Sleep -Seconds 3; Get-Process sentinel-agent -ErrorAction SilentlyContinue | Stop-Process -Force; Copy-Item $T (Join-Path $D 'sentinel-agent.exe') -Force; Remove-Item $T; Start-Service sentinel-agent; Get-Service sentinel-agent\"",
+   "id": "upgrade-windows-cmd",
+   "label": "Windows - Command Prompt (cmd.exe, as Administrator)",
+   "os": "windows",
+   "shell": "cmd",
+   "what": "Downloads the agent build marked current under Administration - Agent updates from https://siem.example.com, replaces the installed binary and restarts the service; the enrollment (.env) is kept. Agents 9.1.1 and newer upgrade with one click on the Agent updates page instead."
+  },
+  {
+   "command": "sudo bash -c 'set -e; U=https://siem.example.com; T=$(mktemp); curl -fsSL \"$U/api/v1/binaries/linux_agent\" -o \"$T\"; systemctl stop sentinel-agent; install -m 0755 \"$T\" /usr/local/bin/sentinel-agent; rm -f \"$T\"; systemctl start sentinel-agent; systemctl --no-pager --lines=0 status sentinel-agent'",
+   "id": "upgrade-linux-bash",
+   "label": "Linux - bash as root (sudo)",
+   "os": "linux",
+   "shell": "bash",
+   "what": "Downloads the agent build marked current under Administration - Agent updates from https://siem.example.com, replaces the installed binary and restarts the service; the enrollment (.env) is kept. Agents 9.1.1 and newer upgrade with one click on the Agent updates page instead."
+  }
+ ],
+ "labels": {
+  "bash": "Linux - bash as root (sudo)",
+  "cmd": "Windows - Command Prompt (cmd.exe, as Administrator)",
+  "powershell": "Windows - PowerShell (Run as Administrator)"
+ },
+ "mac_note": "macOS - not supported yet (no RADIS-Agent for macOS)."
+}

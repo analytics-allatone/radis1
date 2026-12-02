@@ -1,0 +1,25 @@
+# RADIS v9.1.x — remote-access VPN server (Administration → VPN → Remote access).
+#
+# The sentinel-vpn sidecar shares sentinel-api's network namespace, and Docker refuses `ports:`
+# and `sysctls:` on such a container — so the UDP port the OpenVPN / WireGuard server listens on
+# and the ip_forward sysctl must be set on sentinel-api. This override adds exactly that and
+# nothing else. It is NOT loaded by default: `sudo bash vpn/setup-vpn.sh --server [--port N]`
+# writes to .env
+#
+#     VPN_SERVER_PORT=1194
+#     COMPOSE_FILE=docker-compose.yml:vpn/docker-compose.vpn-server.yml
+#
+# after which every plain `docker compose up -d` includes it (Docker Compose reads COMPOSE_FILE
+# from .env). Installations without a VPN never touch this file and keep running exactly as
+# before. podman-compose: export COMPOSE_FILE the same way, or pass
+# `-f docker-compose.yml -f vpn/docker-compose.vpn-server.yml` on every command.
+#
+# Changing the port later: set VPN_SERVER_PORT in .env to the port configured in the console,
+# then `docker compose up -d && docker compose --profile vpn up -d` (the API container is
+# re-created, so the sidecar must follow it).
+services:
+  sentinel-api:
+    ports:
+      - "${VPN_SERVER_PORT:-1194}:${VPN_SERVER_PORT:-1194}/udp"
+    sysctls:
+      - net.ipv4.ip_forward=1

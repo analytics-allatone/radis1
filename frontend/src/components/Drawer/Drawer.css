@@ -1,0 +1,71 @@
+/* The shared right-side drawer. Panel at exactly --z-drawer (1000): above the
+   top bar (--z-header 900) and full-screen pages (--z-fullscreen 950). */
+.gl-drawer-scrim {
+  position: fixed; inset: 0;
+  z-index: calc(var(--z-drawer, 1000) - 1);
+  background: var(--overlay, rgba(8, 12, 22, .55));
+  animation: gl-drawer-fade 160ms var(--ease) both;
+}
+.gl-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; left: auto;
+  z-index: var(--z-drawer, 1000);
+  width: min(440px, 94vw); max-width: 100vw; height: auto; max-height: none;
+  margin: 0; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--text);
+  border-left: 1px solid var(--border-strong, var(--border));
+  box-shadow: var(--sh3);
+  overflow-y: auto; overscroll-behavior: contain;
+  outline: none;
+  animation: gl-drawer-in 200ms var(--ease) both;
+}
+@keyframes gl-drawer-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gl-drawer-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.gl-drawer-head {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3);
+  padding: var(--s4) var(--s5); background: inherit; border-bottom: 1px solid var(--border);
+}
+.gl-drawer-titles { min-width: 0; }
+.gl-drawer-title { margin: 0; font-size: var(--text-lg, 1.1rem); line-height: 1.3; overflow-wrap: anywhere; }
+.gl-drawer-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.gl-drawer-head-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
+
+/* A drawer that keeps its own class (.wf-drawer, .ipd, .wd-panel …) keeps its
+   width, colours and inner styles; the frame — position, layer, padding — is
+   this component's, so the header and footer can run edge to edge. The
+   doubled class outranks any single-class rule whatever the CSS order. */
+.gl-drawer.gl-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; left: auto;
+  z-index: var(--z-drawer, 1000);
+  padding: 0; gap: 0; height: auto; max-height: none; margin: 0;
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.gl-drawer-body {
+  flex: 1 0 auto; min-height: 0;
+  display: flex; flex-direction: column; gap: var(--s4);
+  padding: var(--s5);
+}
+.gl-drawer-body.gl-drawer-body-flush-bottom { padding-bottom: 0; }
+
+.gl-drawer-x {
+  width: 32px; height: 32px; display: grid; place-items: center; flex: none;
+  font: inherit; font-size: 16px; color: var(--muted); background: transparent; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+}
+.gl-drawer-x:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+.gl-drawer-x:focus-visible, .gl-drawer-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.gl-drawer-foot {
+  position: sticky; bottom: 0; z-index: 2; margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap;
+  padding: var(--s3) var(--s5); background: inherit; border-top: 1px solid var(--border);
+}
+.gl-drawer-foot-extra { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; min-width: 0; }
+.gl-drawer-foot-extra:empty { display: none; }
+.gl-drawer-foot .gl-drawer-close { width: auto; margin-left: auto; }
+
+@media (max-width: 640px) {
+  .gl-drawer { width: 100vw !important; border-left: 0; }
+}

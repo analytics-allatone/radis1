@@ -1,0 +1,77 @@
+/* v9.17.0 - SaaS mode: trial sign-up pages, trial banner, the operator's accounts page */
+.saas-page { text-align: left; min-height: 100vh; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
+.saas-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: var(--s6) max(16px, env(safe-area-inset-right, 0px)) var(--s8) max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: var(--s4); }
+.saas-wrap.wide { max-width: 980px; }
+.saas-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg, 12px); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.saas-card h1 { margin: 0; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+.saas-card h2 { margin: 0; font-size: 17px; }
+.saas-lead { margin: 0; color: var(--muted); }
+.saas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s4); }
+.saas-field { display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); font-weight: 500; min-width: 0; }
+.saas-field input, .saas-field select, .saas-field textarea { min-height: 42px; border: 1px solid var(--border-strong); border-radius: var(--r-md, 8px); padding: 8px 12px; font: inherit; font-weight: 400;
+  background: var(--surface); color: var(--text); box-sizing: border-box; width: 100%; }
+.saas-field input:read-only { background: var(--surface-2, var(--bg)); }
+/* When sign-up is closed (the operator has not entered the agreement text, or
+   every trial place is taken) the whole form is disabled. Make that look
+   disabled - a greyed field with a not-allowed cursor - so it reads as "closed"
+   rather than as a form that will not accept typing. */
+.saas-field input:disabled, .saas-field select:disabled, .saas-field textarea:disabled {
+  background: var(--surface-2, var(--wash)); color: var(--muted); cursor: not-allowed; opacity: 0.75;
+}
+.saas-field input:focus-visible, .saas-field select:focus-visible, .saas-field textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.saas-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+.saas-note { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.saas-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--text-sm); color: var(--muted); }
+.saas-steps li { display: flex; gap: 6px; align-items: center; }
+.saas-steps li.done { color: var(--success, #17603a); }
+.saas-steps li.now { color: var(--text); font-weight: 600; }
+.saas-steps .n { width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+.saas-agreement { max-height: 320px; overflow-y: auto; border: 1px solid var(--border-strong); border-radius: var(--r-md, 8px); padding: var(--s4); white-space: pre-wrap; font-size: var(--text-sm); line-height: 1.6;
+  overflow-wrap: anywhere; }
+.saas-check { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--text-sm); }
+.saas-check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.saas-kv { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.saas-kv th { text-align: left; font-weight: 500; color: var(--muted); padding: 8px 16px 8px 0; white-space: nowrap; vertical-align: top; border-bottom: 1px solid var(--border); }
+.saas-kv td { padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.saas-kv tr:last-child th, .saas-kv tr:last-child td { border-bottom: 0; }
+.saas-num { text-align: right; font-variant-numeric: tabular-nums; }
+.saas-progress { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.saas-progress li { display: flex; gap: var(--s2); align-items: center; color: var(--muted); }
+.saas-progress li.done { color: var(--success, #17603a); }
+.saas-progress li.now { color: var(--text); font-weight: 600; }
+.saas-choice { display: flex; gap: var(--s3); align-items: flex-start; border: 2px solid var(--border); border-radius: var(--r-md, 8px); padding: var(--s3) var(--s4); cursor: pointer; }
+.saas-choice.on { border-color: var(--accent); }
+.saas-choice input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.saas-choice b { display: block; }
+.saas-choice span span { color: var(--muted); font-size: var(--text-sm); }
+.saas-banner { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; padding: 8px var(--s4); margin-bottom: var(--s4); border: 1px solid var(--border);
+  border-radius: var(--r-md, 8px); background: var(--surface); font-size: var(--text-sm); }
+.saas-banner.due { border-color: var(--warning, #b7791f); }
+.saas-modal-wrap { position: fixed; inset: 0; z-index: var(--z-modal, 1000); background: rgba(0, 0, 0, .45); display: flex; align-items: flex-start; justify-content: center; padding: max(16px, 6vh) 16px 16px; overflow: auto; }
+.saas-modal { width: min(620px, 100%); }
+.saas-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border-strong); white-space: nowrap; }
+.saas-status.trial, .saas-status.confirmed, .saas-status.active { color: var(--success, #17603a); border-color: currentColor; }
+.saas-status.suspended, .saas-status.failed { color: var(--danger, #b42318); border-color: currentColor; }
+.saas-log { margin: 0; padding: var(--s3); background: var(--surface-2, var(--bg)); border: 1px solid var(--border); border-radius: var(--r-md, 8px); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 220px; overflow: auto; }
+.saas-linkbox { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.saas-linkbox code { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; padding: 8px; background: var(--surface-2, var(--bg)); border: 1px solid var(--border); border-radius: var(--r-md, 8px); font-size: 12px; }
+.saas-card .saas-title { margin: 0; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+
+/* v9.25.1 - the trial pages sit in the sign-in frame (components/AuthShell): same fields and buttons as sign in */
+.auth-body .saas-field { font-weight: 600; }
+.auth-body .saas-field input { height: 46px; min-height: 46px; font-size: 15px; padding: 0 var(--s4); }
+.auth-body .saas-field input:disabled { cursor: progress; }
+.auth-body .saas-steps { display: none; }
+.auth-body .auth-title + .auth-lead, .auth-body h2.auth-title + p { margin-top: var(--s3); }
+.auth-body .saas-agreement { background: var(--surface); max-height: 300px; }
+@media (max-width: 900px) { .auth-body .saas-steps { display: flex; } }
+.auth-body .saas-kv th { padding-left: var(--s4); }
+.auth-body .saas-kv td { padding-right: var(--s4); }
+
+/* v9.25.2 - mail accounts on the operator's page */
+.saas-mailto { flex: 1 1 260px; max-width: 420px; }
+.saas-mailres { min-width: 220px; white-space: normal; overflow-wrap: anywhere; }
+.saas-mailres .cs-sub { margin-top: 4px; }
+.saas-mailform { align-items: flex-end; }

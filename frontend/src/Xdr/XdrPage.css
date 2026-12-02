@@ -1,0 +1,62 @@
+.xdr-map-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr); gap: var(--s4); align-items: start; }
+.xdr-map-card { padding: var(--s3); }
+.xdr-check { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+.xdr-mt { margin-top: var(--s4); }
+
+.xdr-sankey-label { font-size: 11px; fill: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.xdr-sankey { overflow-x: auto; }
+
+@media (max-width: 980px) { .xdr-map-row { grid-template-columns: 1fr; } }
+
+/* map view switcher (Streets / Satellite / Dark / Terrain / Offline) */
+.xdr-map-views { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: var(--s3); }
+.xdr-map-view {
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  color: var(--muted); background: var(--sunken);
+  border: 1px solid var(--border); border-radius: var(--r-full);
+  padding: 5px 13px;
+}
+.xdr-map-view:hover { color: var(--text); border-color: var(--border-strong); }
+.xdr-map-view.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+/* v8.8: tabs, map notices, drill picker, connections table, blocking tab */
+.xdr-page { display: flex; flex-direction: column; gap: var(--s4); }
+.xdr-tabs { flex-wrap: wrap; }
+.xdr-tile-note { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: 12.5px;
+  background: var(--warning-soft); color: var(--text); border: 1px solid var(--warning); border-radius: var(--r-md);
+  padding: 6px var(--s3); margin-bottom: var(--s2); }
+.xdr-map-card { position: relative; }
+.xdr-pick { position: absolute; z-index: 500; top: 56px; left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px));
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); box-shadow: var(--sh3);
+  padding: var(--s3); display: flex; flex-direction: column; gap: 6px; }
+.xdr-pick strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.xdr-pick-actions { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.xdr-search { font: inherit; font-size: var(--text-sm); padding: 6px 10px; border-radius: var(--r-md); border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); min-width: 0; width: min(320px, 100%); }
+.xdr-row-blocked td:first-child { box-shadow: inset 3px 0 0 var(--danger); }
+.xdr-blk { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.xdr-actions { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.xdr-row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.xdr-note { max-width: 320px; white-space: normal; }
+.xdr-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; }
+.xdr-sw-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); padding: var(--s2) 0; }
+.xdr-h3 { margin: 0 0 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.em-embedded { display: flex; flex-direction: column; gap: var(--s4); }
+.em-embedded-head .cs-lede { margin: 0; }
+@media (max-width: 760px) {
+  .xdr-sw-detail { grid-template-columns: 1fr; }
+  .xdr-page .cs-filters { flex-wrap: wrap; }
+  .xdr-pick { top: 48px; }
+}
+.xdr-page .cs-table .cs-btn { white-space: nowrap; }
+
+/* v9.0.1: remote endpoints / top countries / connection flow no longer run into each other */
+.xdr-map-row { margin-bottom: var(--s5); }
+.xdr-map-card { padding-bottom: var(--s5); overflow: hidden; }
+.xdr-side { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.xdr-side-block { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.xdr-side-block + .xdr-side-block { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--border); }
+.xdr-side-block h2 { margin: 0; }
+.xdr-side-table { overflow-x: auto; min-width: 0; }
+.xdr-side .cs-table td { overflow-wrap: anywhere; }
+.xdr-side .cs-table td .enf { display: inline-block; margin-top: 2px; }

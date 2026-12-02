@@ -1,0 +1,67 @@
+/* v9.3 Installation page: server address picker, shell-labelled command cards, manual commands.
+   Tokens only (light / dark / zg themes); works at 390 px. */
+
+/* ── command cards ───────────────────────────────────────────── */
+.ic-cards, .ic-server-facts, .ic-add, .ic-manual, .ic-server-row { text-align: left; }
+.ic-cards { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.ic-cards-head h3 { margin: 0; font-size: var(--text-base, 15px); color: var(--text); }
+.ic-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); border-bottom: 1px solid var(--border); padding-bottom: var(--s2); }
+.ic-tab {
+  font: inherit; font-size: var(--text-sm); padding: 6px 14px; border-radius: var(--r-full, 999px);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.ic-tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.ic-tab-off, .ic-tab-off:disabled { cursor: not-allowed; color: var(--muted); border-style: dashed; opacity: 0.8; }
+.ic-card { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow: hidden; min-width: 0; }
+.ic-card-head {
+  display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3);
+  background: var(--sunken, var(--wash)); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.ic-card-label { flex: 1 1 200px; font-weight: 600; font-size: var(--text-sm); color: var(--text); }
+.ic-shell {
+  font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-radius: var(--r-sm, 4px);
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+}
+.ic-shell-bash { background: var(--success-soft); color: var(--success); }
+.ic-copy { padding: 4px 12px; }
+.ic-copy.copied { border-color: var(--success); color: var(--success); }
+.ic-cmd {
+  margin: 0; padding: var(--s3); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5;
+  color: var(--text); background: var(--surface); white-space: pre-wrap; word-break: break-all; max-height: 260px; overflow: auto;
+}
+.ic-what { margin: 0; padding: 0 var(--s3) var(--s3); font-size: 12px; color: var(--muted); }
+.ic-card .cs-msg { margin: 0 var(--s3) var(--s3); }
+.ic-mac { margin: 0; }
+
+/* ── server address picker ───────────────────────────────────── */
+.ic-server-row { display: flex; gap: var(--s2); align-items: stretch; flex-wrap: wrap; }
+.ic-server-select { flex: 1 1 320px; min-width: 0; max-width: 100%; }
+.ic-server-facts { display: flex; flex-direction: column; gap: var(--s2); margin-top: var(--s2); }
+.ic-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ic-chip { font-size: 12px; padding: 3px 10px; border-radius: var(--r-full, 999px); border: 1px solid var(--border); color: var(--text); }
+.ic-chip.ok { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.ic-chip.bad { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.ic-chip.warn { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+.ic-chip.na { color: var(--muted); }
+.ic-add { border: 1px dashed var(--border-strong); border-radius: var(--r-md); padding: var(--s3); margin-top: var(--s2);
+  display: flex; flex-direction: column; gap: var(--s2); background: var(--surface); }
+.ic-add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s2); }
+.ic-check { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text); }
+.ic-actions { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.ic-confirm { display: inline-flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: var(--text-sm); color: var(--text); }
+
+/* macOS button on the OS grid: present, but not offered */
+.os-button.os-button-off { cursor: not-allowed; opacity: 0.55; border-style: dashed; }
+.os-button .os-off-note { font-size: 11px; color: var(--muted); }
+
+/* ── manual commands ─────────────────────────────────────────── */
+.ic-manual { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3); background: var(--surface);
+  display: flex; flex-direction: column; gap: var(--s3); margin-top: var(--s4); }
+.ic-manual > summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.ic-manual[open] > summary { margin-bottom: var(--s3); }
+.ic-manual .ic-cards + .ic-cards { margin-top: var(--s4); }
+
+@media (max-width: 600px) {
+  .ic-cmd { font-size: 11.5px; }
+  .ic-server-row > .cs-btn { flex: 1 1 100%; justify-content: center; }
+}

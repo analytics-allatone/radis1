@@ -1,0 +1,9 @@
+# v9.35.0 - RADIS console over HTTPS on 443. Caddy automatically obtains and renews a Let's Encrypt
+# certificate for the domain in SERVER_ADDRESS (passed in as RADIS_DOMAIN) and reverse-proxies to the API
+# container over the internal network. HTTP (80) is redirected to HTTPS automatically.
+#
+# Requires: SERVER_ADDRESS is a real domain (not an IP), its DNS points at this server, and ports 80 and 443
+# are open to the internet (OS firewall + cloud security list).
+{$RADIS_DOMAIN} {
+	reverse_proxy sentinel-api:8000
+}

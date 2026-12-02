@@ -1,0 +1,47 @@
+/* Leaflet live map — container + theme-aware chrome */
+.gm-box {
+  width: 100%;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--sunken);
+  z-index: 0; /* keep Leaflet panes below app drawers/modals */
+}
+
+/* Leaflet controls follow the app theme */
+.gm-box .leaflet-bar a {
+  background: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.gm-box .leaflet-bar a:hover { background: var(--sunken); }
+.gm-box .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--muted);
+  font-size: 10px;
+}
+.gm-box .leaflet-control-attribution a { color: var(--muted); }
+
+.gm-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh2);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 6px 9px;
+}
+.gm-tip::before { display: none; }
+.gm-tip-deny { color: var(--danger); font-weight: 600; }
+
+.gm-arc { stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .gm-arc { stroke-dasharray: 6 10; animation: gm-flow 1.4s linear infinite; }
+  @keyframes gm-flow { to { stroke-dashoffset: -16; } }
+}
+
+/* v8.8 */
+.gm-darkify { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.6); }
+.gm-arc-blocked { stroke-dasharray: 2 6 !important; }
+.gm-box .leaflet-interactive { cursor: pointer; }

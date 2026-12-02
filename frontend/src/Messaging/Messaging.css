@@ -1,0 +1,433 @@
+.msg-page {
+  background: var(--surface);
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ── shell: two panes ────────────────────────────────────── */
+.msg-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  height: calc(100vh - 32px);
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  .msg-shell {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .msg-rail-title {
+    display: none;
+  }
+  .msg-rail-item {
+    justify-content: center;
+  }
+}
+
+/* ── LEFT rail: platforms ────────────────────────────────── */
+.msg-rail {
+  border-right: 0.5px solid var(--border);
+  background: var(--warning-soft);
+  display: flex;
+  flex-direction: column;
+}
+.msg-rail-head {
+  padding: 16px 16px 8px;
+}
+.msg-rail-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.msg-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px;
+  overflow-y: auto;
+}
+.msg-rail-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+  transition: background 0.12s ease;
+}
+.msg-rail-item:hover {
+  background: var(--wash);
+}
+.msg-rail-item.active {
+  background: var(--surface);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.msg-rail-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.msg-rail-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.msg-rail-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--accent);
+  border-radius: 20px;
+  padding: 1px 7px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* ── RIGHT panel ─────────────────────────────────────────── */
+.msg-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.msg-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--border);
+}
+.msg-panel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.msg-panel-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.msg-panel-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── thread ──────────────────────────────────────────────── */
+.msg-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--warning-soft);
+}
+.msg-empty {
+  margin: auto;
+  text-align: center;
+  color: #aaa;
+}
+.msg-empty-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.msg-empty p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.msg-empty-sub {
+  font-size: 12px !important;
+  color: #bbb !important;
+}
+
+.msg-bubble {
+  align-self: flex-end;
+  max-width: 82%;
+  background: var(--accent-soft);
+  border: 0.5px solid #dcd9f7;
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 13px;
+}
+.msg-bubble-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.msg-bubble-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.msg-bubble-body {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg-bubble-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8a87b8;
+}
+.msg-to {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+.msg-time {
+  white-space: nowrap;
+}
+.msg-status {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── platform compose form ───────────────────────────────── */
+.msg-form {
+  border-top: 0.5px solid var(--border);
+  background: var(--surface);
+  padding: 14px 16px;
+  max-height: 52%;
+  overflow-y: auto;
+}
+.msg-form-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.msg-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.msg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.msg-flabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.msg-req {
+  color: #ea4335;
+}
+.msg-fhint {
+  font-size: 11px;
+  font-weight: 400;
+  color: #aaa;
+}
+
+.msg-tinput,
+.msg-select,
+.msg-tarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  width: 100%;
+  box-sizing: border-box;
+}
+.msg-tinput.full {
+  width: 100%;
+}
+.msg-select {
+  cursor: pointer;
+}
+.msg-tarea {
+  resize: vertical;
+  line-height: 1.5;
+  min-height: 84px;
+}
+.msg-tinput:focus,
+.msg-select:focus,
+.msg-tarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* recipient chips */
+.msg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.msg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--sunken);
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.msg-chip:hover {
+  background: var(--wash);
+}
+.msg-chip.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.msg-chip.add {
+  padding: 6px 12px;
+  color: var(--accent);
+  border-style: dashed;
+}
+.msg-chip-av {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.msg-chip-name {
+  line-height: 1;
+}
+.msg-chip-x {
+  font-size: 11px;
+}
+.msg-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  font-size: 10px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.msg-chip-remove:hover {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.msg-add {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.msg-add .msg-tinput {
+  flex: 1;
+}
+
+/* email verification status */
+.msg-verify {
+  margin-top: 6px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.msg-verify.checking {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.msg-verify.ok {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.msg-verify.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.msg-verify.hint {
+  color: var(--muted);
+  background: transparent;
+  padding: 4px 0;
+}
+
+.msg-chip-verified {
+  color: #1e7e34;
+  font-size: 11px;
+}
+
+.msg-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.msg-btn:disabled {
+}
+
+/* send */
+.msg-form-actions {
+  margin-top: 14px;
+}
+.msg-send-wide {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.msg-send-wide:hover:not(:disabled) {
+  background: var(--accent);
+}
+.msg-send-wide:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

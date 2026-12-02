@@ -1,0 +1,10 @@
+/* v9.5.1 WAF → Admin → Enable HA: where the nodes run (5 cards) and how visitors reach them */
+.cl-methods.eh-where { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.eh-where .eh-note { color: var(--warning); }
+.eh-doors { margin-top: var(--s1); }
+.eh-sub { margin: var(--s2) 0 0; font-size: var(--text-sm); }
+.eh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.eh-pair input { min-width: 0; }
+@media (max-width: 600px) {
+  .cl-methods.eh-where { grid-template-columns: 1fr; }
+}

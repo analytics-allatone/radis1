@@ -1,0 +1,108 @@
+/* Agent health panel (v8.9) — inside the agent full view; reuses the full
+   view's .services-title / .agent-meta-item look. Colours are theme tokens so
+   light / dark / zg all work. */
+.agent-health { display: flex; flex-direction: column; gap: var(--s3); }
+.agent-health .services-title { flex-wrap: wrap; }
+.agent-health-tiles { margin: 0; }
+.agent-health-over { color: var(--danger) !important; }
+
+.agent-health-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--text);
+  white-space: nowrap;
+}
+.agent-health-profile-btn[disabled] { opacity: 0.6; cursor: progress; }
+
+/* stacked bar + legend */
+.agent-health-breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.agent-health-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+  background: var(--sunken);
+  gap: 1px;
+}
+.agent-health-seg { display: block; min-width: 2px; }
+.agent-health-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s1) var(--s4);
+  font-size: var(--text-sm);
+}
+.agent-health-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; align-items: center; justify-items: start; gap: var(--s2); min-width: 0; text-align: left; }
+.agent-health-legend li span { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+.agent-health-legend li b { font-variant-numeric: tabular-nums; color: var(--text); }
+.agent-health-legend li em { font-style: normal; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
+.agent-health-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.agent-health-legend-compact { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+/* eight tones built from the theme accents (never one colour alone: the legend names each) */
+.agent-health-tone-0 { background: var(--accent); }
+.agent-health-tone-1 { background: var(--primary); }
+.agent-health-tone-2 { background: var(--warning); }
+.agent-health-tone-3 { background: var(--success); }
+.agent-health-tone-4 { background: var(--danger); }
+.agent-health-tone-5 { background: var(--accent-hover); opacity: 0.75; }
+.agent-health-tone-6 { background: var(--primary-hover); opacity: 0.6; }
+.agent-health-tone-7 { background: var(--muted); }
+
+/* throttled explanation */
+.agent-health-throttled {
+  border: 1px solid var(--warning);
+  background: var(--warning-soft);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  font-size: var(--text-sm);
+  color: var(--text);
+  text-align: left;
+}
+.agent-health-throttled ol { margin: var(--s2) 0; padding-left: 1.4em; }
+.agent-health-note { color: var(--muted); font-size: var(--text-xs); }
+
+/* profile result */
+.agent-health-profile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.agent-health-profile { text-align: left; }
+.agent-health-profile-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: baseline; font-size: var(--text-sm); }
+.agent-health-profile-head strong { color: var(--text); opacity: 1; }
+.agent-health-profile-head span { color: var(--muted); }
+.agent-health-top { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
+.agent-health-top th, .agent-health-top td { padding: 4px 8px; border-bottom: 1px solid var(--border); text-align: left; color: var(--text); }
+.agent-health-top tr, .agent-health-top td { opacity: 1; animation: none; }
+.agent-health-top th { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
+.agent-health-top .num { text-align: right; font-variant-numeric: tabular-nums; }
+.agent-health-top code { font-family: var(--font-mono); font-size: var(--text-xs); }
+.agent-health-where { color: var(--muted); font-family: var(--font-mono); word-break: break-all; }
+
+@media (max-width: 640px) {
+  .agent-health-top thead { display: none; }
+  .agent-health-top tr { display: grid; grid-template-columns: 1fr auto; }
+  .agent-health-top td { border-bottom: none; }
+  .agent-health-top tr + tr { border-top: 1px solid var(--border); }
+  .agent-health-top td.agent-health-where { grid-column: 1 / -1; padding-top: 0; }
+}

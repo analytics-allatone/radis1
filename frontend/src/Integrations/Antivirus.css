@@ -1,0 +1,38 @@
+/* Integrations → Antivirus (v9.1). Theme tokens only — light / dark / zg. */
+.av-section { display: flex; flex-direction: column; gap: var(--s4); scroll-margin-top: 80px; }
+.av-section > .cs-head h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--s1); font-size: var(--text-lg); }
+.av-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s4); align-items: start; }
+.av-card { gap: var(--s3); }
+.av-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); }
+.av-card-head h3 { margin: 0; font-size: var(--text-base); overflow-wrap: anywhere; }
+.av-err { overflow-wrap: anywhere; }
+.av-caps { display: flex; flex-wrap: wrap; gap: 4px; }
+.av-cap { font-size: 11px; padding: 2px 8px; border-radius: var(--r-full); background: var(--sunken); color: var(--text); border: 1px solid var(--border); }
+.av-unsupported { font-size: 12px; color: var(--muted); }
+.av-unsupported ul { margin: var(--s1) 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.av-link { font: inherit; font-size: 12px; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; }
+.av-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s3); margin: 0; font-size: 12px; }
+.av-facts div { display: flex; flex-direction: column; min-width: 0; }
+.av-facts dt { color: var(--muted); }
+.av-facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.av-card-foot { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; border-top: 1px solid var(--border); padding-top: var(--s3); margin-top: auto; }
+.av-card-foot .cs-sub { flex: 1 1 100%; }
+.av-form { display: flex; flex-direction: column; gap: var(--s4); }
+.av-fieldset { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3) var(--s4); display: flex; flex-direction: column; gap: var(--s3); margin: 0; }
+.av-fieldset legend { font-size: 12px; color: var(--muted); padding: 0 4px; }
+.av-agents { border: 1px dashed var(--border); border-radius: var(--r-md); padding: var(--s2) var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: 0; }
+.av-needs { margin: 0; }
+.av-needs a { color: var(--accent); }
+.av-push { gap: var(--s3); }
+.av-push-input { flex: 1 1 320px; min-width: 0; }
+.av-results { margin: 0; padding-left: 18px; font-size: var(--text-sm); display: flex; flex-direction: column; gap: 2px; }
+.av-dets .av-ts { white-space: nowrap; }
+.av-hash { font-family: var(--mono, ui-monospace, monospace); }
+.av-file { overflow-wrap: anywhere; max-width: 320px; }
+.av-maps { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.av-map { font-size: 12px; padding: 4px 10px; border-radius: var(--r-full); background: var(--sunken); border: 1px solid var(--border); display: inline-flex; gap: 6px; align-items: center; }
+.av-section .cs-card h2 { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) {
+  .av-facts { grid-template-columns: 1fr; }
+  .av-card-foot .cs-btn { flex: 1 1 auto; justify-content: center; }
+}

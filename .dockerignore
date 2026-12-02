@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/*.pyc
+**/node_modules
+agent/
+.env
+.env.*
+!.env.example
+src/infra/certs/*.key
+**/retry_cache
+*.zip
+gateway/geoip/*.mmdb

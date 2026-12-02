@@ -1,0 +1,23 @@
+/* Scheduled reports editor (Administration → Policies) */
+.sr-editor, .sr-history { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--sunken); }
+.sr-title { font-size: var(--text-sm); margin: 0; font-weight: 600; }
+.sr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s3); }
+.sr-err { color: var(--danger); font-size: 12px; }
+.sr-channels { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3); margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.sr-channels legend { color: var(--muted); font-size: 12px; padding: 0 4px; }
+.sr-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.sr-clip { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-field input[type="time"] { min-height: 34px; }
+@media (max-width: 640px) {
+  .sr-grid { grid-template-columns: 1fr; }
+  .sr-actions .cs-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* v9.6.6 cloud cost report scope */
+.sr-scope { border: 1px solid var(--border); border-radius: var(--r-md, 10px); padding: var(--s3, 12px); margin: 0 0 var(--s3, 12px); min-width: 0; }
+.sr-scope legend { font-weight: 600; font-size: 13px; padding: 0 6px; }
+.sr-label { font-size: 13px; font-weight: 600; }
+.sr-svc { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 150px; overflow-y: auto; padding: 8px; border: 1px solid var(--border); border-radius: var(--r-sm, 6px); }
+.sr-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.sr-chk input { width: auto; margin: 0; }
+.sr-scope-line { font-weight: 600; }

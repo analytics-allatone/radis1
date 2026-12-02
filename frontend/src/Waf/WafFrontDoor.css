@@ -1,0 +1,28 @@
+/* v9.5 WAF group → Front door & clouds */
+.wfd { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.wfd h3 { display: flex; align-items: center; gap: var(--s2); }
+.wfd-doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s2); }
+.wfd-door {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--s3); text-align: left;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+.wfd-door span:last-child { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.wfd-door:hover { border-color: var(--accent); }
+.wfd-door.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.wfd-checks, .wfd-ups { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
+.wfd-ok { color: var(--success); } .wfd-warn { color: var(--warning, #e8871e); } .wfd-error, .wfd-error * { color: var(--danger); }
+.wfd-cmd { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3); background: var(--sunken); display: flex; flex-direction: column; gap: var(--s2); }
+.wfd-cmd pre { margin: 0; white-space: pre-wrap; word-break: break-all; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; }
+.wfd-cmd .cs-btn { align-self: flex-start; }
+.wfd-save { position: sticky; bottom: 0; background: var(--bg); padding: var(--s2) 0; z-index: 1; }
+.wfd code { font-size: 12px; overflow-wrap: anywhere; }
+.wfd .cs-field { min-width: 0; }
+.wfd .cs-field select, .wfd .cs-field input { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; }
+
+/* v9.7.2: Linode template with choices read from the account */
+.ln-form { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.ln-box { margin: 0; padding: var(--s3) var(--s4); border: 1px solid var(--border); border-radius: var(--r-md); min-width: 0; }
+.ln-box legend { font-weight: 600; font-size: var(--text-sm); padding: 0 var(--s2); }
+.ln-radios { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s2); }
+.ln-form select, .ln-form textarea, .ln-form input[type="file"], .ln-form input[readonly] { width: 100%; min-width: 0; max-width: 100%; }
+.ln-form textarea { resize: vertical; overflow-wrap: anywhere; }

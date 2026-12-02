@@ -1,0 +1,291 @@
+/* Global */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* Register Page */
+.register-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* Page Header */
+.page-header {
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-info h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.header-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Header Navigation */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+}
+
+.nav-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.nav-link:active {
+  transform: scale(0.98);
+}
+
+/* Register Container */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 40px 20px;
+}
+
+/* Card */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The card is a .phi-card; only its width and entrance belong to the page. */
+.card {
+  width: 100%;
+  max-width: var(--container-form);
+  padding: var(--s7);
+  box-shadow: var(--sh3);
+  animation: slideUp 0.5s ease-out;
+}
+
+/* The action is a .phi-btn; the page only says it spans the form. */
+.register-btn {
+  width: 100%;
+  margin: var(--s4) 0 var(--s5);
+}
+
+/* Card Header */
+.card-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.card-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.card-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Form — scoped to this page (v9.0.1): a bare `form` rule leaked into every console
+   form and stacked e.g. the APM SLO inputs in a right-aligned column */
+.register-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Error Message */
+
+/* Success Message */
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input Group */
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+/* Register Button */
+
+
+
+
+.register-btn.loading {
+  position: relative;
+}
+
+.register-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  right: 20px;
+  margin-top: -8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Login Link */
+.login-link {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.login-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+
+  .card-header h1 {
+    font-size: 24px;
+  }
+
+
+
+  .page-header {
+    padding: 12px 0;
+  }
+
+  .header-content {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .logo-img {
+    height: 35px;
+  }
+
+  .header-info h2 {
+    font-size: 18px;
+  }
+
+  .header-info p {
+    font-size: 11px;
+  }
+
+  .header-nav {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    gap: 10px;
+  }
+
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .register-container {
+    padding: 30px 20px;
+  }
+}

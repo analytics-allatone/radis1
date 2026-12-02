@@ -1,0 +1,90 @@
+/* Blocking dashboard (v8.9) — WAF → Blocking and XDR → Blocking share it. Tokens only, so
+   the three themes (light / dark / zg) work without per-theme rules. */
+.bd-page { display: flex; flex-direction: column; gap: var(--s4); }
+
+/* KPI strip: clickable tiles act as filters */
+.bd-kpis { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+.bd-kpi { font: inherit; text-align: left; cursor: default; color: var(--text); }
+button.bd-kpi { cursor: pointer; }
+button.bd-kpi:hover { border-color: var(--border-strong); }
+.bd-kpi-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.bd-kpi-amber .xdr-kpi-n { color: var(--warning); }
+.bd-kpi-red .xdr-kpi-n { color: var(--danger); }
+.bd-kpi-green .xdr-kpi-n { color: var(--success); }
+
+.bd-types { display: flex; gap: 6px; flex-wrap: wrap; }
+.bd-type { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: var(--r-full); border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.bd-type strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.bd-type.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.bd-type.on strong { color: var(--accent); }
+
+/* filters */
+.bd-filters select { font: inherit; font-size: var(--text-sm); padding: 6px 8px; border-radius: var(--r-md); border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); }
+.bd-search { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface); padding: 0 8px; color: var(--muted); flex: 1 1 240px; min-width: 0; }
+.bd-search input { font: inherit; font-size: var(--text-sm); border: 0; background: transparent; color: var(--text); padding: 6px 0; flex: 1; min-width: 0; outline: none; }
+.bd-count { margin-left: auto; white-space: nowrap; }
+
+/* bulk bar */
+.bd-bulk { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; padding: var(--s2) var(--s3); border-radius: var(--r-md);
+  background: var(--accent-soft); border: 1px solid var(--accent); font-size: var(--text-sm); }
+.bd-bulk .bo-hint { margin-left: auto; }
+
+/* the state chip: red / orange "Blocked", amber "Not enforced", green "Unblocked" */
+.bd-state { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+  border-radius: var(--r-full); padding: 3px 9px; white-space: nowrap; }
+.bd-st-blocked { background: var(--danger-soft); color: var(--danger); }
+.bd-st-pending { background: var(--warning-soft); color: var(--warning); }
+.bd-st-amber { background: var(--warning-soft); color: var(--warning); outline: 1px dashed var(--warning); outline-offset: -1px; }
+.bd-st-green { background: var(--success-soft); color: var(--success); }
+
+/* rows */
+.bd-table { min-width: 960px; }                     /* narrower screens scroll the wrap instead of crushing the columns */
+.bd-table th, .bd-table td { vertical-align: top; }
+.bd-col-sel { width: 28px; }
+.bd-col-what { min-width: 170px; max-width: 260px; }
+.bd-what { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; text-align: left; overflow-wrap: anywhere; }
+.bd-detail { overflow-wrap: anywhere; }
+.bd-why { max-width: 240px; white-space: normal; color: var(--warning); }
+.bd-where { min-width: 170px; max-width: 280px; font-size: var(--text-sm); }
+.bd-col-reason { min-width: 140px; max-width: 220px; }
+.bd-col-scope { min-width: 110px; }
+.bd-col-n { white-space: nowrap; }
+.bd-chips { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
+.bd-reason-cell { max-width: 220px; overflow-wrap: anywhere; }
+.bd-row-unblocked td { background: var(--success-soft); }
+.bd-row-unblocked .bd-what { color: var(--success); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--success) 50%, transparent); }
+.bd-row-not_enforced td:first-child { box-shadow: inset 3px 0 0 var(--warning); }
+.bd-btn-undo { color: var(--success); border-color: var(--success); }
+
+/* drawer */
+.bd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); font-size: var(--text-sm); }
+.bd-facts > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bd-facts strong { overflow-wrap: anywhere; font-weight: 600; }
+.bd-reason { margin: 0; font-size: var(--text-sm); }
+.bd-h3 { margin: var(--s2) 0 0; font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; }
+.bd-h3 .cs-sub { font-weight: 400; }
+.bd-amber-box { border: 1px solid var(--warning); background: var(--warning-soft); color: var(--text); border-radius: var(--r-md); padding: var(--s3); font-size: var(--text-sm); }
+.bd-amber-box ul, .bd-reasons { margin: 4px 0 0; padding-left: 18px; font-size: var(--text-sm); color: var(--muted); }
+.bd-recent { margin-top: var(--s2); }
+.bd-ts { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bd-drawer-actions { margin-top: var(--s3); }
+
+@media (max-width: 640px) {
+  .bd-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bd-count { margin-left: 0; width: 100%; }
+  .bd-where { min-width: 120px; }
+}
+/* v9.1 block-addresses panel: reason + expiry side by side */
+.bd-add-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s2) var(--s3); }
+.bd-add-grid .cs-field input, .bd-add-grid .cs-field select { width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { .bd-add-grid { grid-template-columns: 1fr; } }
+
+/* v9.1 antivirus connectors: per-vendor result of the pushed indicator */
+.bd-av { margin-top: 4px; }
+.bd-av-chip { font-size: 11px; padding: 1px 7px; border-radius: var(--r-full); border: 1px solid var(--border); background: var(--sunken); color: var(--text); white-space: nowrap; }
+.bd-av-chip.ok { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+.bd-av-chip.fail { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+.bd-av-chip.skip { color: var(--muted); }

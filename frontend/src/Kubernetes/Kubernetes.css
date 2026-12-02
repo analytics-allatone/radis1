@@ -1,0 +1,58 @@
+/* Kubernetes page (v9.4) — builds on CloudMon.css (cm-*) and the console tokens; light / dark / zg themes come from
+   the tokens, nothing is hard-coded except the categorical edge colours shared with the flow diagrams. */
+.k8-page .cm-cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.k8-card { gap: var(--s2); }
+.k8-card-name { font-size: var(--text-md, 15px); text-decoration: none; }
+.k8-card-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--text-sm); }
+.k8-cluster-bar { padding: var(--s2) 0; }
+.k8-cluster-bar select { max-width: 260px; }
+.k8-err { font-size: 12px; overflow-wrap: anywhere; }
+.k8-grid-2 { margin-top: 0; }
+.k8-h3 { font-size: 13px; margin: var(--s3) 0 var(--s1); color: var(--muted); font-weight: 600; }
+.k8-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
+.k8-list li { overflow-wrap: anywhere; }
+.k8-list .cm-mono { white-space: pre-wrap; }
+.k8-ml { margin-left: 6px; }
+.k8-row-actions { display: flex; gap: var(--s1); }
+.k8-stack { display: flex; flex-direction: column; gap: var(--s3); }
+.k8-break { overflow-wrap: anywhere; word-break: break-word; }
+.k8-kv { display: grid; grid-template-columns: minmax(120px, 160px) 1fr; gap: 4px 12px; font-size: var(--text-sm); align-items: center; }
+.k8-kv > span:nth-child(odd) { color: var(--muted); }
+.k8-usage { display: inline-flex; flex-direction: column; gap: 3px; min-width: 110px; }
+.k8-bar { display: block; height: 4px; background: var(--sunken); border-radius: 2px; overflow: hidden; }
+.k8-bar i { display: block; height: 100%; background: var(--success); }
+.k8-bar i.warning { background: var(--warning); }
+.k8-bar i.danger { background: var(--danger); }
+.k8-confirm { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.k8-inline { display: inline-flex; gap: 6px; align-items: center; font-size: var(--text-sm); }
+.k8-inline input[type="number"] { width: 80px; }
+.k8-inline input:not([type]), .k8-inline input[type="text"] { min-width: 160px; }
+.k8-confirm input { font: inherit; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+.k8-log { max-height: 520px; min-height: 160px; }
+.k8-log > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+.k8-log .lvl-error { color: var(--danger); }
+.k8-log .lvl-warning { color: var(--warning); }
+.k8-yaml { max-height: 460px; }
+.k8-fieldset { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s3); display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.k8-fieldset legend { font-weight: 600; padding: 0 var(--s1); }
+.k8-label { font-weight: 600; font-size: var(--text-sm); }
+.k8-file { position: relative; overflow: hidden; cursor: pointer; }
+.k8-file input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.k8-help { display: flex; flex-direction: column; gap: var(--s3); }
+.k8-help > summary { cursor: pointer; }
+.k8-help[open] > * + * { margin-top: var(--s3); }
+.k8-yamlblock { display: flex; flex-direction: column; gap: var(--s2); }
+.k8-test summary { cursor: pointer; }
+.k8-checks { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 12px; font-size: 12px; }
+.k8-map .node.k8-node-ingress rect { fill: var(--accent-soft); stroke: var(--accent); }
+.k8-map .node.k8-node-service rect { fill: var(--surface); stroke: var(--border-strong); }
+.k8-map .node.k8-node-external rect { fill: var(--sunken); stroke-dasharray: 4 3; }
+.k8-note { padding: 0 var(--s1); }
+.k8-wizard .cm-providers button[role="radio"] { min-width: 120px; }
+@media (max-width: 640px) {
+  .k8-kv { grid-template-columns: 1fr; }
+  .k8-kv > span:nth-child(odd) { margin-top: 6px; }
+  .k8-cluster-bar select { max-width: 100%; }
+  .k8-row-actions { flex-direction: column; }
+  .k8-page .cm-cards { grid-template-columns: 1fr; }
+}

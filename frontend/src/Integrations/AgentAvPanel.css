@@ -1,0 +1,11 @@
+/* Antivirus panel in the agent full view (v9.1) — reuses the full view's .services-title look; theme tokens only. */
+.agent-av { display: flex; flex-direction: column; gap: var(--s3); }
+.agent-av .services-title { flex-wrap: wrap; }
+.agent-av-conns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.agent-av-conn { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap;
+  padding: var(--s2) var(--s3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); font-size: var(--text-sm); }
+.agent-av-conn-main { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.agent-av-actions { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.agent-av-file { overflow-wrap: anywhere; max-width: 280px; }
+/* the full view fades <strong>; names and threats must stay readable (same fix as the health panel) */
+.agent-av strong { color: var(--text); opacity: 1; }

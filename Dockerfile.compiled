@@ -1,0 +1,89 @@
+# v9.31.0 - RADIS API image with the Python server COMPILED to native .so: the running container holds no
+# readable .py source for the server, so `docker exec ... cat` / copying the image does not reveal the code.
+#
+#   docker build -f Dockerfile.compiled -t sentinel-application:latest .
+#   # then the normal:  docker compose up -d        (compose uses image sentinel-application:latest)
+#
+# What is and is NOT protected: this hides the SOURCE CODE. It does not hide what the program does at run time,
+# and it does not stop someone with ROOT on the host - they can still read the container's memory, the .env
+# secrets and the database key. It raises the bar against code theft; it is not DRM.
+ARG BUILD_FRONTEND=0
+ARG VAPT_BROWSER=1
+ARG PG_CLIENT_MAJOR=16
+# v9.32.0: bake YOUR vendor license public key into the image so customers cannot forge licenses against it.
+#   docker build -f Dockerfile.compiled --build-arg RADIS_LICENSE_PUBKEY=<base64 pubkey> -t sentinel-application .
+# Leave empty to use the key compiled into src/core/licensing.py (_DEFAULT_PUBKEY_B64).
+ARG RADIS_LICENSE_PUBKEY=
+
+# ── compile the server to .so ────────────────────────────────────────────────
+FROM python:3.12-slim AS compile
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential python3-dev \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+# the app's own dependencies are needed so the import-validation step (build-compiled.sh step 2) can import the
+# app and detect which compiled modules don't survive compilation.
+COPY requirements.txt .
+# setuptools is REQUIRED: Python 3.12 removed distutils (PEP 632) and Cython imports it; without setuptools
+# (which ships the distutils shim) cythonize dies with "No module named 'distutils'" and nothing compiles.
+RUN pip install --no-cache-dir setuptools "cython>=3.0" -r requirements.txt
+COPY src/ ./src
+COPY tools/build-compiled.sh tools/compile-validate.py ./
+# produces ./out/src with a .so per module and no .py (modules that will not compile are left as source and
+# listed in out/src/kept-as-source.txt - the build prints them so nothing is hidden about what stays readable)
+# NOTE: build-compiled.sh must succeed on its own - no trailing "|| true" that would let a total compile
+# failure (all .py kept) slip through. It exits non-zero and prints the real error if nothing compiled.
+RUN bash build-compiled.sh src out/src \
+ && echo "=== modules still shipped as readable source ===" \
+ && { cat out/src/kept-as-source.txt 2>/dev/null || true; } \
+ && rm -f out/src/compile-errors.log
+
+# ── the UI (unchanged: pre-built and shipped, or built on request) ───────────
+FROM node:20-alpine AS frontend-src
+WORKDIR /app/frontend
+COPY frontend/ ./
+ARG BUILD_FRONTEND
+ENV GENERATE_SOURCEMAP=false
+RUN if [ "$BUILD_FRONTEND" = "1" ]; then npm ci --no-audit --no-fund && npm run build; \
+    else test -d build || (echo "frontend/build is missing" && exit 1); fi
+
+# ── api (same runtime as Dockerfile, but the source is the compiled tree) ────
+FROM python:3.12-slim AS api
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 SENTINEL_IN_DOCKER=1
+ARG RADIS_LICENSE_PUBKEY=
+ENV RADIS_LICENSE_PUBKEY=${RADIS_LICENSE_PUBKEY}
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev curl && rm -rf /var/lib/apt/lists/*
+ARG VAPT_BROWSER
+# chromium is optional (VAPT browser-based checks). Non-fatal: a flaky apt mirror must not fail the whole
+# build. Set VAPT_BROWSER=0 to skip it entirely (faster build, no chromium).
+RUN if [ "$VAPT_BROWSER" = "1" ]; then \
+      (apt-get update && apt-get install -y --no-install-recommends chromium fonts-dejavu-core && rm -rf /var/lib/apt/lists/*) \
+      || echo "WARNING: chromium could not be installed - VAPT browser checks disabled. Retry with network, or build with VAPT_BROWSER=0."; \
+    fi
+ENV VAPT_CHROMIUM_PATH=/usr/bin/chromium
+ARG PG_CLIENT_MAJOR
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
+ && install -d /usr/share/postgresql-common/pgdg \
+ && if curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+    && . /etc/os-release \
+    && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update && apt-get install -y --no-install-recommends postgresql-client-${PG_CLIENT_MAJOR}; then \
+      echo "postgresql-client-${PG_CLIENT_MAJOR} installed"; \
+    else rm -f /etc/apt/sources.list.d/pgdg.list; apt-get update && apt-get install -y --no-install-recommends postgresql-client; fi \
+ && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+RUN useradd --create-home --uid 10001 sentinel
+# the COMPILED server (.so only) instead of the .py source
+COPY --from=compile --chown=sentinel:sentinel /build/out/src ./src
+COPY --chown=sentinel:sentinel VERSION ./VERSION
+COPY --chown=sentinel:sentinel alembic.ini ./alembic.ini
+COPY --chown=sentinel:sentinel alembic/ ./alembic
+COPY --chown=sentinel:sentinel gateway/ ./gateway
+COPY --from=frontend-src --chown=sentinel:sentinel /app/frontend/build ./frontend/build
+RUN mkdir -p /app/data/agent-releases /app/data/backup-staging /app/hostcfg && chown -R sentinel:sentinel /app/data
+USER sentinel
+WORKDIR /app/src
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD curl -fsS http://localhost:8000/api/health || exit 1
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]

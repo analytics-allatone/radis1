@@ -1,0 +1,78 @@
+/* APM -> Code profiling (v9.6.2): pf-* */
+.pf-page, .pf-view { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.pf-intro { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--s4); align-items: flex-end; justify-content: space-between; }
+.pf-intro-text { flex: 1 1 420px; min-width: 0; }
+.pf-intro h2, .pf-view-id h2 { margin: 0 0 4px; font-size: var(--text-lg); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pf-agent { flex: 0 1 340px; min-width: 220px; }
+.pf-agent select { width: 100%; }
+.pf-card { gap: var(--s3); min-width: 0; }
+.pf-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); justify-content: space-between; }
+.pf-card-head h3 { margin: 0; font-size: var(--text-base, 15px); display: inline-flex; align-items: center; gap: 6px; }
+.pf-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); }
+.pf-table td, .pf-table th { padding: var(--s2) var(--s3); }
+.pf-table td { vertical-align: middle; }
+.pf-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-app { min-width: 180px; }
+.pf-app strong { display: block; overflow-wrap: anywhere; }
+.pf-app .cs-sub, .pf-table td > .cs-sub { display: block; font-size: 12px; }
+.pf-tool { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.pf-ok { color: var(--success); }
+.pf-bad { color: var(--danger); }
+.pf-actions { white-space: nowrap; }
+.pf-actions .cs-btn { margin: 2px 4px 2px 0; }
+.pf-sub td { background: var(--sunken); border-top: 0 !important; }
+.pf-sub .cs-msg, .pf-sub .cs-sub { display: flex; gap: 6px; align-items: flex-start; margin: 0; overflow-wrap: anywhere; }
+.pf-notrunning td { color: var(--muted); }
+.pf-form { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: flex-end; }
+.pf-form .cs-field { min-width: 150px; }
+.pf-form input, .pf-form select, .pf-view-actions select, .pf-agent select { font: inherit; font-size: var(--text-sm); padding: 6px 10px; border: 1px solid var(--border-strong);
+  border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+.pf-form-note { flex: 1 1 260px; min-width: 200px; }
+.pf-err { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-lang { font-weight: 600; }
+.pf-lang-java { background: color-mix(in srgb, #e76f00 18%, var(--surface)); color: var(--text); }
+.pf-lang-python { background: color-mix(in srgb, #3776ab 20%, var(--surface)); color: var(--text); }
+.pf-lang-nodejs { background: color-mix(in srgb, #3c873a 20%, var(--surface)); color: var(--text); }
+.pf-lang-php { background: color-mix(in srgb, #777bb4 24%, var(--surface)); color: var(--text); }
+.pf-lang-dotnet { background: color-mix(in srgb, #512bd4 18%, var(--surface)); color: var(--text); }
+
+.pf-view-head { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: flex-start; }
+.pf-view-id { flex: 1 1 260px; min-width: 0; }
+.pf-view-id h2 { overflow-wrap: anywhere; }
+.pf-view-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.pf-confirm { display: inline-flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: var(--text-sm); padding: 4px 8px; background: var(--danger-soft); border-radius: var(--r-md); }
+.pf-running { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--accent-soft); color: var(--text); }
+.pf-progress { flex: 1 1 100%; height: 4px; border-radius: 2px; background: var(--sunken); overflow: hidden; }
+.pf-progress i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+.pf-kpi-fn { font-size: var(--text-base, 15px) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-notes { overflow-wrap: anywhere; }
+.pf-search { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); border-radius: var(--r-md); padding: 4px 8px; background: var(--surface);
+  flex: 0 1 320px; min-width: 0; color: var(--muted); }
+.pf-search input { border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--text-sm); min-width: 0; width: 100%; }
+.pf-fn { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 12px; text-align: left; overflow-wrap: anywhere; }
+.pf-bar { display: block; height: 3px; border-radius: 2px; background: var(--sunken); margin-top: 3px; overflow: hidden; }
+.pf-bar i { display: block; height: 100%; background: var(--accent); }
+
+/* flame graph */
+.pf-flame-wrap { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.pf-flame-bar { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; min-height: 30px; }
+.pf-match { font-size: 12px; padding: 2px 8px; border-radius: var(--r-full); background: var(--warning-soft); color: var(--text); }
+.pf-flame { position: relative; width: 100%; overflow: hidden; min-height: 20px; }
+.pf-box { position: absolute; height: 19px; box-sizing: border-box; border: 0; border-right: 1px solid var(--surface); border-radius: 2px; padding: 0 4px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 11px; line-height: 19px; text-align: left;
+  color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; min-width: 1px; }
+.pf-box:hover, .pf-box:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; z-index: 1; }
+.pf-c0 { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); }
+.pf-c1 { background: color-mix(in srgb, var(--warning) 38%, var(--surface)); }
+.pf-c2 { background: color-mix(in srgb, var(--success) 32%, var(--surface)); }
+.pf-c3 { background: color-mix(in srgb, var(--danger) 30%, var(--surface)); }
+.pf-c4 { background: color-mix(in srgb, #8b5cf6 34%, var(--surface)); }
+.pf-c5 { background: color-mix(in srgb, #0ea5e9 34%, var(--surface)); }
+.pf-anc { opacity: .55; }
+.pf-dim { opacity: .28; }
+.pf-hit { outline: 2px solid var(--warning); outline-offset: -2px; z-index: 1; }
+
+@media (max-width: 720px) {
+  .pf-form .cs-field { flex: 1 1 130px; min-width: 0; }
+  .pf-view-actions { width: 100%; }
+}

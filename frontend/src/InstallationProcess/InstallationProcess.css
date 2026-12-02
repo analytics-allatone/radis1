@@ -1,0 +1,548 @@
+/* Installation Process Styles */
+.installation-container {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 30px 16px;
+  font-family: var(--font-body);
+}
+
+.installation-wrapper {
+  max-width: 1050px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Header */
+.installation-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 40px;
+  text-align: left;
+}
+
+.installation-header h1 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.installation-header p {
+  margin: 8px 0 0;
+  font-size: 0.95em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Form Section */
+.installation-form {
+  padding: 32px 40px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+}
+
+.form-section:last-of-type:not(.action-buttons) {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.label-title {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.label-hint {
+  display: block;
+  font-size: 0.8em;
+  color: var(--muted);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* OS Grid */
+.os-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.os-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+.os-button:hover {
+}
+
+.os-button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* The icons are <img> now, not emoji, so font-size did nothing: size the box
+   and let the image fill it, which also makes the mobile rule below work. */
+.os-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-bottom: 6px;
+}
+
+.os-icon img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.os-name {
+  font-size: 0.9em;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Architecture Grid */
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.arch-button {
+  padding: 10px;
+  font-size: 0.9em;
+}
+
+.arch-button:hover {
+}
+
+.arch-button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  background: var(--surface);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-input.error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.form-input.error:focus {
+  border-color: var(--danger);
+}
+
+.form-input.success {
+  border-color: #10b981;
+  background: var(--success-soft);
+}
+
+.form-input.success:focus {
+  border-color: #10b981;
+}
+
+.form-input:disabled {
+  background-color: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.input-status {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8em;
+  font-weight: 500;
+}
+
+.checking {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--warning);
+}
+
+.spinner {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--warning);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.form-select:disabled {
+  background-color: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.li{
+  text-align: left;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.available {
+  color: var(--success);
+}
+
+.unavailable {
+  color: var(--danger);
+}
+
+.error-message {
+  margin-top: 6px;
+  font-size: 0.8em;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.error-message::before {
+  content: "⚠";
+}
+
+/* Group Combobox (searchable dropdown with free-text support) */
+.group-combobox {
+  position: relative;
+}
+
+.group-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  z-index: 20;
+}
+
+.group-dropdown-item {
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.group-dropdown-item:hover,
+.group-dropdown-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.group-dropdown-empty {
+  padding: 9px 12px;
+  font-size: 0.85em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Command Section */
+.command-section {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.command-box {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  gap: 10px;
+  overflow: auto;
+  position: relative;
+}
+
+.command-text {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.copy-button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.copy-button:hover {
+}
+
+.copy-button.copied {
+  background: #10b981;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.btn-primary {
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.btn-primary:disabled {
+}
+
+.btn-secondary {
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--wash);
+}
+
+.btn-secondary:disabled {
+}
+
+/* Info Section */
+.info-section {
+  padding: 24px 40px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.info-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+
+.info-icon {
+  font-size: 1.5em;
+  flex-shrink: 0;
+}
+
+.info-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 16px;
+  list-style: none;
+}
+
+.info-card li {
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: 0.9em;
+  line-height: 1.4;
+  position: relative;
+  padding-left: 18px;
+}
+
+.info-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .installation-container {
+    padding: 16px 12px;
+  }
+
+  .installation-wrapper {
+    border-radius: 8px;
+  }
+
+  .installation-header {
+    padding: 20px 24px;
+  }
+
+  .installation-header h1 {
+    font-size: 1.4em;
+  }
+
+  .installation-form {
+    padding: 20px 24px;
+  }
+
+  .os-grid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 8px;
+  }
+
+  .architecture-grid {
+    grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  }
+
+  .action-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .command-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .copy-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .info-section {
+    padding: 16px 24px;
+  }
+
+  .info-card {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .installation-container {
+    padding: 12px 8px;
+  }
+
+  .installation-header {
+    padding: 16px 16px;
+  }
+
+  .installation-header h1 {
+    font-size: 1.2em;
+  }
+
+  .installation-header p {
+    font-size: 0.9em;
+  }
+
+  .installation-form {
+    padding: 16px;
+  }
+
+  .form-section {
+    margin-bottom: 20px;
+  }
+
+  .os-button {
+    padding: 16px 12px;
+  }
+
+  .os-icon {
+    height: 32px;
+    margin-bottom: 4px;
+  }
+
+  .os-name {
+    font-size: 0.85em;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.9em;
+  }
+
+  .command-text {
+    font-size: 0.8em;
+  }
+
+  .copy-button {
+    padding: 6px 10px;
+    font-size: 0.8em;
+  }
+}

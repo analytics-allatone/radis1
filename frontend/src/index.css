@@ -1,0 +1,11 @@
+/* The base now lives in styles/phi.css, which is imported before this file.
+   What is left here is only what the app needs on top of it. */
+
+body {
+  /* The Phi body face, with the platform stack behind it while it loads. */
+  font-family: var(--font-body);
+}
+
+code {
+  font-family: var(--font-mono);
+}

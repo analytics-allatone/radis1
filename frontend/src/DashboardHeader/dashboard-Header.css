@@ -1,0 +1,629 @@
+.dashboard-header {
+  position: fixed;
+
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+
+  box-sizing: border-box;
+
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
+
+  /* under every drawer (--z-drawer 1000) and full-screen page (950) */
+  z-index: var(--z-header);
+
+  transition: left 0.25s ease;
+}
+
+
+/* =========================================
+   LEFT / PAGE INFO
+   ========================================= */
+
+.header-left {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.header-page-info h1 {
+  margin: 0;
+
+
+  font-size: 21px;
+
+  line-height: 1.2;
+}
+
+.header-page-info p {
+  margin: 4px 0 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================
+   RIGHT
+   ========================================= */
+
+.header-right {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+/* =========================================
+   SEARCH
+   ========================================= */
+
+.search-box {
+  width: 248px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 0 10px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e0e5ec;
+  border-radius: 8px;
+
+  background: var(--surface);
+
+  position: relative;
+}
+
+.header-search-icon {
+  width: 16px;
+  height: 16px;
+
+  flex: 0 0 16px;
+
+  display: block;
+
+  color: var(--muted);
+
+  position: static;
+}
+
+.search-box input {
+  min-width: 0;
+  width: 100%;
+
+  flex: 1;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  font-size: 10px;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+.search-shortcut {
+  height: 23px;
+  min-width: 31px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 5px;
+
+  box-sizing: border-box;
+
+  border-radius: 5px;
+
+  background: var(--sunken);
+
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   NOTIFICATION
+   ========================================= */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-btn {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  cursor: pointer;
+}
+
+.notification-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notification-btn:hover {
+  color: #5d47df;
+}
+
+.notification-badge {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  min-width: 17px;
+  height: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 4px;
+
+  box-sizing: border-box;
+
+  border: 2px solid var(--border);
+
+  border-radius: 50%;
+
+  background: var(--danger);
+
+  color: var(--on-primary);
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   PROFILE
+   ========================================= */
+
+.profile-section {
+  position: relative;
+}
+
+.profile-btn {
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 4px 9px 4px 5px;
+
+
+
+
+}
+
+.profile-btn:hover {
+
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--sunken);
+
+  color: var(--muted);
+}
+
+.avatar svg {
+  width: 17px;
+  height: 17px;
+}
+
+.profile-user-info {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+.user-name {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.user-role {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.profile-arrow {
+  display: flex;
+  align-items: center;
+
+  color: var(--muted);
+}
+
+.profile-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* =========================================
+   DROPDOWNS
+   ========================================= */
+
+.notification-dropdown,
+.profile-dropdown {
+  position: absolute;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  box-shadow: var(--sh1);
+
+  /* a menu of the header: above the page, never above a drawer */
+  z-index: 1;
+}
+
+.notification-dropdown {
+  top: 43px;
+  right: 0;
+
+  width: 280px;
+
+  overflow: hidden;
+}
+
+.profile-dropdown {
+  top: 100%;
+  right: 0;
+
+  width: 210px;
+  padding: 8px 0;
+
+  box-sizing: border-box;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  box-shadow: var(--sh1);
+
+  z-index: 1;
+}
+
+.notification-header {
+  padding: 12px 14px;
+
+  border-bottom: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 11px 14px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.notification-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.notification-dot.red {
+  background: #ef3347;
+}
+
+.notification-dot.orange {
+  background: #f59e0b;
+}
+
+.notification-dot.purple {
+  background: var(--accent);
+}
+
+.profile-item {
+  padding: 12px 16px;
+
+  color: var(--text);
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: all var(--t-hover) var(--ease);
+}
+
+.profile-item:hover {
+  background: var(--accent-soft);
+
+  color: var(--accent);
+}
+
+.profile-item.logout {
+  color: #ef3347;
+}
+
+.profile-item.logout:hover {
+  background: var(--danger-soft);
+
+  color: var(--danger);
+}
+
+.profile-dropdown hr {
+  margin: 6px 0;
+
+  border: none;
+
+  border-top: 1px solid var(--border);
+}
+
+
+/* =========================================
+   SIDEBAR CLOSED
+   ========================================= */
+
+.layout.sidebar-closed .dashboard-header {
+  left: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1280px) {
+
+  .layout.sidebar-open .dashboard-header {
+    left: 220px;
+  }
+
+  .layout.sidebar-closed .dashboard-header {
+    left: 0;
+  }
+
+  .search-box {
+    width: 210px;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .dashboard-header {
+    left: 0;
+
+    height: 56px;
+
+    padding: 0 12px;
+  }
+
+  /* v9.0.1: Dashboard.css styles its own (old) .dashboard-header as a column on phones;
+     that leaked here and dropped the icons under the 56px bar, over the page title */
+  header.dashboard-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-page-info h1 {
+    font-size: 17px;
+  }
+
+  .header-page-info p {
+    display: none;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .profile-user-info {
+    display: none;
+  }
+
+  .profile-arrow {
+    display: none;
+  }
+
+  .profile-btn {
+    min-height: 36px;
+  }
+
+  .avatar {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+.header-sidebar-toggle {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 12px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--text);
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.header-sidebar-toggle:hover {
+  color: #5d47df;
+}
+
+/* =========================================
+   REAL NOTIFICATIONS / MENU LINKS
+   ========================================= */
+
+.notification-link,
+.notification-all,
+.profile-dropdown .profile-item {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notification-link:hover,
+.notification-all:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* the menu sits outside the header's text colour: give its items the page text
+   colour explicitly (inherit picked up the header button's light text and made
+   "My profile", "Settings" and "Logout" invisible in every theme) */
+.profile-dropdown .profile-item {
+  color: var(--text);
+  text-align: left;
+}
+
+.profile-dropdown .profile-item:hover,
+.profile-dropdown .profile-item:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.profile-dropdown .profile-item.logout {
+  color: var(--danger);
+}
+
+.profile-dropdown .profile-item.logout:hover,
+.profile-dropdown .profile-item.logout:focus-visible {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.notification-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notification-title {
+  color: var(--text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-time {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.notification-all {
+  justify-content: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.notification-badge {
+  border-radius: var(--r-full);
+  border-color: var(--surface);
+}
+
+.profile-btn {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.profile-btn:focus-visible,
+.notification-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-md);
+}

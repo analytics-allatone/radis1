@@ -1,0 +1,37 @@
+/* World map — tokens so it follows light / dark / zero-gravity. */
+.wm { position: relative; width: 100%;
+  --wm-in: #22c7e6; --wm-out: #8b7cf6; --wm-deny: #e5484d;
+  --wm-land: var(--sunken); --wm-land-stroke: var(--border); }
+:root[data-theme="dark"] .wm, :root[data-theme="zg"] .wm {
+  --wm-in: #7cf3ff; --wm-out: #a78bfa; --wm-deny: #ff7a90;
+  --wm-land: rgba(140, 160, 230, 0.10); --wm-land-stroke: rgba(140, 160, 230, 0.22); }
+
+.wm svg { display: block; width: 100%; height: auto; }
+.wm-land { fill: var(--wm-land); stroke: var(--wm-land-stroke); stroke-width: 0.5; }
+
+.wm-arc { fill: none; stroke-linecap: round; opacity: 0.75;
+  stroke-dasharray: 6 7; animation: wm-flow 1.6s linear infinite; }
+.wm-arc-denied { stroke-dasharray: 3 5; animation-duration: 1s; }
+.wm-arc-hit { fill: none; stroke: transparent; stroke-width: 10; }
+@keyframes wm-flow { to { stroke-dashoffset: -13; } }
+@media (prefers-reduced-motion: reduce) { .wm-arc { animation: none; } .wm-site-pulse { animation: none; } }
+
+.wm-remote { opacity: 0.9; }
+.wm-site-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; }
+.wm-site-pulse { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0.5;
+  animation: wm-pulse 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes wm-pulse { 0% { transform: scale(0.4); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
+.wm-site-label { font-size: 10px; fill: var(--muted); font-family: inherit; }
+
+.wm-legend { display: flex; gap: var(--s4); padding: var(--s2) 0 0; font-size: 12px; color: var(--muted);
+  justify-content: center; flex-wrap: wrap; }
+.wm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wm-chip { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+
+.wm-tip { position: absolute; left: var(--s3); bottom: var(--s3); max-width: 340px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  box-shadow: var(--sh2); padding: var(--s3) var(--s4); font-size: var(--text-sm); color: var(--text);
+  pointer-events: none; z-index: 2; }
+.wm-tip-deny { color: var(--wm-deny); }
+.wm-tip-sub { color: var(--muted); font-size: 12px; }
+.wm-compact .wm-tip { display: none; }

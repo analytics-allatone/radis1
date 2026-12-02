@@ -1,0 +1,84 @@
+/* Shared styles for the simple console pages (Settings, Activity log, Groups, Policies). */
+.cs-page { display: flex; flex-direction: column; gap: var(--s5); text-align: left; color: var(--text); }
+.cs-page h1 { font-size: var(--text-lg); margin: 0 0 var(--s1); }
+.cs-page h2 { font-size: var(--text-base); margin: 0 0 var(--s3); }
+.cs-lede { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.cs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4); flex-wrap: wrap; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s4); align-items: start; }
+.cs-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
+.cs-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.cs-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
+.cs-field label { color: var(--muted); font-size: 12px; }
+.cs-field input, .cs-field select { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+.cs-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s4); border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+.cs-btn:hover { background: var(--wash); }
+.cs-btn:disabled { opacity: 0.6; cursor: default; }
+.cs-btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+/* hover keeps a primary button readable: the generic :hover wash outranked the
+   primary background and left its on-primary text invisible (Overview → Customise → Done) */
+.cs-btn-primary:hover:not(:disabled), .cs-btn-primary:focus-visible { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+.cs-btn-danger { color: var(--danger); border-color: var(--danger-soft); }
+.cs-msg { font-size: var(--text-sm); padding: var(--s2) var(--s3); border-radius: var(--r-md); }
+.cs-msg-ok { background: var(--success-soft); color: var(--success); }
+.cs-msg-err { background: var(--danger-soft); color: var(--danger); }
+.cs-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.cs-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.cs-table th { text-align: left; background: var(--sunken); color: var(--muted); font-weight: 600; padding: var(--s3) var(--s4); white-space: nowrap; }
+.cs-table td { padding: var(--s3) var(--s4); border-top: 1px solid var(--border); vertical-align: top; text-align: left; }
+.cs-sub { color: var(--muted); font-size: 12px; }
+.cs-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: var(--r-full); background: var(--sunken); color: var(--muted); }
+.cs-badge-success { background: var(--success-soft); color: var(--success); }
+.cs-badge-danger { background: var(--danger-soft); color: var(--danger); }
+.cs-badge-warning { background: var(--warning-soft); color: var(--warning); }
+.cs-filters { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.cs-filters input, .cs-filters select { font: inherit; font-size: var(--text-sm); padding: var(--s2) var(--s3); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+.cs-pager { display: flex; gap: var(--s2); align-items: center; justify-content: flex-end; font-size: var(--text-sm); color: var(--muted); }
+.cs-empty { padding: var(--s5); text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--r-md); font-size: var(--text-sm); }
+.cs-theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.cs-theme { border: 2px solid var(--border); border-radius: var(--r-md); padding: var(--s3); cursor: pointer; background: transparent; color: var(--text); font: inherit; text-align: left; display: flex; flex-direction: column; gap: var(--s2); }
+.cs-theme.is-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.cs-theme-swatch { height: 44px; border-radius: var(--r-sm); border: 1px solid rgba(0,0,0,.15); }
+.cs-theme-light { background: linear-gradient(135deg, #f9fbfe 50%, #1f5fd1 50%); }
+.cs-theme-dark { background: linear-gradient(135deg, #0d1a33 50%, #6fa3ff 50%); }
+.cs-theme-zg { background: radial-gradient(circle at 30% 30%, rgba(124,243,255,.5), transparent 50%), radial-gradient(circle at 80% 70%, rgba(167,139,250,.5), transparent 50%), #05070f; }
+.cs-pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; background: var(--sunken); padding: var(--s3); border-radius: var(--r-md); max-height: 160px; overflow: auto; }
+
+/* shared KPI strip (XDR, syslog) */
+.xdr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s4); }
+.xdr-kpi { align-items: flex-start; gap: 2px; }
+.xdr-kpi-n { font-size: var(--text-lg); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.xdr-in { color: #0e9db8; } .xdr-out { color: #8b7cf6; } .xdr-deny { color: var(--danger); }
+:root[data-theme="dark"] .xdr-in, :root[data-theme="zg"] .xdr-in { color: #7cf3ff; }
+.xdr-check { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+
+/* Settings → Sample data */
+.sd-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 10px; }
+.sd-list > li > ul { margin: 4px 0 0 22px; padding: 0; }
+
+/* Groups page (v9.0.1): group tags with counts, ungrouped agents in their own section */
+.cs-tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.cs-tag { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--text-sm); cursor: pointer;
+  padding: 4px 12px; border-radius: var(--r-full); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.cs-tag:hover { background: var(--wash); }
+.cs-tag.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.cs-tag-muted { border-style: dashed; }
+.cs-tag-n { font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: var(--r-full); background: var(--wash); color: var(--muted); }
+.cs-tag.active .cs-tag-n { background: var(--surface); color: var(--accent); }
+.cs-ungrouped { border-top: 1px dashed var(--border); padding-top: var(--s4); }
+
+/* Activity logs (v9.0.1): the detail column wraps inside its width instead of overflowing */
+.al-detail-cell { width: 34%; min-width: 220px; max-width: 420px; white-space: normal; }
+.al-detail { min-width: 0; }
+.al-detail-text { font-size: var(--text-xs, 12px); color: var(--muted); line-height: 1.45;
+  overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+.al-detail-text.clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.al-detail-more { margin-top: 2px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--accent); cursor: pointer; }
+.al-detail-more:hover { text-decoration: underline; }
+a.cs-btn, a.cs-btn:hover { text-decoration: none; }
+
+/* v9.6.3 Sign-in CAPTCHA card */
+.cs-radio-set { border: 0; padding: 0; margin: 0 0 var(--s3); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cs-radio-set legend { font-weight: 600; font-size: 13px; padding: 0; margin-bottom: 6px; }
+.cs-radio { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; cursor: pointer; }
+.cs-radio input { margin-top: 3px; flex: none; }
+.cs-actions { display: inline-flex; gap: var(--s2, 8px); flex-wrap: wrap; }

@@ -1,0 +1,45 @@
+0 price_rules shop.php:2
+1 checkout shop.php:4
+2 <main> shop.php:5
+
+0 hash_update <internal>:-1
+1 hash_cart shop.php:3
+2 checkout shop.php:4
+3 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+
+0 price_rules shop.php:2
+1 checkout shop.php:4
+2 <main> shop.php:5
+
+0 json_encode <internal>:-1
+1 hash_cart shop.php:3
+2 checkout shop.php:4
+3 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+
+0 price_rules shop.php:2
+1 checkout shop.php:4
+2 <main> shop.php:5
+
+0 hash_update <internal>:-1
+1 hash_cart shop.php:3
+2 checkout shop.php:4
+3 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+
+0 usleep <internal>:-1
+1 <main> shop.php:5
+

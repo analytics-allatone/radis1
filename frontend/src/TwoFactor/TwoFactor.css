@@ -1,0 +1,261 @@
+/* ─────────────────────────────────────────────────────────────
+   Two-step verification — the shared shell for all four steps.
+   Matches the app's existing look: white card, purple accent, 8px radii.
+   ───────────────────────────────────────────────────────────── */
+
+.tf-page {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.tf-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 64px;
+}
+
+.tf-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(23, 32, 51, 0.06);
+  text-align: center;
+}
+
+.tf-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tf-lead {
+  margin: 10px auto 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.tf-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.tf-error::before {
+  content: "⚠";
+}
+
+.tf-form {
+  margin-top: 22px;
+}
+
+.tf-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ── buttons ────────────────────────────────────────────────── */
+
+
+
+
+
+
+/* A button keeps its width while working, so the card does not jump. */
+
+@keyframes tf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* .tf-btn is a .phi-btn; the page only asks it to fill the card. */
+.tf-btn {
+  width: 100%;
+}
+
+/* ── link-style action ──────────────────────────────────────── */
+.tf-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 8px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tf-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.tf-link:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.tf-footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tf-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ── QR code ────────────────────────────────────────────────── */
+.tf-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 220px of QR plus the padding either side — the size the app renders it at */
+  width: 240px;
+  height: 240px;
+  margin: 22px auto 0;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+
+.tf-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* the QR is never cached or saved: it is a one-time secret in picture form */
+  -webkit-user-drag: none;
+}
+
+.tf-qr-loading {
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--bg);
+}
+
+.tf-qr-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: tf-spin 0.8s linear infinite;
+}
+
+/* The secret in text, for a camera that will not scan. */
+.tf-setup-key {
+  margin: 12px auto 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tf-setup-key code {
+  display: block;
+  margin-top: 5px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* On a phone this hands the secret straight to the authenticator app. */
+.tf-setup-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tf-setup-link:hover {
+  text-decoration: underline;
+}
+
+/* ── prompt page ────────────────────────────────────────────── */
+.tf-shield {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tf-points {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tf-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tf-points li::before {
+  content: "✓";
+  color: var(--success);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-qr-spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tf-main {
+    padding: 24px 12px 48px;
+  }
+
+  .tf-card {
+    padding: 26px 18px;
+  }
+}

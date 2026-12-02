@@ -1,0 +1,4 @@
+# Optional agent packages: the build installs them when a ready-made package exists for this Python,
+# and carries on without them otherwise (the agent reports which engines it has).
+# v9.20.0 endpoint protection: YARA rules. Without it pattern rules, the hash blocklist and heuristics still work.
+yara-python==4.5.4

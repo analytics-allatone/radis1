@@ -1,0 +1,7 @@
+/* v9.1 patch level card in the agent full view — reuses the health panel's
+   .agent-health / .agent-meta-item look (AgentHealthPanel.css); only the
+   state badge tones are added here. */
+.agent-patch-badge-success { border-color: var(--success); background: var(--success-soft); }
+.agent-patch-badge-warning { border-color: var(--warning); background: var(--warning-soft); }
+.agent-patch-badge-danger { border-color: var(--danger); background: var(--danger-soft); }
+.agent-patch-badge-muted { border-color: var(--border-strong); background: var(--sunken); }

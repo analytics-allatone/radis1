@@ -1,0 +1,35 @@
+# GuardLynx WAF gateway — active-passive high availability (written by setup-waf.sh)
+# The node holding the virtual IP receives the traffic; when its gateway container fails
+# the health check (or the server dies) the other node takes the address over in ~3 s.
+global_defs {
+    router_id @ROUTER_ID@
+    enable_script_security
+    script_user root
+}
+
+vrrp_script chk_sentinel_waf {
+    script "/usr/local/sbin/sentinel-waf-check.sh"
+    interval 2
+    timeout 4
+    fall 2
+    rise 2
+}
+
+vrrp_instance SENTINEL_WAF {
+    state @STATE@
+    interface @INTERFACE@
+    virtual_router_id @VRID@
+    priority @PRIORITY@
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass @AUTH_PASS@
+    }
+@UNICAST@    virtual_ipaddress {
+        @VIP@ dev @INTERFACE@
+    }
+    track_script {
+        chk_sentinel_waf
+    }
+    notify "/usr/local/sbin/sentinel-waf-notify.sh"
+}

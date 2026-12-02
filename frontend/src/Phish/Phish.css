@@ -1,0 +1,251 @@
+/* v9.21.0 - Phishing simulation (Security awareness). Module-specific styling on top of Console.css;
+   colours come from the phi.css tokens so light / dark / zero-gravity all work. */
+
+.ph-pane { display: flex; flex-direction: column; gap: var(--s5); }
+.ph-row { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.ph-push { margin-left: auto; }
+.ph-lede { color: var(--muted); max-width: 70ch; }
+
+/* ── badges ─────────────────────────────────────────────────────────────── */
+.ph-b { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.ph-b.ok { background: var(--success-soft); color: var(--success); }
+.ph-b.a { background: var(--accent-soft); color: var(--accent); }
+.ph-b.medium { background: var(--warning-soft); color: var(--warning); }
+.ph-b.critical { background: var(--danger-soft); color: var(--danger); }
+.ph-b.n { background: var(--sunken); color: var(--muted); }
+
+/* ── KPI cards ──────────────────────────────────────────────────────────── */
+.ph-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s4); }
+.ph-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s4) var(--s5); }
+.ph-kpi .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+.ph-kpi .v { font-size: 30px; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+.ph-kpi .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.ph-kpi .good { color: var(--success); } .ph-kpi .bad { color: var(--danger); }
+
+.ph-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s4); }
+@media (max-width: 860px) { .ph-cols { grid-template-columns: 1fr; } }
+
+/* horizontal bars (department risk) */
+.ph-hbar { display: grid; grid-template-columns: 120px 1fr 44px; align-items: center; gap: var(--s3); margin: 7px 0; font-size: 13px; }
+.ph-hbar .t { height: 8px; border-radius: 999px; background: var(--sunken); overflow: hidden; }
+.ph-hbar .t > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.ph-hbar b { text-align: right; }
+
+/* ── list rows (campaigns / audiences) ──────────────────────────────────── */
+.ph-list { display: flex; flex-direction: column; gap: var(--s3); }
+.ph-lrow { display: flex; align-items: center; gap: var(--s4); padding: var(--s4); border: 1px solid var(--border);
+  border-radius: var(--r-lg); background: var(--surface); }
+.ph-lrow .ic { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 10px; background: var(--accent-soft);
+  color: var(--accent); display: grid; place-items: center; font-size: 18px; }
+.ph-lrow .meta { flex: 1; min-width: 0; }
+.ph-lrow .meta h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ph-lrow .meta p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+.ph-lrow .nums { display: flex; gap: var(--s5); text-align: center; }
+.ph-lrow .nums div b { display: block; font-size: 16px; }
+.ph-lrow .nums div span { font-size: 10px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+@media (max-width: 720px) { .ph-lrow .nums { display: none; } }
+
+/* ── cards grid (templates / landing) ───────────────────────────────────── */
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s4); }
+.ph-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s4); display: flex; flex-direction: column; gap: 6px; }
+.ph-tile h3 { font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ph-tile p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.ph-tile .foot { display: flex; gap: var(--s4); margin-top: auto; padding-top: 8px; }
+
+/* ── pick cards (wizard choices) ────────────────────────────────────────── */
+.ph-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s3); }
+.ph-pcard { border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: var(--s4); cursor: pointer; background: var(--surface); }
+.ph-pcard:hover { border-color: var(--accent); }
+.ph-pcard.sel { border-color: var(--accent); background: var(--accent-soft); }
+.ph-pcard h3 { font-size: 13.5px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.ph-pcard p { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+/* ── wizard steps ───────────────────────────────────────────────────────── */
+.ph-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--s5); }
+.ph-steps .st { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; background: var(--sunken); }
+.ph-steps .st b { width: 19px; height: 19px; border-radius: 50%; background: var(--border-strong); color: #fff;
+  display: grid; place-items: center; font-size: 11px; }
+.ph-steps .st.on { background: var(--accent-soft); color: var(--accent); }
+.ph-steps .st.on b { background: var(--accent); }
+.ph-steps .st.done b { background: var(--success); }
+
+/* ── drop zone ──────────────────────────────────────────────────────────── */
+.ph-drop { border: 1.5px dashed var(--border-strong); border-radius: var(--r-lg); padding: var(--s6);
+  text-align: center; color: var(--muted); background: var(--sunken); cursor: pointer; }
+.ph-drop:hover { border-color: var(--accent); color: var(--accent); }
+.ph-drop.over { border-color: var(--accent); color: var(--accent); background: var(--wash); }
+
+/* ── safety note ────────────────────────────────────────────────────────── */
+.ph-safe { display: flex; gap: var(--s4); align-items: flex-start; background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); border-radius: var(--r-lg);
+  padding: var(--s4); font-size: 13px; }
+.ph-safe-i { font-size: 18px; line-height: 1; }
+.ph-safe b { color: var(--success); }
+
+.ph-note { font-size: 12.5px; color: var(--muted); background: var(--sunken); border-left: 3px solid var(--accent);
+  padding: 10px 13px; border-radius: 0 8px 8px 0; }
+
+/* ── funnel ─────────────────────────────────────────────────────────────── */
+.ph-funnel { display: flex; flex-direction: column; gap: 9px; }
+.ph-fstep { display: flex; align-items: center; gap: var(--s4); }
+.ph-fstep .lab { width: 118px; flex: 0 0 118px; font-size: 12.5px; color: var(--muted); }
+.ph-fstep .trk { flex: 1; min-width: 0; height: 30px; background: var(--sunken); border-radius: 7px; overflow: hidden; }
+.ph-fstep .fill { height: 100%; border-radius: 7px; display: flex; align-items: center; padding: 0 10px;
+  color: #fff; font-size: 12.5px; font-weight: 600; min-width: 2px; }
+.ph-fstep .pct { width: 66px; flex: 0 0 66px; text-align: right; font-size: 13px; font-weight: 700; }
+
+/* ── mail preview ───────────────────────────────────────────────────────── */
+.ph-mail { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.ph-mail .mh { padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--sunken); }
+.ph-mail .mh .fr { font-size: 13px; font-weight: 600; }
+.ph-mail .mb { padding: 14px; font-size: 13.5px; line-height: 1.55; }
+.ph-mail .mb a { color: var(--accent); }
+
+/* ── form fields ────────────────────────────────────────────────────────── */
+.ph-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: var(--s4); }
+.ph-field > label { font-size: 12.5px; font-weight: 600; }
+.ph-field .hint { font-size: 11.5px; color: var(--muted); }
+.ph-input, .ph-select, .ph-area { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font-size: 13.5px; font-family: inherit; }
+.ph-area { min-height: 120px; resize: vertical; font-family: var(--font-mono); font-size: 12.5px; }
+.ph-input:focus, .ph-select:focus, .ph-area:focus { outline: none; border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+.ph-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+@media (max-width: 620px) { .ph-two { grid-template-columns: 1fr; } }
+
+/* ── dialog (portaled) ──────────────────────────────────────────────────── */
+.ph-pop { position: fixed; inset: 0; background: var(--overlay); display: flex; align-items: center;
+  justify-content: center; padding: 18px; z-index: var(--z-modal); }
+.ph-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl);
+  width: min(460px, 100%); max-height: 90vh; overflow: auto; padding: var(--s5); box-shadow: var(--sh3); }
+.ph-card h2 { font-size: 18px; margin: 0 0 var(--s4); }
+.ph-acts { display: flex; gap: 9px; justify-content: flex-end; margin-top: var(--s5); flex-wrap: wrap; }
+
+/* ── login-demo (landing page tab) ──────────────────────────────────────── */
+.ph-demo { background: var(--sunken); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: var(--s5); display: flex; flex-direction: column; align-items: center; gap: var(--s4); }
+.ph-fakelogin { background: #fff; color: #111; border-radius: 10px; max-width: 320px; width: 100%;
+  padding: 20px; box-shadow: var(--sh3); text-align: center; }
+.ph-fakelogin .lg { font-weight: 700; font-size: 16px; color: #1a73e8; margin-bottom: 8px; }
+.ph-fakelogin input { width: 100%; box-sizing: border-box; padding: 9px; margin: 5px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+.ph-fakelogin button { width: 100%; padding: 9px; background: #1a73e8; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.ph-reveal { background: var(--surface); border: 2px solid var(--danger); border-radius: 12px; max-width: 360px; width: 100%; padding: 20px; text-align: center; }
+.ph-reveal .rb { font-size: 32px; }
+.ph-reveal h3 { color: var(--danger); margin: 6px 0; }
+.ph-reveal p { color: var(--muted); font-size: 13px; }
+
+.ph-mono { font-family: var(--font-mono); font-size: 12px; }
+.click { cursor: pointer; }
+
+/* v9.22.0 - setup checklist */
+.ph-ready h2 small { font-weight: 400; color: var(--muted); font-size: var(--text-sm); margin-left: 6px; }
+.ph-ready-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ph-ready-list li { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.ph-ready-body { flex: 1 1 170px; min-width: 0; font-size: 13px; }
+.ph-ready-fix { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+/* v9.22.1 - why an e-mail was not sent */
+.ph-reasons { margin: 6px 0; padding-left: 20px; }
+.ph-reasons li { overflow-wrap: anywhere; }
+.ph-why { max-width: 340px; overflow-wrap: anywhere; margin-top: 3px; }
+.ph-test { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* ═══════════════ v9.23.0 - dashboard, reports, programmes ═══════════════ */
+.ph-toolbar { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.ph-toolbar .ph-input, .ph-toolbar .ph-select { width: auto; min-width: 150px; flex: 0 1 220px; }
+
+/* headline: the organisation score next to the four rates */
+.ph-hero { display: grid; grid-template-columns: minmax(260px, 1.1fr) 2fr; gap: var(--s4); }
+@media (max-width: 900px) { .ph-hero { grid-template-columns: 1fr; } }
+.ph-orgscore { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
+.ph-orgscore .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+.ph-orgscore .big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ph-orgscore .big b { font-size: 58px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ph-orgscore .big span { color: var(--muted); font-size: 15px; }
+.ph-orgscore.high .big b { color: var(--danger); } .ph-orgscore.medium .big b { color: var(--warning); } .ph-orgscore.low .big b { color: var(--success); }
+/* the scale under the score: three bands with the thresholds, and a marker */
+.ph-scale { position: relative; height: 10px; border-radius: 999px; display: grid; grid-template-columns: 20fr 30fr 50fr; overflow: visible; margin-top: 6px; }
+.ph-scale > span { height: 10px; }
+.ph-scale > span:nth-child(1) { background: var(--success); border-radius: 999px 0 0 999px; opacity: .55; }
+.ph-scale > span:nth-child(2) { background: var(--warning); opacity: .55; }
+.ph-scale > span:nth-child(3) { background: var(--danger); border-radius: 0 999px 999px 0; opacity: .55; }
+.ph-scale > i { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: var(--text); transform: translateX(-2px); }
+.ph-scale-lab { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.ph-kpis.tight { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.ph-kpi .v { font-variant-numeric: tabular-nums; }
+.ph-delta { display: inline-block; font-size: 12px; font-weight: 600; margin-top: 4px; }
+.ph-delta.good { color: var(--success); } .ph-delta.bad { color: var(--danger); } .ph-delta.flat { color: var(--muted); font-weight: 400; }
+
+/* risk distribution: one stacked bar and its three counts */
+.ph-dist { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--sunken); margin: 10px 0 12px; }
+.ph-dist > i { display: block; height: 100%; }
+.ph-dist .high { background: var(--danger); } .ph-dist .medium { background: var(--warning); } .ph-dist .low { background: var(--success); }
+.ph-dist-rows { display: flex; flex-direction: column; gap: 8px; }
+.ph-dist-rows > div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.ph-dist-rows b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ph-dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ph-dot.high { background: var(--danger); } .ph-dot.medium { background: var(--warning); } .ph-dot.low { background: var(--success); }
+
+/* score with a bar (tables) */
+.ph-score { display: inline-flex; align-items: center; gap: 8px; min-width: 96px; }
+.ph-score b { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+.ph-score .trk { flex: 1; min-width: 46px; height: 7px; border-radius: 999px; background: var(--sunken); overflow: hidden; }
+.ph-score.wide .trk { min-width: 120px; }
+.ph-score .trk > i { display: block; height: 100%; border-radius: 999px; background: var(--muted); }
+.ph-score.high .trk > i { background: var(--danger); } .ph-score.medium .trk > i { background: var(--warning); } .ph-score.low .trk > i { background: var(--success); }
+
+.ph-spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; }
+.ph-spark > i { width: 5px; border-radius: 1.5px; background: var(--border-strong); }
+.ph-spark > i.hi { background: var(--danger); } .ph-spark > i.mid { background: var(--warning); } .ph-spark > i.lo { background: var(--success); }
+
+.ph-rank { display: flex; flex-direction: column; }
+.ph-rank > button, .ph-rank > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s4); align-items: center; padding: 9px 0; border: 0;
+  border-bottom: 1px solid var(--border); background: none; color: inherit; font: inherit; text-align: left; width: 100%; }
+.ph-rank > button { cursor: pointer; } .ph-rank > button:hover { background: var(--wash); }
+.ph-rank > :last-child { border-bottom: 0; }
+.ph-rank .who { min-width: 0; } .ph-rank .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.ph-rank .who span { font-size: 12px; color: var(--muted); }
+
+.ph-legend { display: flex; gap: var(--s4); flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.ph-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ph-legend i { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+.ph-legend i.dash { border-top-style: dashed; } .ph-legend i.dot { border-top-style: dotted; }
+
+.ph-upnext { display: flex; flex-direction: column; gap: 8px; }
+.ph-upnext > div { display: flex; gap: var(--s3); align-items: baseline; flex-wrap: wrap; font-size: 13px; }
+.ph-upnext time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 150px; }
+
+.ph-method { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.ph-method summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.ph-sched { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s4); }
+.ph-err-line { color: var(--danger); font-size: 12.5px; margin-top: 3px; overflow-wrap: anywhere; }
+.ph-checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ph-checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* grid children must be allowed to shrink, so a wide table scrolls inside its own wrapper and not the page */
+.ph-cols > *, .ph-hero > *, .ph-pane > * { min-width: 0; }
+.ph-pane .cs-card { overflow: hidden; }
+
+/* ── v9.24.0: training, approval, directory audiences, report mailbox ──── */
+.ph-lesson { display: block; width: 100%; height: 300px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; }
+.ph-qlist { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.ph-qlist ul { margin: 4px 0; padding-left: 18px; }
+.ph-qlist li.right { color: var(--success); font-weight: 600; }
+.ph-qedit { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s4); margin-bottom: var(--s3); }
+.ph-qedit .ph-row > .ph-input { flex: 1; min-width: 0; }
+.ph-switch { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; }
+.ph-switch input { margin-top: 3px; }
+.ph-switch small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; margin-top: 2px; }
+.ph-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+@media (max-width: 720px) { .ph-three { grid-template-columns: 1fr; } }
+.ph-approval { font-size: 12.5px; margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--muted); }
+.ph-sync { display: flex; gap: var(--s4); flex-wrap: wrap; align-items: center; }
+/* phone: the row's buttons go under its text instead of squeezing it into a narrow column */
+@media (max-width: 720px) {
+  .ph-lrow { flex-wrap: wrap; }
+  .ph-lrow .meta { flex: 1 1 calc(100% - 60px); }
+  .ph-lrow .meta p, .ph-lrow .ph-err-line { overflow-wrap: anywhere; }
+}

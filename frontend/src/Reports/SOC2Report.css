@@ -1,0 +1,4009 @@
+
+.soc2-page {
+  /* The page keeps its own names; they point at the system now. */
+  --surface-0: var(--bg);
+  --card: var(--surface);
+
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+
+  --accent-wash: var(--accent-soft);
+
+  --radius: var(--r-lg);
+  --shadow-sm: var(--sh1);
+
+  /* the ground is the page, not a tint of the accent */
+  background: var(--bg);
+
+  min-height: calc(100vh - 56px);
+
+  padding: 0 var(--page-pad) var(--s6);
+
+  box-sizing: border-box;
+  width: 100%;
+
+  font-family: var(--font-body);
+
+  color: var(--text);
+
+  display: flex;
+  flex-direction: column;
+
+  text-align: left;
+
+  /* REMOVE THIS */
+  margin-top: 0;
+}
+
+/* ── top bar ───────────────────────────────────────────── */
+/* .soc2-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+} */
+
+.soc2-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top:10px;
+  margin-bottom:10px;
+}
+
+
+.soc2-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+/* .soc2-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--accent-wash);
+  flex-shrink: 0;
+} */
+
+.soc2-title-icon {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  flex-shrink: 0;
+}
+
+.soc2-title-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.soc2-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+/* .soc2-title-main {
+  font-size: var(--text-base);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+} */
+
+.soc2-title-main {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  color: var(--text);
+}
+
+.soc2-title-sub {
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* the controls read as a form: one labelled field per input */
+/* .soc2-controls {
+  display: flex; */
+  /* explicit: Login.css, Register.css and forgot-page.css each ship an
+     unscoped `form { display: flex; flex-direction: column }`, and CRA bundles
+     every stylesheet globally — without this the fields stack in a column and
+     `align-items: flex-end` below turns that into a ragged right-hand list */
+  /* flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+} */
+
+.soc2-controls {
+  display: flex;
+
+  flex-direction: row;
+  align-items: flex-end;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  padding: 10px;
+
+  background: var(--surface);
+
+  border: 1px solid #e8ebf0;
+
+  margin-left: auto;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.03);
+}
+.soc2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+/* .soc2-field-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+} */
+
+.soc2-field-label {
+  font-size: var(--text-xs);
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+
+  color: var(--muted);
+
+  white-space: nowrap;
+}
+.soc2-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+  border-left: 0.5px solid var(--border);
+  margin-left: 2px;
+}
+
+/* .soc2-select,
+.soc2-date,
+.soc2-input {
+  height: 34px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+} */
+
+.soc2-select,
+.soc2-date,
+.soc2-input {
+  height: 38px;
+
+
+
+
+  padding: 0 11px;
+
+  font-size: var(--text-xs);
+
+
+
+  outline: none;
+
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.soc2-select:focus,
+.soc2-date:focus,
+.soc2-input:focus {
+
+  box-shadow:
+    0 0 0 3px rgba(96, 69, 232, 0.07);
+
+  outline: none;
+}
+/* .soc2-select:focus-visible,
+.soc2-date:focus-visible,
+.soc2-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+} */
+.soc2-date,
+.soc2-input {
+}
+.soc2-input {
+  width: 180px;
+}
+
+/* the agent / window the report on screen was built from */
+/* .soc2-scope {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: -4px 0 10px;
+} */
+
+.soc2-scope {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 0 0 16px;
+  padding: 10px 14px;
+
+  background: var(--surface);
+  border: 1px solid #e8ebf0;
+  border-radius: 9px;
+
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.025);
+
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+/* .soc2-scope-label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+} */
+
+.soc2-scope-label {
+  color: var(--muted);
+
+  font-size: var(--text-xs);
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+}
+/* .soc2-scope-agent {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 9999px;
+  padding: 2px 10px;
+} */
+
+.soc2-scope-agent {
+  padding: 4px 9px;
+
+  border-radius: 999px;
+
+  background: var(--accent-soft);
+
+  color: var(--accent);
+
+  font-size: var(--text-xs);
+
+  font-weight: 700;
+}
+.soc2-scope-rest {
+  color: var(--muted);
+}
+
+/* one line per section that failed while the others loaded */
+/* .soc2-warnbar {
+  border: 0.5px solid #e6c98a;
+  background: var(--warning-soft);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.soc2-warnbar-row {
+  font-size: var(--text-sm);
+  color: #7a5b12;
+} */
+
+.soc2-warnbar {
+  border: 1px solid #fedf89;
+
+  background: var(--warning-soft);
+
+  border-radius: 8px;
+
+  padding: 10px 12px;
+
+  margin-bottom: 12px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.soc2-warnbar-row {
+  font-size: var(--text-xs);
+
+  color: var(--warning);
+}
+
+/* the whole refresh failed, but an earlier window is still on screen */
+/* .soc2-errorbar {
+  border: 0.5px solid #e3b0b0;
+  background: var(--danger-soft);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--danger);
+} */
+
+.soc2-errorbar {
+  border: 1px solid #fecdca;
+
+  background: var(--danger-soft);
+
+  border-radius: 8px;
+
+  padding: 10px 12px;
+
+  margin-bottom: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  font-size: var(--text-xs);
+
+  color: var(--danger);
+}
+
+.soc2-note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  background: var(--surface);
+  border: 0.5px dashed #ddd;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.soc2-note-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-style: solid;
+  border-color: #cfe0f2;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── per-request loaders ───────────────────────────────────── */
+.soc2-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid rgba(24, 95, 165, 0.25);
+  border-top-color: #185fa5;
+  animation: soc2-spin 0.7s linear infinite;
+}
+@keyframes soc2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* honour a reduced-motion preference: pulse instead of spin */
+@media (prefers-reduced-motion: reduce) {
+  .soc2-spinner {
+    animation: soc2-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes soc2-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* the count next to the scope while requests are open */
+.soc2-scope-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── domain shortcuts on the overview ──────────────────── */
+.soc2-domains {
+  display: flex;
+  flex-direction: column;
+}
+.soc2-domain {
+  display: grid;
+  grid-template-columns: 1fr auto 10px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 0.5px solid #f0f0ee;
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.soc2-domain:last-child {
+  border-bottom: 0;
+}
+.soc2-domain:hover {
+  background: rgba(11, 11, 11, 0.03);
+}
+.soc2-domain:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.soc2-domain-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc2-domain-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.soc2-domain-count {
+  font-variant-numeric: tabular-nums;
+}
+.soc2-domain-score {
+  padding: 1px 8px;
+  border-radius: 9999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.soc2-domain-score-good {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.soc2-domain-score-warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.soc2-domain-score-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.soc2-domain-failed {
+  color: var(--danger);
+}
+/* the chevron that says the row goes somewhere */
+.soc2-domain-go {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #b9b7b1;
+  border-top: 1.5px solid #b9b7b1;
+  transform: rotate(45deg);
+}
+
+/* a domain tab whose own report failed */
+.soc2-tab-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d64545;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* .soc2-btn {
+  height: 34px;
+  border: 0.5px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 0 13px;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+} */
+
+.soc2-btn {
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+
+
+
+  padding: 0 14px;
+
+  font-size: var(--text-xs);
+
+
+
+
+  white-space: nowrap;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.soc2-btn svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+}
+/* .soc2-btn:hover:not(:disabled) {
+  background: var(--sunken);
+  border-color: var(--border-strong);
+} */
+
+.soc2-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+
+  border-color: #d7d0f7;
+
+  color: var(--accent);
+}
+.soc2-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+.soc2-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+/* .soc2-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-primary);
+  font-weight: 550;
+} */
+
+.soc2-btn-primary {
+
+
+  min-width:92px;
+
+
+
+  box-shadow:
+    0 3px 8px rgba(96, 69, 232, 0.16);
+}
+/* .soc2-btn-primary:hover:not(:disabled) {
+  background: #14508c;
+  border-color: #14508c;
+} */
+
+.soc2-btn-primary:hover:not(:disabled) {
+  background: #1f5fd1;
+border-color: #1f5fd1;
+
+  color: #ffffff;
+}
+.soc2-btn-sm {
+  height: 30px;
+  font-size: var(--text-sm);
+}
+
+/* ── tab bar ───────────────────────────────────────────── */
+/* .soc2-tabbar {
+  display: flex;
+  gap: 2px;
+  border-bottom: 0.5px solid var(--border);
+  overflow-x: auto;
+  margin-bottom: 14px; */
+  /* a domain page is long; the tabs stay reachable without scrolling back up */
+  /* position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface-0); */
+  /* nine tabs scroll on narrow screens; the scrollbar itself is noise */
+  /* scrollbar-width: none;
+} */
+
+.soc2-tabbar {
+  display: flex;
+
+  gap: 4px;
+
+  padding: 4px;
+
+  margin-bottom: 16px;
+
+  background: var(--surface);
+
+  border: 1px solid #e8ebf0;
+
+  border-radius: 9px;
+
+  overflow-x: auto;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 5;
+
+  box-shadow:
+    0 2px 6px rgba(16, 24, 40, 0.03);
+
+  scrollbar-width: none;
+}
+
+.soc2-tabbar::-webkit-scrollbar {
+  display: none;
+}
+/* .soc2-tab {
+  border: none;
+  background: none;
+  padding: 9px 12px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+} */
+
+.soc2-tab {
+  min-height: 34px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  padding: 0 13px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: var(--text-sm);
+
+  font-weight: 600;
+
+  color: var(--muted);
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+/* .soc2-tab:hover {
+  color: var(--text-primary);
+  background: rgba(11, 11, 11, 0.03);
+} */
+
+.soc2-tab:hover {
+  color: var(--accent);
+
+  background: var(--accent-soft);
+}
+.soc2-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* .soc2-tab.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+} */
+
+.soc2-tab.active {
+  color: var(--on-primary);
+
+  background: var(--accent);
+
+  font-weight: 600;
+
+  border-bottom: none;
+
+  box-shadow:
+    0 3px 8px rgba(96, 69, 232, 0.15);
+}
+
+/* ── content ───────────────────────────────────────────── */
+.soc2-content {
+  flex: 1;
+  min-height: 260px;
+  margin-bottom: 14px;
+}
+
+.soc2-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* .soc2-section-head {
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+} */
+
+.soc2-section-head {
+  color: var(--text);
+
+  font-size: var(--text-sm);
+
+  font-weight: 700;
+
+  letter-spacing: -0.1px;
+
+  text-transform: none;
+
+  line-height: 1.3;
+}
+
+/* stat card row — four across when there is room, never cramped below that */
+/* .soc2-statrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+} */
+
+.soc2-statrow {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+/* v9.0.1: report cards are locked to 120px. Dashboard.css leaks a global
+   `.stat-card { min-height: 225px }`, which made every SOC2 card 225px tall. */
+.soc2-statrow {
+  align-items: start;
+}
+.soc2-statrow .stat-card {
+  height: 120px;
+  min-height: 120px;
+  max-height: 120px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  border-radius: 10px;
+}
+.soc2-statrow .stat-card .stat-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* two-column card layout */
+/* .soc2-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+} */
+
+.soc2-two-col {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+/* the top-N breakdowns: as many columns as fit, so a domain with eleven of
+   them is a readable grid instead of a two-wide tower */
+.soc2-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+/* generic card / section */
+/* superseded by the .soc2-card rule below
+  .soc2-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 14px;
+    min-width: 0;   -- a grid child must be allowed to shrink, or wide tables push out
+  }
+*/
+
+.soc2-card {
+  position: relative;
+
+  background: var(--surface);
+  border: 1px solid #e8ebf0;
+  border-radius: 10px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.025),
+    0 5px 14px rgba(16, 24, 40, 0.025);
+
+  padding: 16px;
+
+  min-width: 0;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.soc2-card:hover {
+  border-color: #ddd8f8;
+
+  box-shadow:
+    0 4px 14px rgba(16, 24, 40, 0.055);
+
+  transform: translateY(-1px);
+}
+/* .soc2-card-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+} */
+
+.soc2-card-title {
+  margin: 0 0 12px;
+
+  color: var(--text);
+
+  font-size: var(--text-sm);
+
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+/* a card that owns the full width (charts, evidence tables) */
+.soc2-card-wide {
+  grid-column: 1 / -1;
+}
+
+/* ── folded detail ─────────────────────────────────────── */
+/* The breakdowns and evidence tables are the bulk of a domain page, so they sit
+   folded until asked for. Native <details>, styled to match a card. */
+.soc2-fold {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.soc2-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  list-style: none;
+  border-radius: var(--radius);
+}
+/* the default disclosure triangle, replaced by the chevron below */
+.soc2-fold-head::-webkit-details-marker {
+  display: none;
+}
+.soc2-fold-head:hover {
+  background: rgba(11, 11, 11, 0.02);
+}
+.soc2-fold-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.soc2-fold-chevron {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  margin-left: 2px;
+}
+.soc2-fold[open] > .soc2-fold-head .soc2-fold-chevron {
+  transform: rotate(45deg);
+}
+.soc2-fold-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc2-fold-hint {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.soc2-fold-body {
+  padding: 0 14px 14px;
+}
+/* nested cards inside a fold drop their own frame — one border is enough */
+.soc2-fold-body .soc2-card {
+  border: 0;
+  box-shadow: none;
+  padding: 0 0 4px;
+  background: none;
+}
+.soc2-fold-body .soc2-card-grid {
+  gap: 18px 24px;
+}
+
+/* ── top-N breakdown lists ─────────────────────────────── */
+.soc2-bd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.soc2-bd-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 40%) 1fr 56px;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.soc2-bd-label {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* .soc2-bd-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(43, 127, 208, 0.1);
+  overflow: hidden;
+}
+.soc2-bd-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #2b7fd0;
+} */
+
+.soc2-bd-track {
+  height: 6px;
+
+  border-radius: 999px;
+
+  background: var(--accent-soft);
+
+  overflow: hidden;
+}
+
+.soc2-bd-fill {
+  display: block;
+
+  height: 100%;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6045e8,
+      #7b61ff
+    );
+}
+.soc2-bd-count {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── evidence tables ───────────────────────────────────── */
+/* One line per row. The cell still holds the whole value — that is what the
+   click copies and what the tooltip shows — but it is rendered abbreviated so
+   the table stays scannable. */
+.soc2-tbl td {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc2-tbl-more {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding: 8px 2px 0;
+}
+
+.soc2-tbl {
+  width: 100%;
+
+  border-collapse: separate;
+
+  border-spacing: 0;
+
+  font-size: var(--text-xs);
+
+  color: var(--text);
+
+  overflow: hidden;
+}
+
+.soc2-tbl thead th {
+  padding: 10px 12px;
+
+  background: var(--bg);
+
+  border-bottom: 1px solid #e8ebf0;
+
+  color: var(--muted);
+
+  font-size: var(--text-xs);
+
+  font-weight: 700;
+
+  text-align: left;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+.soc2-tbl tbody td {
+  padding: 10px 12px;
+
+  border-bottom: 1px solid #eef0f3;
+
+  color: var(--text);
+
+  font-size: var(--text-xs);
+
+  background: var(--surface);
+}
+
+.soc2-tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.soc2-tbl tbody tr:hover td {
+  background: var(--accent-soft);
+}
+
+/* ── progress bars ─────────────────────────────────────── */
+.pbar-row {
+  margin-bottom: 12px;
+}
+.pbar-row:last-child {
+  margin-bottom: 0;
+}
+.pbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+.pbar-label {
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.pbar-count {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 500;
+}
+.pbar-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+.pbar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* ── criteria scores ───────────────────────────────────── */
+.criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.criteria-row {
+  display: grid;
+  grid-template-columns: 4px minmax(120px, 190px) 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+.criteria-accent {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+}
+/* the labels carry a criterion number and a name ("CC6.7 — Removable media"),
+   so they must be allowed to clip rather than push the bar out of the card */
+.criteria-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.criteria-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+.criteria-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+.criteria-pct {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ── event list ────────────────────────────────────────── */
+.evt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.evt-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 0.5px solid #f0f0ee;
+  font-size: var(--text-sm);
+}
+.evt-item:last-child {
+  border-bottom: none;
+}
+.evt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.evt-msg {
+  flex: 1;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evt-time {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+.evt-empty {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  padding: 12px 0;
+}
+
+/* ── severity / category badges ────────────────────────── */
+/* .sev-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sev-critical {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.sev-high {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.sev-medium {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.sev-low {
+  background: var(--success-soft);
+  color: var(--success);
+} */
+
+.sev-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 54px;
+
+  padding: 4px 7px;
+
+  border-radius: 999px;
+
+  font-size: var(--text-xs);
+
+  font-weight: 700;
+
+  letter-spacing: 0.03em;
+}
+
+.sev-critical {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sev-high {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.sev-medium {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.sev-low {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* category badge — colour-coded by category, falls back to neutral */
+.cat-badge {
+  background: var(--sunken);
+  color: var(--muted);
+}
+.cat-auth {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.cat-network {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.cat-file {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.cat-process {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.cat-usb {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── incidents / evidence tables ────────────────────────── */
+.inc-table-wrap {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 4px 12px 12px;
+  overflow: auto;
+  /* long evidence lists scroll inside the card rather than running for pages */
+  max-height: 460px;
+}
+/* inside a card the wrapper's own frame would double up */
+.soc2-card .inc-table-wrap {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  max-height: 380px;
+}
+.inc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+}
+.inc-table th {
+  text-align: left;
+  padding: 9px 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 0.5px solid var(--border-strong);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  /* the header stays put while the rows scroll under it */
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+}
+.inc-table th:hover {
+  color: var(--text-primary);
+}
+.inc-table th.sorted {
+  color: var(--accent);
+}
+.sort-caret {
+  font-size: var(--text-xs);
+}
+.inc-table td {
+  padding: 9px 10px;
+  border-bottom: 0.5px solid #f2f2f0;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+.inc-table tbody tr:nth-child(even) td {
+  background: var(--sunken);
+}
+.inc-table tbody tr:hover td {
+  background: var(--accent-wash);
+}
+.inc-table tr:last-child td {
+  border-bottom: none;
+}
+.mitre-cell {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── agents table ──────────────────────────────────────── */
+.agents-list {
+  display: flex;
+  flex-direction: column;
+}
+.agent-row {
+  display: grid;
+  grid-template-columns: 10px 130px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid #f0f0ee;
+  font-size: var(--text-sm);
+}
+.agent-row:last-child {
+  border-bottom: none;
+}
+
+/* a row that scopes the report to its agent */
+.agent-row-btn {
+  border: 0;
+  border-bottom: 0.5px solid #f0f0ee;
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  width: 100%;
+  padding: 11px 8px;
+  cursor: pointer;
+}
+.agent-row-btn:hover {
+  background: var(--sunken);
+}
+.agent-row-btn:focus-visible {
+  outline: 2px solid #185fa5;
+  outline-offset: -2px;
+}
+.agent-row-btn.selected {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 #185fa5;
+}
+.agent-row-btn.selected .agent-name {
+  color: #14508c;
+}
+
+.soc2-hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+/* the same hint, but closing a card rather than introducing one */
+.soc2-hint-foot {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border);
+}
+
+/* a breakdown row the agent gave no label for */
+.soc2-bd-blank {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.agent-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.agent-name {
+  font-weight: 500;
+  color: var(--text);
+}
+.agent-meta {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-badge {
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.agent-badge-online {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.agent-badge-degraded {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.agent-badge-offline {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ── recommendations ───────────────────────────────────── */
+.soc2-recs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.soc2-rec {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 3px solid #ccc;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.soc2-rec-num {
+  font-weight: 600;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.soc2-rec-critical {
+  background: var(--danger-soft);
+  border-left-color: #a32d2d;
+}
+.soc2-rec-critical .soc2-rec-text {
+  color: #7a2222;
+}
+.soc2-rec-warning {
+  background: var(--warning-soft);
+  border-left-color: #e08b0a;
+}
+.soc2-rec-warning .soc2-rec-text {
+  color: #7a4e0b;
+}
+.soc2-rec-info {
+  background: var(--accent-soft);
+  border-left-color: #185fa5;
+}
+.soc2-rec-info .soc2-rec-text {
+  color: #234a72;
+}
+
+/* ── page footer — one line of provenance ───────────────── */
+/* .soc2-exportbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--border);
+  flex-wrap: wrap;
+} */
+
+.soc2-exportbar {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  margin-top: 4px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid #e8ebf0;
+
+  color: var(--muted);
+
+  font-size: var(--text-xs);
+}
+.soc2-period {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ── empty / error states ──────────────────────────────── */
+.soc2-empty-state {
+  background: var(--surface);
+  border: 0.5px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.soc2-empty-icon {
+  opacity: 0.5;
+  margin-bottom: 4px;
+}
+.soc2-empty-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+}
+.soc2-error-title {
+  color: var(--danger);
+}
+.soc2-empty-sub {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.soc2-skel-lines {
+  padding: 4px 0;
+}
+
+
+
+/* ============================================================
+   PRINT / PDF REPORT
+   ============================================================ */
+
+.soc2-print-root {
+  display: none;
+}
+
+
+/* ------------------------------------------------------------
+   Base print report
+   ------------------------------------------------------------ */
+
+.soc2-print-root {
+  font-family: var(--font-body);
+
+  color: #172033;
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+
+/* ------------------------------------------------------------
+   Cover
+   ------------------------------------------------------------ */
+
+.soc2-print-cover {
+  min-height: 255mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 8mm 5mm 6mm;
+
+  border-top: 5px solid #185fa5;
+  box-sizing: border-box;
+}
+
+
+.soc2-print-cover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding-bottom: 7mm;
+
+  border-bottom: 1px solid #dfe5ec;
+}
+
+
+.soc2-print-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.soc2-print-logo {
+  width: 42px;
+  height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #eaf3fb;
+}
+
+
+.soc2-print-logo svg {
+  width: 24px;
+  height: 24px;
+}
+
+
+.soc2-print-brand-name {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: #14213d;
+}
+
+
+.soc2-print-brand-subtitle {
+  margin-top: 2px;
+
+  font-size: 10px;
+  color: #687386;
+  letter-spacing: 0.04em;
+}
+
+
+.soc2-print-classification {
+  padding: 5px 9px;
+
+  border: 1px solid #d7dee8;
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+
+  color: #657084;
+}
+
+
+.soc2-print-cover-main {
+  max-width: 175mm;
+  width: 100%;
+  margin: auto 0;
+}
+
+
+.soc2-print-eyebrow,
+.soc2-print-page-eyebrow {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #185fa5;
+}
+
+
+.soc2-print-cover-title {
+  margin: 8px 0 10px;
+
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+
+  color: #14213d;
+}
+
+
+.soc2-print-cover-description {
+  max-width: 145mm;
+
+  margin: 0 0 22px;
+
+  font-size: 13px;
+  line-height: 1.65;
+
+  color: #586579;
+}
+
+
+.soc2-print-period-card {
+  padding: 13px 15px;
+
+  border-left: 4px solid #185fa5;
+  background: #f5f8fb;
+}
+
+
+.soc2-print-period-label {
+  margin-bottom: 5px;
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+
+  color: #778396;
+}
+
+
+.soc2-print-period-value {
+  font-size: 15px;
+  font-weight: 650;
+  color: #1c2a3d;
+}
+
+
+.soc2-print-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 0;
+
+  margin-top: 18px;
+
+  border-top: 1px solid #dfe5ec;
+  border-left: 1px solid #dfe5ec;
+}
+
+
+.soc2-print-meta-box {
+  min-height: 58px;
+
+  padding: 11px 13px;
+
+  border-right: 1px solid #dfe5ec;
+  border-bottom: 1px solid #dfe5ec;
+}
+
+
+.soc2-print-meta-key {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #7b8798;
+}
+
+
+.soc2-print-meta-val {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  color: #1c2a3d;
+}
+
+
+.soc2-print-cover-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 5mm;
+
+  border-top: 1px solid #dfe5ec;
+
+  font-size: 9px;
+  color: #7a8594;
+}
+
+
+/* ------------------------------------------------------------
+   Executive Summary
+   ------------------------------------------------------------ */
+
+.soc2-print-executive {
+  min-height: 255mm;
+  padding: 5mm 5mm 8mm;
+
+  break-before: page;
+  page-break-before: always;
+}
+
+
+.soc2-print-executive-title {
+  margin: 5px 0 7px;
+
+  font-size: 27px;
+  line-height: 1.15;
+
+  color: #14213d;
+}
+
+
+.soc2-print-executive-lead {
+  max-width: 165mm;
+
+  margin: 0 0 18px;
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  color: #596577;
+}
+
+
+/* KPI */
+
+.soc2-print-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 9px;
+
+  margin-bottom: 14px;
+}
+
+
+.soc2-print-kpi {
+  min-height: 74px;
+
+  padding: 11px 12px;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 7px;
+
+  background: #ffffff;
+}
+
+
+.soc2-print-kpi-score {
+  background: #f5f9fd;
+  border-color: #cbddec;
+}
+
+
+.soc2-print-kpi-label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #778396;
+}
+
+
+.soc2-print-kpi-value {
+  display: block;
+
+  font-size: 22px;
+  line-height: 1;
+
+  color: #172033;
+}
+
+
+.soc2-print-kpi-score-value {
+  display: block;
+
+  font-size: 25px;
+  line-height: 1;
+
+  color: #185fa5;
+}
+
+
+.soc2-print-kpi-sub {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 9px;
+  color: #7a8594;
+}
+
+
+.soc2-print-kpi-sub.success {
+  color: #28733f;
+}
+
+
+.soc2-print-kpi-sub.warning {
+  color: #986914;
+}
+
+
+.soc2-print-kpi-sub.danger {
+  color: #ad3434;
+}
+
+
+/* Summary cards */
+
+.soc2-print-summary-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+
+.soc2-print-summary-card {
+  padding: 13px;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 7px;
+
+  background: #ffffff;
+}
+
+
+.soc2-print-card-eyebrow {
+  margin-bottom: 8px;
+
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  color: #778396;
+}
+
+
+.soc2-print-compliance {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+
+.soc2-print-compliance-score {
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+
+  color: #185fa5;
+}
+
+
+.soc2-print-compliance-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.soc2-print-compliance-copy strong {
+  font-size: 11px;
+  color: #25344a;
+}
+
+
+.soc2-print-compliance-copy span {
+  font-size: 9px;
+  line-height: 1.45;
+  color: #748093;
+}
+
+
+.soc2-print-compliance-track {
+  height: 7px;
+
+  margin-top: 13px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #e8edf3;
+}
+
+
+.soc2-print-compliance-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #185fa5;
+}
+
+
+.soc2-print-scope-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 7px 0;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+
+.soc2-print-scope-row:last-child {
+  border-bottom: 0;
+}
+
+
+.soc2-print-scope-row span {
+  font-size: 9px;
+  color: #7b8798;
+}
+
+
+.soc2-print-scope-row strong {
+  max-width: 65%;
+
+  font-size: 10px;
+  text-align: right;
+
+  color: #26364b;
+}
+
+
+/* Criteria */
+
+.soc2-print-summary-section {
+  padding: 13px;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 7px;
+
+  background: #ffffff;
+}
+
+
+.soc2-print-summary-heading {
+  margin: 0 0 10px;
+
+  font-size: 14px;
+  color: #25344a;
+}
+
+
+.soc2-print-criteria {
+  width: 100%;
+}
+
+
+.soc2-print-empty {
+  padding: 12px;
+
+  font-size: 10px;
+
+  color: #7b8798;
+  background: #f7f9fb;
+}
+
+
+.soc2-print-summary-note {
+  margin-top: 10px;
+
+  padding: 9px 11px;
+
+  border-left: 3px solid #d59b2d;
+
+  background: #fff9ed;
+
+  font-size: 9.5px;
+  line-height: 1.5;
+
+  color: #765b20;
+}
+
+
+/* ------------------------------------------------------------
+   Table of Contents
+   ------------------------------------------------------------ */
+
+.soc2-print-toc-page {
+  min-height: 255mm;
+
+  padding: 7mm 5mm;
+
+  break-before: page;
+  page-break-before: always;
+}
+
+
+.soc2-print-toc-title {
+  margin: 5px 0 4px;
+
+  font-size: 28px;
+  color: #14213d;
+}
+
+
+.soc2-print-toc-description {
+  margin: 0 0 18px;
+
+  font-size: 11px;
+  color: #687386;
+}
+
+
+.soc2-print-toc-list {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  border-top: 1px solid #dfe5ec;
+}
+
+
+.soc2-print-toc-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 11px 3px;
+
+  border-bottom: 1px solid #e8edf2;
+}
+
+
+.soc2-toc-number {
+  width: 30px;
+
+  font-size: var(--text-xs);
+  font-weight: 750;
+
+  color: #185fa5;
+}
+
+
+.soc2-toc-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+
+  color: #26364b;
+}
+
+
+/* ------------------------------------------------------------
+   Report sections
+   ------------------------------------------------------------ */
+
+.soc2-print-section {
+  position: relative;
+
+  padding: 6mm 5mm 8mm;
+
+  break-before: page;
+  page-break-before: always;
+}
+
+
+.soc2-print-section-number {
+  margin-bottom: 2px;
+
+  font-size: 34px;
+  line-height: 1;
+
+  font-weight: 800;
+
+  color: #d9e6f2;
+}
+
+
+.soc2-print-section-heading {
+  margin-bottom: 16px;
+}
+
+
+.soc2-print-h2 {
+  margin: 3px 0 8px;
+
+  font-size: 25px;
+  line-height: 1.15;
+
+  color: #14213d;
+}
+
+
+.soc2-print-lead {
+  max-width: 170mm;
+
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.65;
+
+  color: #5e6b7c;
+}
+
+
+.soc2-print-section-body {
+  width: 100%;
+}
+
+
+/* ------------------------------------------------------------
+   Print cards
+   ------------------------------------------------------------ */
+
+.soc2-print-root .soc2-card,
+.soc2-print-root .soc2-fold {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+
+.soc2-print-root .soc2-card {
+  box-shadow: none;
+}
+
+
+/* ------------------------------------------------------------
+   Tables
+   ------------------------------------------------------------ */
+
+.soc2-print-root .inc-table-wrap,
+.soc2-print-root .soc2-card .inc-table-wrap {
+  max-height: none;
+  overflow: visible;
+}
+
+
+.soc2-print-root .inc-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 9px;
+}
+
+
+.soc2-print-root .inc-table th {
+  position: static;
+
+  padding: 8px 9px;
+
+  text-align: left;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  background: #263b54;
+
+  border: 1px solid #263b54;
+}
+
+
+.soc2-print-root .inc-table td {
+  padding: 7px 9px;
+
+  vertical-align: top;
+
+  color: #26364b;
+
+  border: 1px solid #e0e6ed;
+}
+
+
+.soc2-print-root .inc-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+
+.soc2-print-root .inc-table th,
+.soc2-print-root .inc-table td {
+  white-space: normal;
+  overflow: visible;
+  max-width: none;
+}
+
+
+/* ------------------------------------------------------------
+   Lists / events
+   ------------------------------------------------------------ */
+
+.soc2-print-root .evt-msg,
+.soc2-print-root .agent-meta {
+  overflow: visible;
+  white-space: normal;
+}
+
+
+.soc2-print-root .soc2-rec {
+  break-inside: avoid;
+  page-break-inside: avoid;
+
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+
+/* ------------------------------------------------------------
+   Folded sections become flat in PDF
+   ------------------------------------------------------------ */
+
+.soc2-print-root .soc2-fold {
+  border: 1px solid #dfe5ec;
+  box-shadow: none;
+}
+
+
+.soc2-print-root .soc2-fold-head {
+  padding: 9px 11px;
+}
+
+
+.soc2-print-root .soc2-fold-chevron {
+  display: none;
+}
+
+
+.soc2-print-root .soc2-fold-body {
+  padding: 0 11px 11px;
+}
+
+
+/* ------------------------------------------------------------
+   Hide interactive-only controls
+   ------------------------------------------------------------ */
+
+.soc2-print-root .tsc-tools,
+.soc2-print-root .tsc-hint,
+.soc2-print-root .soc2-note-loading,
+.soc2-print-root .soc2-spinner,
+.soc2-print-root .soc2-screen-only {
+  display: none;
+}
+
+/* ============================================================
+   PHASE 2 — EVIDENCE TABLE POLISH
+   ============================================================ */
+
+.soc2-table-severity-cell,
+.soc2-table-category-cell {
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+
+.soc2-print-root .sev-badge,
+.soc2-print-root .cat-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 54px;
+
+  padding: 3px 7px;
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  line-height: 1.2;
+
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+
+/* Critical */
+
+.soc2-print-root .sev-critical {
+  background: #fcebeb;
+  color: #a32d2d;
+
+  border: 1px solid #efc7c7;
+}
+
+
+/* High */
+
+.soc2-print-root .sev-high {
+  background: #faeeda;
+  color: #854f0b;
+
+  border: 1px solid #ecd7a9;
+}
+
+
+/* Medium */
+
+.soc2-print-root .sev-medium {
+  background: #e6f1fb;
+  color: #185fa5;
+
+  border: 1px solid #c7dcec;
+}
+
+
+/* Low */
+
+.soc2-print-root .sev-low {
+  background: #eaf3de;
+  color: #27500a;
+
+  border: 1px solid #cfe2bc;
+}
+
+
+/* Category */
+
+.soc2-print-root .cat-badge {
+  padding: 3px 7px;
+
+  font-size: 8px;
+  font-weight: 650;
+
+  border-radius: 999px;
+}
+
+
+/* Table row */
+
+.soc2-print-root .inc-table tbody tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+
+/* Better text hierarchy */
+
+.soc2-print-root .inc-table td {
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+
+/* Long evidence/message columns */
+
+.soc2-print-root .inc-table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+
+/* First column generally contains the primary evidence identifier */
+
+.soc2-print-root .inc-table td:first-child {
+  color: #24364d;
+  font-weight: 550;
+}
+
+
+/* MITRE technique */
+
+.soc2-print-root .mitre-cell {
+  color: #185fa5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   INCIDENT TABLE — PDF OPTIMIZATION
+   ============================================================ */
+
+.soc2-print-root .inc-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 10px;
+}
+
+.soc2-print-root .inc-table th {
+  font-size: 9px;
+  padding: 8px 7px;
+  white-space: nowrap;
+}
+
+.soc2-print-root .inc-table td {
+  font-size: 9.5px;
+  padding: 7px 7px;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+
+/* DATE */
+.soc2-print-root .inc-table th:nth-child(1),
+.soc2-print-root .inc-table td:nth-child(1) {
+  width: 10%;
+}
+
+
+/* SEVERITY */
+.soc2-print-root .inc-table th:nth-child(2),
+.soc2-print-root .inc-table td:nth-child(2) {
+  width: 11%;
+  text-align: center;
+}
+
+
+/* CATEGORY */
+.soc2-print-root .inc-table th:nth-child(3),
+.soc2-print-root .inc-table td:nth-child(3) {
+  width: 11%;
+}
+
+
+/* DESCRIPTION */
+.soc2-print-root .inc-table th:nth-child(4),
+.soc2-print-root .inc-table td:nth-child(4) {
+  width: 48%;
+}
+
+
+/* AGENT */
+.soc2-print-root .inc-table th:nth-child(5),
+.soc2-print-root .inc-table td:nth-child(5) {
+  width: 14%;
+}
+
+
+/* MITRE */
+.soc2-print-root .inc-table th:nth-child(6),
+.soc2-print-root .inc-table td:nth-child(6) {
+  width: 6%;
+  text-align: center;
+}
+
+
+/* Keep agent name together as much as possible */
+.soc2-print-root .inc-table td:nth-child(5) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Description can wrap */
+.soc2-print-root .inc-table td:nth-child(4) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+/* Severity badges */
+.soc2-print-root .sev-badge {
+  min-width: 45px;
+  padding: 3px 7px;
+  font-size: 8px;
+}
+
+
+/* MITRE dash */
+.soc2-print-root .inc-table td:nth-child(6) {
+  color: #6b7280;
+}
+
+
+/* ------------------------------------------------------------
+   PRINT
+   ------------------------------------------------------------ */
+
+@media print {
+
+  
+
+  body * {
+    visibility: hidden;
+  }
+
+
+  .soc2-print-root,
+  .soc2-print-root * {
+    visibility: visible;
+  }
+
+
+  .soc2-print-root {
+    display: block;
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+
+  /* A4 */
+
+  @page {
+    size: A4 portrait;
+    margin: 13mm 12mm 16mm 12mm;
+  }
+
+
+  /* Prevent ugly content splits */
+
+  .soc2-print-root .soc2-card,
+  .soc2-print-root .soc2-fold,
+  .soc2-print-root .soc2-rec,
+  .soc2-print-root .soc2-print-kpi,
+  .soc2-print-root .soc2-print-summary-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+
+  /* Keep headings with content */
+
+  .soc2-print-h2,
+  .soc2-print-lead,
+  .soc2-print-section-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+
+  /* Repeat table headers */
+
+  .soc2-print-root table thead {
+    display: table-header-group;
+  }
+
+
+  .soc2-print-root table tfoot {
+    display: table-footer-group;
+  }
+
+
+  /* Preserve colors */
+
+  .soc2-print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* =========================================================
+   PRINT — TIME SERIES CHARTS
+   ========================================================= */
+
+/* .soc2-print-root .tsc {
+  width: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+} */
+
+.soc2-print-root .tsc {
+  width: 100%;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.soc2-print-root .tsc-head {
+  margin-bottom: 10px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.soc2-print-root .tsc-tools {
+  display: none !important;
+}
+
+.soc2-print-root .tsc-hint {
+  display: none !important;
+}
+
+.soc2-print-root .tsc-legend {
+  gap: 18px;
+}
+
+.soc2-print-root .tsc-leg {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.soc2-print-root .tsc-leg i {
+  width: 10px;
+  height: 10px;
+}
+
+.soc2-print-root .tsc-plot-wrap {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.soc2-print-root .tsc-ylabel {
+  font-size: 12px;
+}
+
+.soc2-print-root .tsc-xlabel {
+  font-size: 11px;
+}
+
+.soc2-print-root .soc2-recommendation-list {
+  gap: 10px;
+}
+
+.soc2-print-root .soc2-recommendation-card {
+  padding: 12px 14px;
+  border-radius: 7px;
+  box-shadow: none !important;
+
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.soc2-print-root .soc2-recommendation-finding {
+  font-size: 8.5px;
+}
+
+.soc2-print-root .soc2-recommendation-category {
+  margin-top: 3px;
+  font-size: 9.5px;
+}
+
+.soc2-print-root .soc2-recommendation-priority {
+  min-width: 58px;
+  padding: 4px 7px;
+  font-size: 8px;
+}
+
+.soc2-print-root .soc2-recommendation-divider {
+  margin: 8px 0 10px;
+}
+
+.soc2-print-root .soc2-recommendation-block {
+  margin-bottom: 9px;
+}
+
+.soc2-print-root .soc2-recommendation-label {
+  margin-bottom: 3px;
+  font-size: 7.5px;
+}
+
+.soc2-print-root .soc2-recommendation-text {
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.soc2-print-root .soc2-recommendation-evidence {
+  padding: 6px 8px;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.soc2-print-root .soc2-recommendation-action {
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+
+
+}
+
+/* ── responsive ────────────────────────────────────────── */
+/* The grids above are auto-fit, so they reflow on their own; these are the
+   pieces that need an explicit narrow-screen form. */
+@media (max-width: 820px) {
+  .soc2-statrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .soc2-page {
+    padding: 0 0 12px;           /* the 20px page inset comes from the layout */
+  }
+  .soc2-controls,
+  .soc2-topbar {
+    width: 100%;
+  }
+  /* the fields share the row; only they are flex items of the form */
+  .soc2-field {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+  /* the controls are items of the field's COLUMN, so flex-basis here would set
+     their height — they stretch by width instead */
+  .soc2-input,
+  .soc2-select,
+  .soc2-date {
+    width: 100%;
+    min-width: 0;
+  }
+  .soc2-actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .criteria-row {
+    grid-template-columns: 4px 130px 1fr 40px;
+  }
+  .agent-meta {
+    display: none;
+  }
+  .agent-row {
+    grid-template-columns: 10px 1fr auto;
+  }
+}
+
+/* ============================================================
+   PHASE 2 — RECOMMENDATION CARDS
+   ============================================================ */
+
+.soc2-print-root .soc2-recs {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+
+.soc2-print-root .soc2-rec {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 32px 1fr;
+
+  gap: 11px;
+
+  padding: 11px 12px;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+
+.soc2-print-root .soc2-rec-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+
+  border-radius: 6px;
+
+  background: #f1f5f9;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  color: #5f6d7e;
+}
+
+
+.soc2-print-root .soc2-rec-text {
+  align-self: center;
+
+  font-size: 10px;
+  line-height: 1.55;
+
+  color: #344256;
+}
+
+
+/* High priority */
+
+.soc2-print-root .soc2-rec-high {
+  border-left: 4px solid #c98518;
+}
+
+
+/* Critical */
+
+.soc2-print-root .soc2-rec-critical {
+  border-left: 4px solid #c33b3b;
+}
+
+
+/* Medium / warning */
+
+.soc2-print-root .soc2-rec-medium,
+.soc2-print-root .soc2-rec-warning {
+  border-left: 4px solid #185fa5;
+}
+
+
+/* Informational */
+
+.soc2-print-root .soc2-rec-info {
+  border-left: 4px solid #9aa6b5;
+}
+
+
+/* ============================================================
+   SYSTEM OPERATIONS + CHANGE MANAGEMENT
+   PDF TABLE FIX
+   Only these two sections are affected
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   TABLE CONTAINER
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table-wrap,
+.soc2-print-section-change .inc-table-wrap,
+.soc2-print-section-process .soc2-card .inc-table-wrap,
+.soc2-print-section-change .soc2-card .inc-table-wrap {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+
+/* ------------------------------------------------------------
+   TABLE
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table,
+.soc2-print-section-change .inc-table {
+  width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+}
+
+
+/* ------------------------------------------------------------
+   HEADER
+   Repeat header when table continues on next PDF page
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table thead,
+.soc2-print-section-change .inc-table thead {
+  display: table-header-group !important;
+}
+
+
+/* ------------------------------------------------------------
+   HEADER CELLS
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table th,
+.soc2-print-section-change .inc-table th {
+  position: static !important;
+
+  padding: 7px 8px !important;
+
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+
+  white-space: normal !important;
+
+  vertical-align: middle !important;
+}
+
+
+/* ------------------------------------------------------------
+   BODY CELLS
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table td,
+.soc2-print-section-change .inc-table td {
+  padding: 7px 8px !important;
+
+  font-size: 9.5px !important;
+  line-height: 1.35 !important;
+
+  vertical-align: top !important;
+
+  max-width: none !important;
+
+  white-space: normal !important;
+
+  overflow: visible !important;
+
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+
+
+/* ------------------------------------------------------------
+   NEVER SPLIT AN INDIVIDUAL ROW
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table tbody tr,
+.soc2-print-section-change .inc-table tbody tr {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+
+/* ------------------------------------------------------------
+   KEEP TABLE WITHIN PRINT SECTION
+   ------------------------------------------------------------ */
+
+.soc2-print-section-process .inc-table-wrap,
+.soc2-print-section-change .inc-table-wrap {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
+/* ============================================================
+   CHANGE MANAGEMENT (CC8) - PDF TABLE ONLY
+   ============================================================ */
+
+.soc2-print-section-change .inc-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+/* ------------------------------------------------------------
+   TIME
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(1),
+.soc2-print-section-change .inc-table td:nth-child(1) {
+  width: 13% !important;
+  min-width: 13% !important;
+  max-width: 13% !important;
+
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+
+/* ------------------------------------------------------------
+   FILE
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(2),
+.soc2-print-section-change .inc-table td:nth-child(2) {
+  width: 25% !important;
+  min-width: 25% !important;
+  max-width: 25% !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+
+/* ------------------------------------------------------------
+   PREVIOUS PATH
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(3),
+.soc2-print-section-change .inc-table td:nth-child(3) {
+  width: 22% !important;
+  min-width: 22% !important;
+  max-width: 22% !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+
+/* ------------------------------------------------------------
+   SHA-256
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(4),
+.soc2-print-section-change .inc-table td:nth-child(4) {
+  width: 14% !important;
+  min-width: 14% !important;
+  max-width: 14% !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+
+/* ------------------------------------------------------------
+   PREVIOUS SHA-256
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(5),
+.soc2-print-section-change .inc-table td:nth-child(5) {
+  width: 14% !important;
+  min-width: 14% !important;
+  max-width: 14% !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+
+/* ------------------------------------------------------------
+   USER - LAST COLUMN
+   ------------------------------------------------------------ */
+
+.soc2-print-section-change .inc-table th:nth-child(6),
+.soc2-print-section-change .inc-table td:nth-child(6) {
+  width: 12% !important;
+  min-width: 12% !important;
+  max-width: 12% !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+
+
+/* ============================================================
+   RECOMMENDATION FINDING CARDS
+   ============================================================ */
+
+.soc2-recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* .soc2-recommendation-card {
+  background: var(--surface);
+  border: 1px solid #dfe5eb;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(20, 40, 60, 0.06);
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+} */
+
+.soc2-recommendation-card {
+  background: var(--surface);
+
+  border: 1px solid #e8ebf0;
+
+  border-radius: 9px;
+
+  padding: 16px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.03);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.soc2-recommendation-card:hover {
+  border-color: #ddd6fe;
+
+  box-shadow:
+    0 6px 18px rgba(16, 24, 40, 0.06);
+
+  transform: translateY(-1px);
+}
+
+.soc2-recommendation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.soc2-recommendation-finding {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.soc2-recommendation-category {
+  margin-top: 4px;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.soc2-recommendation-priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 72px;
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* .soc2-priority-critical {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.soc2-priority-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.soc2-priority-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+} */
+
+.soc2-priority-critical {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.soc2-priority-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.soc2-priority-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.soc2-recommendation-divider {
+  height: 1px;
+  background: var(--accent-soft);
+  margin: 13px 0 16px;
+}
+
+.soc2-recommendation-block {
+  margin-bottom: 16px;
+}
+
+.soc2-recommendation-block:last-child {
+  margin-bottom: 0;
+}
+
+.soc2-recommendation-label {
+  margin-bottom: 6px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: var(--muted);
+}
+
+.soc2-recommendation-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #263442;
+}
+
+.soc2-recommendation-evidence {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--accent);
+
+  background: var(--accent-soft);
+  border-left: 3px solid #cbd5e1;
+
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.soc2-recommendation-action {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.soc2-recommendation-empty {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   DOMAIN SECTION — PDF STRUCTURE
+   ============================================================ */
+
+.soc2-print-root .soc2-domain-section {
+  width: 100%;
+}
+
+.soc2-print-root .soc2-domain-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+
+  margin-bottom: 14px;
+
+  border-bottom: 1px solid #dfe5eb;
+  padding-bottom: 10px;
+}
+
+.soc2-print-root .soc2-domain-eyebrow {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #64748b;
+}
+
+.soc2-print-root .soc2-domain-title {
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: #1f2937;
+}
+
+.soc2-print-root .soc2-print-domain-label {
+  margin-top: 16px;
+  margin-bottom: 8px;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #64748b;
+
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.soc2-print-root .soc2-print-domain-label + .soc2-two-col,
+.soc2-print-root .soc2-print-domain-label + .soc2-card-grid,
+.soc2-print-root .soc2-print-domain-label + .soc2-fold {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+/* ── agent picker: a checkbox list behind a dropdown ─────────────────────── */
+.soc2-agentpicker {
+  position: relative;
+}
+
+/* Reads as the sibling inputs do, but it is a button: the value is a summary
+   of the selection ("All agents (12)", "3 agents"), not free text. */
+.soc2-agentpicker-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 200px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.soc2-agentpicker-toggle:disabled {
+  color: var(--text-muted);
+  cursor: progress;
+}
+
+.soc2-agentpicker-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soc2-agentpicker-caret {
+  color: var(--text-muted);
+  font-size: 10px;
+  flex: none;
+}
+
+.soc2-agentpicker-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 260px;
+  max-width: 80vw;
+  border: 0.5px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(11, 11, 11, 0.12);
+  overflow: hidden;
+}
+
+.soc2-agentpicker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 0.5px solid var(--border-strong);
+  background: var(--surface-0);
+}
+
+.soc2-agentpicker-count {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ten rows is enough to scan; past that the list scrolls rather than running
+   off the bottom of the window. */
+.soc2-agentpicker-list {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.soc2-agentpicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.soc2-agentpicker-row:hover {
+  background: var(--accent-wash);
+}
+
+.soc2-agentpicker-row input {
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.soc2-agentpicker-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soc2-agentpicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: #898781;
+}
+
+.soc2-dot-online {
+  background: #5a9216;
+}
+
+.soc2-dot-degraded {
+  background: #e08b0a;
+}
+
+.soc2-dot-offline {
+  background: #d64545;
+}
+
+.soc2-agentpicker-empty {
+  padding: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ── click-to-copy path cells ───────────────────────────── */
+/* Paths, mount points and command lines are elided in the table but copied in
+   full. The cell is a real button so it is keyboard-reachable. */
+.soc2-table-copy-cell {
+  position: relative;
+}
+
+.soc2-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.soc2-copy:hover,
+.soc2-copy:focus-visible {
+  background: var(--accent-wash, rgba(24, 95, 165, 0.08));
+  color: var(--accent, #185fa5);
+  outline: none;
+}
+
+.soc2-copy.copied {
+  background: rgba(90, 146, 22, 0.12);
+  color: #4a7c12;
+}
+
+.soc2-copy-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the copy glyph stays out of the way until the row is hovered, so a dense
+   table does not turn into a column of icons */
+.soc2-copy-flag {
+  flex: none;
+  opacity: 0;
+  font-size: 11px;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.soc2-tbl tbody tr:hover .soc2-copy-flag,
+.soc2-copy:focus-visible .soc2-copy-flag,
+.soc2-copy.copied .soc2-copy-flag {
+  opacity: 1;
+}
+
+.soc2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* printed evidence is read on paper: no affordances, no highlight */
+@media print {
+  .soc2-copy {
+    padding: 0;
+    margin: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .soc2-copy-flag {
+    display: none;
+  }
+}
+
+/* ── whole-row copy targets ─────────────────────────────────────────────
+   Breakdown rows (Top directories, Most active files) and path-bearing event
+   rows are buttons in their own right: the label is often short and the value
+   is elided, so the row — bar, count and all — is the click target. */
+.soc2-bd-row.soc2-copyrow {
+  /* the row's three columns, plus one for the copy glyph */
+  grid-template-columns: minmax(90px, 40%) 1fr 56px 14px;
+  width: 100%;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.evt-copyrow {
+  width: 100%;
+  border: 0;
+  border-bottom: 0.5px solid #f0f0ee;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* the button now carries the row's own border, so the last row's rule has to
+   reach through the <li> wrapper */
+.evt-list li:last-child .evt-item {
+  border-bottom: none;
+}
+
+.soc2-copyrow:hover,
+.soc2-copyrow:focus-visible,
+.evt-copyrow:hover,
+.evt-copyrow:focus-visible {
+  background: var(--accent-wash, rgba(24, 95, 165, 0.08));
+  outline: none;
+}
+
+.soc2-copyrow.copied,
+.evt-copyrow.copied {
+  background: rgba(90, 146, 22, 0.14);
+}
+
+.soc2-copyrow.failed,
+.evt-copyrow.failed,
+.soc2-copy.failed {
+  background: rgba(214, 69, 69, 0.12);
+  color: #a83232;
+}
+
+.soc2-copyrow:hover .soc2-copy-flag,
+.soc2-copyrow:focus-visible .soc2-copy-flag,
+.soc2-copyrow.copied .soc2-copy-flag,
+.soc2-copyrow.failed .soc2-copy-flag,
+.evt-copyrow:hover .soc2-copy-flag,
+.evt-copyrow:focus-visible .soc2-copy-flag,
+.evt-copyrow.copied .soc2-copy-flag,
+.evt-copyrow.failed .soc2-copy-flag {
+  opacity: 1;
+}
+
+/* the table cell's button fills the cell, so the whole cell is clickable */
+.soc2-table-copy-cell .soc2-copy {
+  width: 100%;
+}
+
+@media print {
+  .soc2-copyrow,
+  .evt-copyrow {
+    background: none;
+    cursor: auto;
+  }
+}
+
+/* ── long values: one line, whole value underneath ─────────────────────
+   The cell shows as much as fits and ellipsises the rest; clicking copies the
+   complete path, hash or command line, and hovering shows it. These selectors
+   out-specify `.soc2-tbl td` so the copy button inherits the same treatment. */
+.soc2-tbl td.soc2-table-copy-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* a flex item will not shrink past its content without this, and the ellipsis
+   never appears */
+.soc2-tbl td.soc2-table-copy-cell .soc2-copy {
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+
+.soc2-copy-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soc2-bd-label,
+.evt-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* single-line rows again, so the parts line up on their centres */
+.soc2-bd-row,
+.evt-item {
+  align-items: center;
+}
+
+/* ── incidents table ─────────────────────────────────────────────────────
+   Six columns, one of which (Description) is a free-text sentence that can run
+   to any length. A fixed layout keeps it from squeezing the other five: each
+   column gets a share of the width and anything longer is ellipsised on one
+   line, with the whole text on the cell's tooltip. */
+.soc2-incidents {
+  table-layout: fixed;
+}
+
+.soc2-incidents td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soc2-incidents th:nth-child(1),
+.soc2-incidents td:nth-child(1) {
+  width: 15%;
+}
+
+.soc2-incidents th:nth-child(2),
+.soc2-incidents td:nth-child(2) {
+  width: 9%;
+}
+
+.soc2-incidents th:nth-child(3),
+.soc2-incidents td:nth-child(3) {
+  width: 10%;
+}
+
+/* Description takes what is left over */
+.soc2-incidents th:nth-child(4),
+.soc2-incidents td:nth-child(4) {
+  width: 39%;
+}
+
+.soc2-incidents th:nth-child(5),
+.soc2-incidents td:nth-child(5) {
+  width: 14%;
+}
+
+.soc2-incidents th:nth-child(6),
+.soc2-incidents td:nth-child(6) {
+  width: 13%;
+}
+
+/* the badge must not be squeezed into an ellipsis of its own */
+.soc2-incidents td:nth-child(2) {
+  overflow: visible;
+}
+
+.soc2-incidents .sev-badge {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* the incidents description copies on click, like the evidence tables do */
+.soc2-incidents td.inc-desc {
+  overflow: hidden;
+}
+
+.soc2-incidents td.inc-desc .soc2-copy {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+
+.soc2-incidents td.inc-desc:hover .soc2-copy-flag {
+  opacity: 1;
+}
+
+/* ============================================================
+   SEND SOC 2 PDF
+   Does NOT affect browser Export PDF / window.print()
+   ============================================================ */
+
+/* ============================================================
+   SEND PDF CAPTURE
+   ============================================================ */
+
+/* ============================================================
+   SOC 2 SEND PDF CAPTURE
+   ============================================================ */
+
+./* ============================================================
+   SOC 2 SEND PDF CAPTURE
+   Does NOT affect browser Export PDF / window.print()
+   ============================================================ */
+
+.soc2-send-report-capture {
+  position: fixed;
+  top: 0;
+  left: -20000px;
+
+  width: 210mm;
+
+  display: block;
+  visibility: visible;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  background: #ffffff;
+}
+
+.soc2-send-report-capture .soc2-print-root {
+  display: block !important;
+
+  width: 210mm;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  visibility: visible !important;
+}
+
+.soc2-send-report-capture .soc2-print-page {
+  display: block !important;
+
+  width: 210mm;
+
+  min-height: 260mm;
+
+  height: auto;
+
+  margin: 0;
+
+  background: #ffffff;
+
+  visibility: visible !important;
+
+  overflow: visible !important;
+
+  position: relative;
+}
+
+/*
+ * Hide only interactive elements from Send-PDF capture.
+ */
+.soc2-send-report-capture .soc2-screen-only,
+.soc2-send-report-capture .soc2-spinner {
+  display: none !important;
+}
+
+/*
+ * Existing browser Export PDF must remain unchanged.
+ */
+@media print {
+  .soc2-send-report-capture {
+    display: none !important;
+  }
+}
+
+/* Never show the send modal/capture in browser Export PDF */
+@media print {
+  .capacity-dash__send-overlay,
+  .soc2-send-report-capture {
+    display: none !important;
+  }
+}
+/* ── v9.0.1: key-activity drill-down ─────────────────────── */
+.soc2-drill-row {
+  display: block;
+  width: 100%;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: content-box;
+}
+.soc2-drill-row:hover,
+.soc2-drill-row:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+.soc2-drill-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.soc2-drill {
+  /* the drawer is portaled outside .soc2-page: give it the page's names */
+  --surface-0: var(--bg);
+  --card: var(--surface);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --accent-wash: var(--accent-soft);
+  --radius: var(--r-lg);
+  --shadow-sm: var(--sh1);
+  text-align: left;
+}
+.soc2-drill .soc2-card {
+  margin-bottom: 12px;
+}
+.soc2-drill-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.soc2-drill-kpis > div {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.soc2-drill-kpis span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.soc2-drill-kpis strong {
+  font-size: 22px;
+  color: var(--text);
+}
+.soc2-drill-about {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media print {
+  .soc2-drill-row { padding: 0; margin: 0; }
+}

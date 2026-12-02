@@ -1,0 +1,1492 @@
+{
+ "technologies": [
+  {
+   "category": "databases",
+   "engines": [
+    "oracle"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 1521,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": null,
+     "default": "service_name",
+     "help": null,
+     "key": "connect_by",
+     "label": "Connect by",
+     "options": [
+      {
+       "label": "Service name",
+       "value": "service_name"
+      },
+      {
+       "label": "SID",
+       "value": "sid"
+      },
+      {
+       "label": "TNS alias / wallet",
+       "value": "tns"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "lsnrctl status lists the services the listener knows.",
+     "key": "oracle_service_name",
+     "label": "Service name",
+     "options": null,
+     "placeholder": "ORCLPDB1",
+     "required": true,
+     "secret": false,
+     "show_if": {
+      "connect_by": [
+       "service_name"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "sid",
+     "label": "SID",
+     "options": null,
+     "placeholder": "ORCL",
+     "required": true,
+     "secret": false,
+     "show_if": {
+      "connect_by": [
+       "sid"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "tns_alias",
+     "label": "TNS alias",
+     "options": null,
+     "placeholder": "PROD_HA",
+     "required": true,
+     "secret": false,
+     "show_if": {
+      "connect_by": [
+       "tns"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Folder holding tnsnames.ora (and ewallet.pem for a wallet).",
+     "key": "config_dir",
+     "label": "TNS_ADMIN / wallet folder (on the agent)",
+     "options": null,
+     "placeholder": "C:\\oracle\\network\\admin",
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "connect_by": [
+       "tns"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Only for an encrypted ewallet.pem.",
+     "key": "wallet_password",
+     "label": "Wallet password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": {
+      "connect_by": [
+       "tns"
+      ]
+     },
+     "type": "password"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "GUARDLYNX_MON",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": "normal",
+     "help": "Normal with the grants below is enough; SYSDBA only when your policy requires it.",
+     "key": "mode",
+     "label": "Connect as",
+     "options": [
+      {
+       "label": "Normal",
+       "value": "normal"
+      },
+      {
+       "label": "SYSDBA",
+       "value": "sysdba"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "sql",
+    "text": "CREATE USER {user} IDENTIFIED BY \"<password>\";\nGRANT CREATE SESSION TO {user};\nGRANT SELECT_CATALOG_ROLE TO {user};\n-- or, narrower:\nGRANT SELECT ON SYS.V_$SESSION TO {user};\nGRANT SELECT ON SYS.V_$DATABASE TO {user};\nGRANT SELECT ON SYS.V_$SYSSTAT TO {user};\nGRANT SELECT ON SYS.V_$SQLSTATS TO {user};\nGRANT SELECT ON SYS.DBA_DATA_FILES TO {user};",
+    "title": "Minimum grants",
+    "where": "SQL*Plus as SYS (in the PDB: ALTER SESSION SET CONTAINER = <pdb>;)"
+   },
+   "group": "Databases",
+   "help": "Health (tablespaces, sessions, waits, Data Guard) through the thin driver - no Oracle Client needed on the agent. Connect by service name (PDBs), SID, or a TNS alias from a tnsnames.ora / wallet folder on the agent.",
+   "inspector": true,
+   "key": "oracle",
+   "label": "Oracle Database"
+  },
+  {
+   "category": "databases",
+   "engines": [
+    "postgresql"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 5432,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": "dbname",
+     "default": "postgres",
+     "help": null,
+     "key": "dbname",
+     "label": "Database",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": "prefer",
+     "help": "Managed / cloud PostgreSQL usually needs require.",
+     "key": "sslmode",
+     "label": "sslmode",
+     "options": [
+      {
+       "label": "disable",
+       "value": "disable"
+      },
+      {
+       "label": "allow",
+       "value": "allow"
+      },
+      {
+       "label": "prefer",
+       "value": "prefer"
+      },
+      {
+       "label": "require",
+       "value": "require"
+      },
+      {
+       "label": "verify-ca",
+       "value": "verify-ca"
+      },
+      {
+       "label": "verify-full",
+       "value": "verify-full"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "sslrootcert",
+     "label": "CA file (on the agent)",
+     "options": null,
+     "placeholder": "/etc/ssl/certs/db-ca.pem",
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "sslmode": [
+       "verify-ca",
+       "verify-full"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "sql",
+    "text": "CREATE ROLE {user} LOGIN PASSWORD '<password>';\nGRANT pg_monitor TO {user};\nGRANT CONNECT ON DATABASE {dbname} TO {user};",
+    "title": "Minimum grants",
+    "where": "psql as a superuser"
+   },
+   "group": "Databases",
+   "help": "Connections, locks, replication, cache hit ratio, vacuum and bloat. pg_monitor lets the user read every session without being a superuser.",
+   "inspector": true,
+   "key": "postgresql",
+   "label": "PostgreSQL"
+  },
+  {
+   "category": "databases",
+   "engines": [
+    "mysql"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 3306,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": "dbname",
+     "default": null,
+     "help": "Only checked for access; the monitor reads the server-wide figures.",
+     "key": "dbname",
+     "label": "Database (optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": "off",
+     "help": null,
+     "key": "tls",
+     "label": "TLS",
+     "options": [
+      {
+       "label": "Off",
+       "value": "off"
+      },
+      {
+       "label": "Required (no certificate check)",
+       "value": "required"
+      },
+      {
+       "label": "Verify certificate",
+       "value": "verify"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "ssl_ca",
+     "label": "CA file (on the agent)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "tls": [
+       "verify"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "sql",
+    "text": "CREATE USER '{user}'@'%' IDENTIFIED BY '<password>';\nGRANT PROCESS, REPLICATION CLIENT ON *.* TO '{user}'@'%';\nGRANT SELECT ON performance_schema.* TO '{user}'@'%';",
+    "title": "Minimum grants",
+    "where": "mysql -u root -p"
+   },
+   "group": "Databases",
+   "help": "Connections, InnoDB buffer pool, replication and slow statements (performance_schema).",
+   "inspector": true,
+   "key": "mysql",
+   "label": "MySQL"
+  },
+  {
+   "category": "databases",
+   "engines": [
+    "mariadb"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 3306,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": "dbname",
+     "default": null,
+     "help": null,
+     "key": "dbname",
+     "label": "Database (optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": "off",
+     "help": null,
+     "key": "tls",
+     "label": "TLS",
+     "options": [
+      {
+       "label": "Off",
+       "value": "off"
+      },
+      {
+       "label": "Required (no certificate check)",
+       "value": "required"
+      },
+      {
+       "label": "Verify certificate",
+       "value": "verify"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "ssl_ca",
+     "label": "CA file (on the agent)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "tls": [
+       "verify"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "sql",
+    "text": "CREATE USER '{user}'@'%' IDENTIFIED BY '<password>';\nGRANT PROCESS, BINLOG MONITOR ON *.* TO '{user}'@'%';\nGRANT SELECT ON performance_schema.* TO '{user}'@'%';",
+    "title": "Minimum grants",
+    "where": "mariadb -u root -p"
+   },
+   "group": "Databases",
+   "help": "Same health points as MySQL. On MariaDB 10.5+ REPLICATION CLIENT is called BINLOG MONITOR (either works).",
+   "inspector": true,
+   "key": "mariadb",
+   "label": "MariaDB"
+  },
+  {
+   "category": "databases",
+   "engines": [
+    "mongodb"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "host",
+     "help": null,
+     "key": "connect_with",
+     "label": "Connect with",
+     "options": [
+      {
+       "label": "Host and port",
+       "value": "host"
+      },
+      {
+       "label": "Connection URI",
+       "value": "uri"
+      }
+     ],
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "select"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted (it may hold a password). Leave blank when editing to keep it.",
+     "key": "uri",
+     "label": "Connection URI",
+     "options": null,
+     "placeholder": "mongodb+srv://cluster0.example.net/?replicaSet=rs0",
+     "required": true,
+     "secret": true,
+     "show_if": {
+      "connect_with": [
+       "uri"
+      ]
+     },
+     "type": "password"
+    },
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": {
+      "connect_with": [
+       "host"
+      ]
+     },
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 27017,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": {
+      "connect_with": [
+       "host"
+      ]
+     },
+     "type": "number"
+    },
+    {
+     "column": null,
+     "default": "admin",
+     "help": null,
+     "key": "auth_db",
+     "label": "Authentication database",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": false,
+     "help": null,
+     "key": "tls",
+     "label": "TLS",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "checkbox"
+    },
+    {
+     "column": null,
+     "default": false,
+     "help": null,
+     "key": "tls_insecure",
+     "label": "Allow an untrusted certificate",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "tls": [
+       true
+      ]
+     },
+     "type": "checkbox"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "js",
+    "text": "use admin\ndb.createUser({\n  user: \"{user}\",\n  pwd: passwordPrompt(),\n  roles: [ { role: \"clusterMonitor\", db: \"admin\" } ]\n})",
+    "title": "Minimum roles",
+    "where": "mongosh as a user administrator"
+   },
+   "group": "Databases",
+   "help": "serverStatus, replica set state and lag, per-database sizes. A replica set or Atlas cluster is easiest with a connection URI.",
+   "inspector": true,
+   "key": "mongodb",
+   "label": "MongoDB"
+  },
+  {
+   "category": "databases",
+   "engines": [
+    "redis"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 6379,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "username",
+     "label": "ACL user (optional)",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": false,
+     "help": null,
+     "key": "tls",
+     "label": "TLS",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "checkbox"
+    },
+    {
+     "column": null,
+     "default": false,
+     "help": null,
+     "key": "tls_insecure",
+     "label": "Allow an untrusted certificate",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": {
+      "tls": [
+       true
+      ]
+     },
+     "type": "checkbox"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "text",
+    "text": "ACL SETUSER {user} on ><password> ~* &* -@all +ping +info +slowlog|get +client|list\nACL SAVE",
+    "title": "Minimum ACL",
+    "where": "redis-cli as an admin user"
+   },
+   "group": "Databases",
+   "help": "Memory, keyspace, clients, persistence, replication and the slow log. Redis 6+ ACL users are supported; leave the user blank for the default user / requirepass.",
+   "inspector": true,
+   "key": "redis",
+   "label": "Redis"
+  },
+  {
+   "category": "app_servers",
+   "engines": [
+    "weblogic"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "http://127.0.0.1:7001",
+     "help": "http://host:7001 (or https://host:7002). The Monitor role is enough.",
+     "key": "admin_url",
+     "label": "Admin server URL",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "text",
+    "text": "Security Realms -> myrealm -> Users and Groups -> Users -> New: {user}\n{user} -> Groups -> add: Monitors\n(RestfulManagementServices must be enabled on the domain)",
+    "title": "Monitor role",
+    "where": "WebLogic Remote Console / Administration Console"
+   },
+   "group": "Application servers",
+   "help": "Server state, JVM heap, threads (hogging / stuck), JDBC data sources and deployments through the REST management API (12.2.1+).",
+   "inspector": true,
+   "key": "weblogic",
+   "label": "Oracle WebLogic Server"
+  },
+  {
+   "category": "app_servers",
+   "engines": [
+    "wildfly",
+    "jboss"
+   ],
+   "fields": [
+    {
+     "column": "host",
+     "default": "127.0.0.1",
+     "help": "As seen from the agent machine (127.0.0.1 when the service runs on the same machine).",
+     "key": "host",
+     "label": "Host",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "port",
+     "default": 9990,
+     "help": null,
+     "key": "port",
+     "label": "Port",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "number"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "monitor",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "shell",
+    "text": "$JBOSS_HOME/bin/add-user.sh -m -u {user} -p '<password>'\n# RBAC enabled: map the user to the Monitor role\n$JBOSS_HOME/bin/jboss-cli.sh -c \"/core-service=management/access=authorization/role-mapping=Monitor/include={user}:add(name={user},type=USER)\"",
+    "title": "Management user",
+    "where": "on the server, as the user running WildFly"
+   },
+   "group": "Application servers",
+   "help": "Undertow listeners, data sources, deployments and JVM through the HTTP management API (port 9990). Leave the user blank on the same machine to use jboss-cli instead.",
+   "inspector": true,
+   "key": "wildfly",
+   "label": "WildFly / JBoss EAP"
+  },
+  {
+   "category": null,
+   "engines": [
+    "tomcat"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "http://127.0.0.1:8080/manager/status?XML=true",
+     "help": null,
+     "key": "status_url",
+     "label": "Manager status URL",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "guardlynx_mon",
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "xml",
+    "text": "<role rolename=\"manager-status\"/>\n<user username=\"{user}\" password=\"<password>\" roles=\"manager-status\"/>\n<!-- remote agent: allow its IP in webapps/manager/META-INF/context.xml (RemoteAddrValve) -->",
+    "title": "manager-status role",
+    "where": "conf/tomcat-users.xml, then restart Tomcat"
+   },
+   "group": "Application servers",
+   "help": "Reads the Manager app's status page (JVM memory, connector threads, request counts).",
+   "inspector": false,
+   "key": "tomcat",
+   "label": "Apache Tomcat",
+   "monitor_note": "No live Tomcat inspector in the agent yet: the credential is stored and testable; request times and errors come from APM log collection (catalina / access logs)."
+  },
+  {
+   "category": "web_servers",
+   "engines": [
+    "apache",
+    "httpd"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "http://127.0.0.1/server-status?auto",
+     "help": "mod_status machine-readable page (ends in ?auto).",
+     "key": "status_url",
+     "label": "server-status URL",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "only when the page needs HTTP Basic auth",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "access_log",
+     "label": "Access log (on the agent, optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "error_log",
+     "label": "Error log (on the agent, optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "apache",
+    "text": "ExtendedStatus On\n<Location \"/server-status\">\n    SetHandler server-status\n    Require ip 127.0.0.1 <agent IP>\n</Location>",
+    "title": "Enable mod_status",
+    "where": "httpd.conf / apache2.conf, then reload"
+   },
+   "group": "Web servers",
+   "help": "Workers, requests per second and traffic from mod_status (?auto), plus the access / error logs on the agent.",
+   "inspector": true,
+   "key": "apache",
+   "label": "Apache HTTP Server"
+  },
+  {
+   "category": "web_servers",
+   "engines": [
+    "nginx",
+    "nginx.exe"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "http://127.0.0.1/nginx_status",
+     "help": null,
+     "key": "status_url",
+     "label": "stub_status URL",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "only when the page needs HTTP Basic auth",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "access_log",
+     "label": "Access log (on the agent, optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": null,
+     "key": "error_log",
+     "label": "Error log (on the agent, optional)",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "nginx",
+    "text": "location = /nginx_status {\n    stub_status;\n    allow 127.0.0.1;\n    allow <agent IP>;\n    deny all;\n}",
+    "title": "Enable stub_status",
+    "where": "in the server { } block, then nginx -s reload"
+   },
+   "group": "Web servers",
+   "help": "Active connections and request counters from stub_status, plus the access / error logs on the agent.",
+   "inspector": true,
+   "key": "nginx",
+   "label": "nginx"
+  },
+  {
+   "category": null,
+   "engines": [
+    "iis"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "Default Web Site",
+     "help": null,
+     "key": "site_name",
+     "label": "Site name",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": "C:\\inetpub\\logs\\LogFiles",
+     "help": null,
+     "key": "log_folder",
+     "label": "Log folder (on the agent)",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": {
+    "lang": "text",
+    "text": "Format: W3C\nFields: date, time, s-ip, cs-method, cs-uri-stem, cs-uri-query, s-port, c-ip, cs(User-Agent), sc-status, sc-substatus, time-taken",
+    "title": "Logging fields",
+    "where": "IIS Manager -> site -> Logging -> Select Fields"
+   },
+   "group": "Web servers",
+   "help": "No password: the agent service (LocalSystem) reads the site state and its W3C log files.",
+   "inspector": false,
+   "key": "iis",
+   "label": "Microsoft IIS",
+   "monitor_note": "Windows agents only. Requests, status codes and time-taken come from the IIS W3C logs (APM log collection); the credential tells the agent which site and log folder to read."
+  },
+  {
+   "category": null,
+   "engines": [
+    "oracle_forms"
+   ],
+   "fields": [
+    {
+     "column": null,
+     "default": "http://127.0.0.1:9002/reports/rwservlet/showjobs?server=rep_wls_reports",
+     "help": null,
+     "key": "reports_url",
+     "label": "Reports showjobs URL",
+     "options": null,
+     "placeholder": null,
+     "required": true,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": "user_name",
+     "default": null,
+     "help": null,
+     "key": "user_name",
+     "label": "User",
+     "options": null,
+     "placeholder": "only when rwservlet needs authentication",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "Stored encrypted; never shown again. Leave blank when editing to keep the saved one.",
+     "key": "password",
+     "label": "Password",
+     "options": null,
+     "placeholder": null,
+     "required": false,
+     "secret": true,
+     "show_if": null,
+     "type": "password"
+    },
+    {
+     "column": null,
+     "default": null,
+     "help": "How this monitor is listed under the agent (letters, digits, . _ - @ :). Unique per agent. Blank: the Oracle service / SID, else technology-host.",
+     "key": "name",
+     "label": "Monitor name",
+     "options": null,
+     "placeholder": "generated when left blank",
+     "required": false,
+     "secret": false,
+     "show_if": null,
+     "type": "text"
+    }
+   ],
+   "grants": null,
+   "group": "Application servers",
+   "help": "Reports Server queue through rwservlet showjobs; Forms sessions are counted from frmweb processes.",
+   "inspector": false,
+   "key": "oracle_forms",
+   "label": "Oracle Forms & Reports",
+   "monitor_note": "Forms sessions and the Reports queue are collected by the agent's APM Forms collector (APM_REPORTS_URL on the agent); the credential is stored and testable here."
+  }
+ ]
+}

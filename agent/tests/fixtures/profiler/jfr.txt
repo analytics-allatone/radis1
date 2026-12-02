@@ -1,0 +1,150 @@
+jdk.ExecutionSample {
+  startTime = 19:03:37.071 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    jdk.internal.misc.Unsafe.convEndian(boolean, int) line: 3818
+    jdk.internal.misc.Unsafe.getIntUnaligned(Object, long, boolean) line: 3575
+    java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle.get(VarHandle, Object, int) line: 116
+    sun.security.provider.ByteArrayAccess.b2iBig64(byte[], int, int[]) line: 111
+    sun.security.provider.SHA2.implCompress0(byte[], int) line: 157
+    sun.security.provider.SHA2.implCompress(byte[], int) line: 135
+    sun.security.provider.DigestBase.engineUpdate(byte[], int, int) line: 123
+    java.security.MessageDigest$Delegate.engineUpdate(byte[], int, int) line: 671
+    java.security.MessageDigest.update(byte[]) line: 375
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.130 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    java.lang.StringConcatHelper.prepend(long, byte[], int, String) line: 272
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.142 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    java.lang.StringConcatHelper.newArray(long) line: 511
+    java.lang.StringConcatHelper.newArrayWithSuffix(String, long) line: 489
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.152 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    java.lang.String.encode(Charset, byte, byte[]) line: 864
+    java.lang.String.getBytes() line: 1825
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.193 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.219 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.239 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    sun.security.provider.DigestBase.engineUpdate(byte[], int, int) line: 117
+    java.security.MessageDigest$Delegate.engineUpdate(byte[], int, int) line: 671
+    java.security.MessageDigest.update(byte[]) line: 375
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.249 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    sun.security.provider.DigestBase.engineUpdate(byte[], int, int) line: 117
+    java.security.MessageDigest$Delegate.engineUpdate(byte[], int, int) line: 671
+    java.security.MessageDigest.update(byte[]) line: 375
+    Shop.hashCart(int) line: 6
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.283 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.293 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.303 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]
+}
+
+jdk.ExecutionSample {
+  startTime = 19:03:37.344 (2026-11-13)
+  sampledThread = "main" (javaThreadId = 1)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    Shop.priceRules(int) line: 3
+    Shop.checkout() line: 9
+    Shop.main(String[]) line: 13
+  ]

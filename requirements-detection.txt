@@ -1,0 +1,4 @@
+# Extra deps for the standalone detection jobs (ML anomaly, UEBA, correlation).
+-r requirements.txt
+scikit-learn==1.7.2
+psycopg2-binary==2.9.12

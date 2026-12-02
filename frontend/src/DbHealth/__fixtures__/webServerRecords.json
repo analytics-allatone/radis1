@@ -1,0 +1,244 @@
+[
+ {
+  "id": 2,
+  "agent_name": "apmchk-web-rec",
+  "engine": "apache",
+  "server": "apache",
+  "category": "web_server_health",
+  "action": "web_health",
+  "outcome": "success",
+  "severity": "critical",
+  "collector": "web_discovery",
+  "tags": [
+   "webserver",
+   "inspect",
+   "apache"
+  ],
+  "notes": null,
+  "inspected": true,
+  "health_status": "critical",
+  "detected": true,
+  "running": true,
+  "process_pid": null,
+  "exe_path": null,
+  "service_name": "apache-erp",
+  "auth_method": "configured",
+  "inspect_error": null,
+  "system_resources": null,
+  "target_name": "apache@127.0.0.1",
+  "db_host": null,
+  "db_port": null,
+  "db_version": null,
+  "active_connections": null,
+  "requests_total": null,
+  "req_per_sec": null,
+  "busy_workers": 1,
+  "idle_workers": 74,
+  "uptime_seconds": 0,
+  "error_rate_pct": 0.0,
+  "config_ok": false,
+  "connectivity_version": {
+   "mpm": "Server",
+   "raw": "Server version: Apache/2.4.58 (Ubuntu)\nServer built:   2026-10-08T19:58:01",
+   "binary": "/usr/sbin/apache2",
+   "version": "2.4.58",
+   "config_test": {
+    "ok": false,
+    "output": "apache2: Could not open configuration file /etc/apache2/apache2.conf: No such file or directory"
+   }
+  },
+  "live_status": {
+   "url": "http://127.0.0.1:38481/server-status?auto",
+   "reachable": true,
+   "conns_total": 0,
+   "busy_workers": 1,
+   "idle_workers": 74,
+   "total_kbytes": 1,
+   "total_accesses": 5,
+   "uptime_seconds": 0
+  },
+  "vhosts_tls": {
+   "not_applicable": "no TLS hosts configured to check"
+  },
+  "access_log": {
+   "top_paths": [
+    {
+     "key": "/index.html",
+     "count": 5
+    },
+    {
+     "key": "/server-status?auto",
+     "count": 1
+    }
+   ],
+   "top_status": [
+    {
+     "key": "200",
+     "count": 6
+    }
+   ],
+   "bytes_total": 1067,
+   "top_clients": [
+    {
+     "key": "127.0.0.1",
+     "count": 6
+    }
+   ],
+   "status_class": {
+    "2xx": 6,
+    "3xx": 0,
+    "4xx": 0,
+    "5xx": 0
+   },
+   "error_rate_pct": 0.0,
+   "sampled_requests": 6,
+   "server_error_rate_pct": 0.0
+  },
+  "error_log": {
+   "path": "/tmp/webrecpv2izy35/apache/error.log",
+   "by_level": {
+    "alert": 3,
+    "notice": 2
+   },
+   "recent_errors": [
+    "[Fri Oct 30 17:08:30.958002 2026] [unixd:alert] [pid 20703:tid 139955201783680] AH02155: getpwuid: couldn't determine user name from uid 4294967295, you probably need to modify the User directive",
+    "[Fri Oct 30 17:08:30.956842 2026] [unixd:alert] [pid 20705:tid 139955201783680] AH02155: getpwuid: couldn't determine user name from uid 4294967295, you probably need to modify the User directive",
+    "[Fri Oct 30 17:08:30.956427 2026] [unixd:alert] [pid 20704:tid 139955201783680] AH02155: getpwuid: couldn't determine user name from uid 4294967295, you probably need to modify the User directive"
+   ],
+   "sampled_lines": 5
+  },
+  "health_summary": {
+   "config_ok": false,
+   "reachable": true,
+   "req_per_sec": null,
+   "busy_workers": 1,
+   "idle_workers": 74,
+   "error_rate_pct": 0.0,
+   "uptime_seconds": 0,
+   "server_error_rate_pct": 0.0
+  },
+  "issues": [],
+  "details": null,
+  "timestamp": "2026-10-30T11:38:31.724776+00:00",
+  "ingested_at": "2026-10-30T11:38:32.492998+00:00"
+ },
+ {
+  "id": 1,
+  "agent_name": "apmchk-web-rec",
+  "engine": "nginx",
+  "server": "nginx",
+  "category": "web_server_health",
+  "action": "web_health",
+  "outcome": "success",
+  "severity": "high",
+  "collector": "web_discovery",
+  "tags": [
+   "webserver",
+   "inspect",
+   "nginx"
+  ],
+  "notes": null,
+  "inspected": true,
+  "health_status": "degraded",
+  "detected": true,
+  "running": true,
+  "process_pid": null,
+  "exe_path": null,
+  "service_name": "nginx-hrms",
+  "auth_method": "configured",
+  "inspect_error": null,
+  "system_resources": null,
+  "target_name": "nginx@127.0.0.1",
+  "db_host": null,
+  "db_port": null,
+  "db_version": null,
+  "active_connections": 1,
+  "requests_total": 8,
+  "req_per_sec": null,
+  "busy_workers": null,
+  "idle_workers": null,
+  "uptime_seconds": null,
+  "error_rate_pct": 28.57,
+  "config_ok": false,
+  "connectivity_version": {
+   "raw": "nginx version: nginx/1.24.0 (Ubuntu)",
+   "binary": "/usr/sbin/nginx",
+   "version": "1.24.0",
+   "config_test": {
+    "ok": false,
+    "output": "2026/10/30 17:08:31 [notice] 20798#20798: ModSecurity-nginx v1.0.3 (rules loaded inline/local/remote: 0/0/0)\nnginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: [emerg] socket() [::]:80 failed (97: Address family not supported by protocol)\nnginx: configuration file /etc/nginx/nginx.conf test failed"
+   }
+  },
+  "live_status": {
+   "url": "http://127.0.0.1:39247/nginx_status",
+   "accepts": 8,
+   "dropped": 0,
+   "handled": 8,
+   "reading": 0,
+   "waiting": 0,
+   "writing": 1,
+   "requests": 8,
+   "reachable": true,
+   "active_connections": 1
+  },
+  "vhosts_tls": {
+   "not_applicable": "no TLS hosts configured to check"
+  },
+  "access_log": {
+   "top_paths": [
+    {
+     "key": "/api/notifications/unread-count",
+     "count": 5
+    },
+    {
+     "key": "/missing",
+     "count": 2
+    }
+   ],
+   "top_status": [
+    {
+     "key": "200",
+     "count": 5
+    },
+    {
+     "key": "404",
+     "count": 2
+    }
+   ],
+   "bytes_total": 334,
+   "top_clients": [
+    {
+     "key": "127.0.0.1",
+     "count": 7
+    }
+   ],
+   "status_class": {
+    "2xx": 5,
+    "3xx": 0,
+    "4xx": 2,
+    "5xx": 0
+   },
+   "error_rate_pct": 28.57,
+   "sampled_requests": 7,
+   "server_error_rate_pct": 0.0
+  },
+  "error_log": {
+   "path": "/tmp/webrecpv2izy35/nginx/error.log",
+   "by_level": {},
+   "recent_errors": [],
+   "sampled_lines": 0
+  },
+  "health_summary": {
+   "config_ok": false,
+   "reachable": true,
+   "error_rate_pct": 28.57,
+   "requests_total": 8,
+   "active_connections": 1,
+   "server_error_rate_pct": 0.0
+  },
+  "issues": [],
+  "details": null,
+  "timestamp": "2026-10-30T11:38:31.656503+00:00",
+  "ingested_at": "2026-10-30T11:38:32.485734+00:00"
+ }
+]

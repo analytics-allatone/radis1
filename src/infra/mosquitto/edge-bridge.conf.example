@@ -1,0 +1,29 @@
+# Edge Relay broker — runs on a customer site with intermittent uplink.
+# Agents on the LAN connect here; this broker forwards to the central broker
+# whenever the uplink is available and queues to disk while it is not.
+#
+# Agents use the SAME per-agent credentials here: run the same dynsec file,
+# or (simpler) use `password_file` + `acl_file` generated from the central one.
+
+persistence true
+persistence_location /mosquitto/data/
+max_queued_messages 1000000
+allow_anonymous false
+password_file /mosquitto/config/passwd
+acl_file      /mosquitto/config/acl
+
+listener 1883
+
+connection sentinel-central
+address central.sentinel.example.com:8883
+bridge_protocol_version mqttv311
+remote_username edge-site-01
+remote_password CHANGE_ME
+bridge_cafile /mosquitto/certs/ca.crt
+cleansession false
+try_private true
+restart_timeout 10 60
+notifications true
+# outbound telemetry, inbound commands
+topic agent/#        out 1
+topic server/#       in  1
